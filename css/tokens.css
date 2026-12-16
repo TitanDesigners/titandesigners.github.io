@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Titan Designers — design tokens
+   The ONLY place where colours, fonts, sizes, spacing and timings are typed.
+   Every other file uses these variables. Source: build guide, section 2.
+   Tokens marked "added" are not in the guide's list; they were added here
+   (rule 0.1: add a token first, then use it) and are worth Teja's review.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour (guide 2) ---- */
+  --maroon: #48000C;
+  --maroon-hover: #6B1A26;
+  --maroon-tint: #F1E3E2;
+  --cream: #FEF7ED;
+  --ink: #141413;
+  --text: #3D3A34;
+  --muted: #5C5850;
+  --line: #D6D2C8;
+  --dot: #BDB8AC;
+  --stone: #F4F2ED;
+  --paper: #FAF9F6;
+  --white: #FFFFFF;
+
+  /* added: the stone scrim behind the open hub menu (guide 4.4). 90% so the page
+     fades well back and only the menu stands out (Teja, 01.12.2026; was 60%). */
+  --scrim: rgba(244, 242, 237, 0.9);
+  /* added: the 92% ink overlay for the lightbox (guide 2.5) */
+  --overlay: rgba(20, 20, 19, 0.92);
+
+  /* ---- Type (guide 2.3) ---- */
+  --font-sans: 'Open Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* added: weights */
+  --w-light: 300;
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+
+  /* added: type scale (desktop values; phone values further down) */
+  --fs-display: 64px;   --lh-display: 1.05;  --tr-display: -0.02em;
+  --fs-h1: 44px;        --lh-h1: 1.1;        --tr-h1: -0.015em;
+  --fs-h2: 30px;        --lh-h2: 1.2;        --tr-h2: -0.01em;
+  --fs-h3: 20px;        --lh-h3: 1.3;
+  --fs-body-l: 18px;    --lh-body: 1.6;
+  --fs-body: 15px;
+  --fs-small: 13px;     --lh-small: 1.55;
+  --fs-label: 12px;     --lh-label: 1.4;     --tr-label: 0.16em;
+  --fs-chip: 11px;
+  --fs-tagline: 24px;   --lh-tagline: 1.3;
+  --measure: 65ch;      /* body line length, 55 to 70 characters */
+
+  /* added (Home page): card grid and photo shape */
+  --card-min: 240px;    /* narrowest a card in a grid may get */
+  --photo-ratio: 4 / 5; /* portrait photos of people */
+  --map-ratio: 4 / 3;   /* added: the studio map in Contact */
+
+  /* ---- Spacing (guide 2) ---- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  /* ---- Shape (guide 2) ---- */
+  --r-tag: 4px;         /* added: code tag radius (guide 2.5) */
+  --r-chip: 6px;
+  --r-field: 12px;
+  --r-card: 16px;
+  --r-pill: 9999px;
+
+  /* added: line weights */
+  --hair: 1px;          /* hairlines and borders */
+  --stroke: 2px;        /* key rules (e.g. the minimap's viewport frame) */
+  --focus-w: 2px;       /* focus ring width and offset */
+  --icon-stroke: 1.75px;
+  --icon: 16px;         /* small inline icon box */
+  --touch: 44px;        /* minimum touch target */
+  --dot-size: 1px;      /* radius of one ground dot at 100% zoom (guide 2.4, R2) */
+  --dot-soft: 0.6px;    /* added: soft edge of a dot so it does not look jagged */
+  --dot-clear: 4px;    /* stone band along each major line that keeps dots off it (guide 4.3, R2) */
+
+  /* ---- Shadow (guide 2) ---- */
+  --shadow-card: 0 12px 32px -12px rgba(20, 20, 19, 0.08);
+  --shadow-lift: 0 12px 32px -12px rgba(20, 20, 19, 0.18);
+
+  /* ---- Motion (guide 2, 4.4, 4.5) ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 200ms;
+  --t-base: 320ms;
+  --t-slow: 700ms;
+  --t-reveal: 800ms;       /* added: card reveal, guide says 600 to 900 ms */
+  --stagger-card: 80ms;    /* added */
+  --stagger-ring: 60ms;    /* added */
+  --stagger-item: 30ms;    /* added */
+  --rise: 12px;            /* added: reveal rise distance */
+  --scale-from: 0.8;       /* added: ring items scale up from this */
+  --hover-scale: 1.02;     /* added: photo hover */
+  --dim: 0.25;             /* added: non-matching card opacity (guide 5.2) */
+
+  /* added (Home project windows, Teja 16.12.2026): how they come and go */
+  --glimpse-fade: 900ms;   /* fade in / out */
+  --glimpse-show: 4500ms;  /* how long one project stays (plus up to 1.5 s, so they do not all leave together) */
+  --glimpse-step: 1000ms;  /* how often the windows are checked */
+  --glimpse-max: 2;        /* windows showing at the same time, at most (always at least 1) */
+
+  /* added (Teja, 16.12.2026): the hub bounces on Home until it is first opened */
+  --bounce-height: -10px;  /* the first hop up (the second is smaller) */
+  --bounce-period: 2400ms; /* two hops, then a rest */
+
+  /* ---- Canvas (guide 2, 4.1) ---- */
+  --grid-minor: 40px;
+  --grid-major: 200px;
+  --chunk: 1600px;
+  --zoom-min: 0.25;        /* added: guide 4.1, open decision 11 */
+  --zoom-max: 1.8;         /* added */
+  --zoom-label: 0.4;       /* added: below this, cards switch to label mode */
+  --zoom-start: 1;         /* added: desktop opening zoom, open decision 11 */
+  --zoom-start-tablet: 0.6;
+  --zoom-start-phone: 0.5;
+  --minimap-w: 160px;      /* added: guide 2.5 */
+  --minimap-h: 120px;
+
+  /* ---- Floating hub and ring menu (guide 2, 4.4, 7) ---- */
+  --hub: 64px;             /* made smaller by Teja, 16.12.2026 (was 80 / 72 / 64) */
+  --hub-tablet: 60px;      /* added: guide 7 */
+  --hub-phone: 52px;
+  --ring-1: 104px;
+  --ring-2: 184px;
+  --ring-3: 264px;
+  --ring-tablet-1: 94px;   /* added: guide 7 */
+  --ring-tablet-2: 166px;
+  --ring-tablet-3: 238px;
+  --ring-phone-1: 84px;
+  --ring-phone-2: 148px;
+  --ring-phone-3: 212px;
+  --ring-item: 52px;
+  --ring-item-phone: 48px;
+  --ring-gap: 12px;        /* added: min gap between items */
+  --ring-gap-tight: 8px;   /* added */
+  --edge-margin: 12px;     /* added: hub and menu keep this far from edges */
+
+  /* added: stacking order */
+  --z-canvas: 0;
+  --z-ui: 10;
+  --z-panel: 20;
+  --z-scrim: 30;
+  --z-hub: 40;
+  --z-skip: 50;
+}
+
+/* Phone type sizes (guide 2.3, "Phone" column). Breakpoints cannot be
+   variables in CSS, so 600px is written here and in the other CSS files. */
+@media (max-width: 599px) {
+  :root {
+    --fs-display: 40px;
+    --fs-h1: 30px;
+    --fs-h2: 24px;
+    --fs-h3: 18px;
+    --fs-body-l: 17px;
+    --fs-tagline: 20px;
+  }
+}

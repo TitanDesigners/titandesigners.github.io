@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (Google Analytics). Must be the first script on every page. -->
+  <script src="/js/analytics.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Canvas test page | Titan Designers</title>
+  <meta name="description" content="Internal test page for the Titan Designers infinite canvas and floating hub menu. Not part of the public site.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" href="/assets/fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/canvas.css">
+</head>
+<body data-page="test" data-page-name="Canvas test page">
+
+  <a class="skip-link t-label" href="#main">Skip to content</a>
+  <a class="list-link ui-panel t-label" href="#list-view">List view</a>
+
+  <!-- The canvas. Everything inside .world sits in world coordinates.
+       data-x / data-y = the cluster's centre, data-w = its width (px).
+       All text here is TEST PLACEHOLDER content, not real studio content. -->
+  <main id="main" class="canvas" data-canvas tabindex="-1">
+    <div class="ground" aria-hidden="true"><div class="ground__dots"></div><div class="ground__lines"></div></div>
+    <div class="world">
+      <div class="ambient" aria-hidden="true"></div>
+      <svg class="axes" width="1" height="1" overflow="visible" aria-hidden="true"></svg>
+
+      <section class="cluster landing" id="start" data-cluster data-x="0" data-y="0" data-w="640"
+               data-code="00 // START" data-name="Start">
+        <img class="landing__logo" src="/assets/logo/logo-full-maroon.svg" width="531" height="442"
+             alt="Titan Designers">
+        <h1>Canvas test page</h1>
+        <p class="t-muted">A working test of the canvas and the floating menu. Placeholder content only.</p>
+        <div class="landing__howto t-label">
+          <span>Drag to move</span>
+          <span>Scroll to zoom</span>
+          <span>The logo button opens the menu</span>
+        </div>
+        <a class="landing__begin t-label" href="#test-a">Begin</a>
+      </section>
+
+      <section class="cluster" id="test-a" data-cluster data-x="1600" data-y="-500" data-w="520"
+               data-code="01 // TEST A" data-name="Test cluster A" aria-labelledby="t-a">
+        <article class="card">
+          <div class="card__head">
+            <span class="code-tag">01 // Test A</span>
+            <span class="card__ref t-label">TEST &middot; 30.11.2026</span>
+          </div>
+          <h2 class="card__title" id="t-a">Test cluster A</h2>
+          <div class="card__body">
+            <p>Placeholder card for testing the canvas. This is not real content.</p>
+            <p><a class="btn btn--secondary" href="#test-b">Next: test B</a></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="cluster" id="test-b" data-cluster data-x="-1500" data-y="700" data-w="480"
+               data-code="02 // TEST B" data-name="Test cluster B" aria-labelledby="t-b">
+        <article class="card">
+          <div class="card__head">
+            <span class="code-tag">02 // Test B</span>
+            <span class="card__ref t-label">TEST &middot; 30.11.2026</span>
+          </div>
+          <h2 class="card__title" id="t-b">Test cluster B</h2>
+          <div class="card__body">
+            <p>Placeholder card. Try dragging from on top of this card: the page should move, and the button below should not be pressed.</p>
+            <p><a class="btn btn--outline" href="#test-c">Next: test C</a></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="cluster" id="test-c" data-cluster data-x="400" data-y="1600" data-w="560"
+               data-code="03 // TEST C" data-name="Test cluster C" aria-labelledby="t-c">
+        <article class="card">
+          <div class="card__head">
+            <span class="code-tag">03 // Test C</span>
+            <span class="card__ref t-label">TEST &middot; 30.11.2026</span>
+          </div>
+          <h2 class="card__title" id="t-c">Test cluster C</h2>
+          <div class="card__body">
+            <p>This cluster has two cards, to test that cards unfold one after another.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__head">
+            <span class="code-tag">03.1 // Test C</span>
+            <span class="card__ref t-label">TEST &middot; 30.11.2026</span>
+          </div>
+          <h3 class="card__title">Second card in cluster C</h3>
+          <div class="card__body">
+            <p>Placeholder text.</p>
+            <p><a class="btn btn--secondary" href="#test-d">Next: test D</a></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="cluster" id="test-d" data-cluster data-x="-900" data-y="-1500" data-w="520"
+               data-code="04 // TEST D" data-name="Test cluster D" aria-labelledby="t-d">
+        <article class="card">
+          <div class="card__head">
+            <span class="code-tag">04 // Test D</span>
+            <span class="card__ref t-label">TEST &middot; 30.11.2026</span>
+          </div>
+          <h2 class="card__title" id="t-d">Test cluster D</h2>
+          <div class="card__body">
+            <p>Placeholder card. Zoom out below 40% and the cards switch to just their code and name.</p>
+            <p><a class="btn btn--secondary" href="#test-e">Next: test E</a></p>
+          </div>
+        </article>
+      </section>
+
+      <section class="cluster" id="test-e" data-cluster data-x="2600" data-y="1100" data-w="480"
+               data-code="05 // TEST E" data-name="Test cluster E" aria-labelledby="t-e">
+        <article class="card">
+          <div class="card__head">
+            <span class="code-tag">05 // Test E</span>
+            <span class="card__ref t-label">TEST &middot; 30.11.2026</span>
+          </div>
+          <h2 class="card__title" id="t-e">Test cluster E</h2>
+          <div class="card__body">
+            <p>Placeholder card. Now drag far away into the empty ground: after 4 seconds, maroon pointers show the way back.</p>
+            <p><a class="btn btn--outline" href="#start">Back to start</a></p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <!-- Plain list of the same content (guide 4.1, 9.3). Works without JavaScript. -->
+  <section id="list-view" class="list-view ui-panel visually-hidden" aria-labelledby="list-title">
+    <div class="list-view__head">
+      <h2 id="list-title">List view</h2>
+      <a class="btn btn--outline" href="#" data-close>Close</a>
+    </div>
+    <ol>
+      <li><a href="#start"><span class="list-view__code t-label">00 // Start</span><span class="list-view__name">Start</span></a></li>
+      <li><a href="#test-a"><span class="list-view__code t-label">01 // Test A</span><span class="list-view__name">Test cluster A</span></a></li>
+      <li><a href="#test-b"><span class="list-view__code t-label">02 // Test B</span><span class="list-view__name">Test cluster B</span></a></li>
+      <li><a href="#test-c"><span class="list-view__code t-label">03 // Test C</span><span class="list-view__name">Test cluster C</span></a></li>
+      <li><a href="#test-d"><span class="list-view__code t-label">04 // Test D</span><span class="list-view__name">Test cluster D</span></a></li>
+      <li><a href="#test-e"><span class="list-view__code t-label">05 // Test E</span><span class="list-view__name">Test cluster E</span></a></li>
+    </ol>
+  </section>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/canvas.js"></script>
+  <script src="/js/ground.js"></script>
+  <script src="/js/wayfinding.js"></script>
+  <script src="/js/reveal.js"></script>
+  <script src="/js/hub.js"></script>
+  <script>
+    if (TD.canvas.init()) {
+      TD.ground.init();
+      TD.wayfinding.init();
+      TD.listView.init();
+      TD.reveal.init();
+    }
+    TD.hub.init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (Google Analytics). Must be the first script on every page. -->
+  <script src="/js/analytics.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Titan Designers — Architecture and Interior Design, Bengaluru</title>
+  <meta name="description" content="Titan Designers is an architecture and interior design studio in Bengaluru, creating human-centred residential, interior and commercial spaces since 2022.">
+  <link rel="canonical" href="https://www.titandesigners.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Titan Designers">
+  <meta property="og:title" content="Titan Designers — Architecture and Interior Design, Bengaluru">
+  <meta property="og:description" content="Titan Designers is an architecture and interior design studio in Bengaluru, creating human-centred residential, interior and commercial spaces since 2022.">
+  <meta property="og:url" content="https://www.titandesigners.com/">
+  <!-- TO DO before launch: og:image (1200 x 630 share picture, guide 9.5) -->
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
+  <script>
+    document.documentElement.classList.add('js');
+    /* On this computer the [TO CONFIRM] placeholders are shown, so the layout can be checked.
+       Add ?live to the address to see the page as visitors will. On the real site they stay hidden. */
+    if (/^(localhost|127\.0\.0\.1|10\.|192\.168\.)/.test(location.hostname) && !/[?&]live\b/.test(location.search)) {
+      document.documentElement.classList.add('show-placeholders');
+    }
+  </script>
+  <link rel="preload" href="/assets/fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/canvas.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <!-- Studio details for search engines: email from Teja, address and pin from the studio's Google Maps listing -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Titan Designers",
+    "url": "https://www.titandesigners.com/",
+    "logo": "https://www.titandesigners.com/assets/logo/logo-full-maroon.svg",
+    "slogan": "Unfolding narratives",
+    "foundingDate": "2022",
+    "areaServed": "Bengaluru",
+    "email": "architect@titandesigners.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "537/26, 63rd Cross Road, 5th Block, Rajajinagar",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "postalCode": "560010",
+      "addressCountry": "IN"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 12.9834182, "longitude": 77.5535403 },
+    "hasMap": "https://maps.google.com/?cid=2198878192242758514"
+  }
+  </script>
+</head>
+<body data-page="home" data-page-name="Home" data-hub-hint="Click to start" data-hub-hint-touch="Tap to start">
+
+  <!-- Line icons (guide 2.5: stroke SVG, 1.75 px, round caps, currentColor) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+    <symbol id="i-idea" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
+    <symbol id="i-drawing" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 20L20 4M9 4v5H4"/></symbol>
+    <symbol id="i-site" viewBox="0 0 24 24"><path d="M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></symbol>
+    <symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/></symbol>
+    <symbol id="i-form" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 10h6M9 14h6M9 18h4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12l9-9h7v7l-9 9z"/><circle cx="15.5" cy="8.5" r="1.5"/></symbol>
+    <symbol id="i-quick" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+    <symbol id="i-partners" viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></symbol>
+    <symbol id="i-pay" viewBox="0 0 24 24"><path d="M4 7h15v12H4zM4 7l12-3v3M15 13h2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M6 10v10h12V10"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15 15c3 0 6 1.5 6 4"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
+  </svg>
+
+  <a class="skip-link t-label" href="#main">Skip to content</a>
+  <a class="list-link ui-panel t-label" href="#list-view">List view</a>
+
+  <!-- The Home canvas. data-x / data-y = centre of a section in world px, data-w = its width.
+       Anything marked data-placeholder holds [TO CONFIRM] and is hidden on the site. -->
+  <main id="main" class="canvas" data-canvas tabindex="-1">
+    <div class="ground" aria-hidden="true"><div class="ground__dots"></div><div class="ground__lines"></div></div>
+    <div class="world">
+      <div class="ambient" aria-hidden="true"></div>
+      <svg class="axes" width="1" height="1" overflow="visible" aria-hidden="true"></svg>
+
+      <!-- 00 · Landing: the logo sits on the origin (0, 0) -->
+      <section class="cluster landing" id="start" data-cluster data-x="0" data-y="0" data-w="640"
+               data-code="00 // START" data-name="Start">
+        <h1><img class="landing__logo" src="/assets/logo/logo-full-maroon.svg" width="531" height="442" alt="Titan Designers"></h1>
+        <p class="landing__tagline t-tagline">“Unfolding narratives”</p>
+        <div class="landing__howto t-label">
+          <span>Drag to move</span>
+          <span>Scroll to zoom</span>
+          <span>The logo button opens the menu</span>
+        </div>
+      </section>
+
+      <!-- 01 · About: the studio, then its people (guide 3).
+           Studio text and names/roles are from Teja's portfolio "Titan Designers – Selected Works" (R0, 11.12.2026). -->
+      <!-- Project windows around the logo: a few at a time fade in, show a project, and fade out
+           (js/glimpses.js). data-x / data-y = centre, data-w / data-h = size, in world px.
+           data-mx / data-my = the centre on phones and tablets (under 1024 px wide), closer to the logo so they are on screen (R20). -->
+      <div class="glimpses" aria-hidden="true">
+        <a class="glimpse" data-glimpse data-place data-x="-712" data-y="-165" data-mx="-160" data-my="-560" data-w="364" data-h="255" tabindex="-1"></a>
+        <a class="glimpse" data-glimpse data-place data-x="373" data-y="-335" data-mx="210" data-my="-400" data-w="233" data-h="171" tabindex="-1"></a>
+        <a class="glimpse" data-glimpse data-place data-x="710" data-y="124" data-mx="0" data-my="420" data-w="415" data-h="221" tabindex="-1"></a>
+        <a class="glimpse" data-glimpse data-place data-x="-624" data-y="319" data-mx="-200" data-my="-300" data-w="254" data-h="172" tabindex="-1"></a>
+        <a class="glimpse" data-glimpse data-place data-x="1150" data-y="560" data-mx="215" data-my="690" data-w="320" data-h="210" tabindex="-1"></a>
+        <a class="glimpse" data-glimpse data-place data-x="-1150" data-y="700" data-mx="-170" data-my="660" data-w="300" data-h="200" tabindex="-1"></a>
+      </div>
+
+      <!-- The sections sit around the logo like a network (Teja, 16.12.2026), spread out in R20:
+           About (with Reviews) up-left, Process right, Contact (with Start a project) down-left.
+           The dashed lines are drawn by js/ground.js. -->
+      <section class="cluster" id="about" data-cluster data-x="-3100" data-y="-2000" data-w="2300"
+               data-code="01 // ABOUT" data-name="About" aria-labelledby="about-title">
+        <!-- About (left: studio and people) and Reviews (right) together (Teja, R21) -->
+        <div class="about-pair">
+        <div class="about-main">
+        <article class="card section-head">
+          <div class="card__head">
+            <span class="code-tag">01 // About</span>
+            <span class="card__ref t-label">The studio</span>
+          </div>
+          <h2 class="card__title" id="about-title">About</h2>
+          <div class="about__layout">
+          <!-- Points to Process; hidden on the real site until Process has its real text -->
+          <aside class="about__aside">
+            <p class="t-body-l">Check out our process to see how we work and what we do.</p>
+            <a class="btn btn--outline" href="#process">See our process</a>
+          </aside>
+          <div class="card__body about__text">
+            <p class="about__lead">Legacies that grow more meaningful with time.</p>
+            <p>At Titan Designers, architecture is not just about structures. It is about legacies that grow more meaningful with time. Founded in 2022 in Bengaluru, our studio crafts design solutions that feel contemporary today yet remain relevant for decades.</p>
+            <p>We work at the intersection of cutting-edge technology and the wisdom of natural systems, using both to create spaces that are intuitive, efficient and quietly soulful. Every project is studied at both the micro and macro scale, from the grain of a material to the life of the neighbourhood, so that each design is contextually precise and visually simple.</p>
+            <p>For us, every space holds a story. Our role is to listen closely, translate that story into form, light and material, and become the medium through which your vision takes shape.</p>
+          </div>
+          </div>
+        </article>
+
+        <h3 class="group-title t-label">Principal architects</h3>
+        <div class="card-grid">
+          <article class="card person">
+            <div class="person__photo">
+              <img src="/assets/people/tejas-400.jpg" srcset="/assets/people/tejas-400.jpg 400w, /assets/people/tejas-800.jpg 800w"
+                   sizes="(max-width: 599px) 80vw, 280px" width="400" height="533" loading="lazy"
+                   alt="Ar Tejas R, smiling, standing against a red sandstone wall">
+            </div>
+            <h4 class="card__title">Ar Tejas R</h4>
+            <p class="person__role t-small">Principal Architect</p>
+            <p class="placeholder-text" data-placeholder>[TO CONFIRM] Short bio</p>
+          </article>
+          <article class="card person">
+            <div class="person__photo">
+              <img src="/assets/people/nandita-400.jpg" srcset="/assets/people/nandita-400.jpg 400w, /assets/people/nandita-800.jpg 800w"
+                   sizes="(max-width: 599px) 80vw, 280px" width="400" height="533" loading="lazy"
+                   alt="Ar Nandita HL, smiling, standing beside a small tree in front of a red sandstone wall">
+            </div>
+            <h4 class="card__title">Ar Nandita HL</h4>
+            <p class="person__role t-small">Principal Architect</p>
+            <p class="placeholder-text" data-placeholder>[TO CONFIRM] Short bio</p>
+          </article>
+        </div>
+
+        <h3 class="group-title t-label" data-placeholder>Team</h3>
+        <div class="card-grid" data-placeholder>
+          <article class="card person" data-placeholder>
+            <div class="person__photo"><span class="placeholder-text">Photo [TO CONFIRM]</span></div>
+            <h4 class="card__title">[TO CONFIRM] Name</h4>
+            <p class="person__role t-small">[TO CONFIRM] Role</p>
+            <p class="placeholder-text">[TO CONFIRM] Short bio</p>
+          </article>
+          <article class="card person" data-placeholder>
+            <div class="person__photo"><span class="placeholder-text">Photo [TO CONFIRM]</span></div>
+            <h4 class="card__title">[TO CONFIRM] Name</h4>
+            <p class="person__role t-small">[TO CONFIRM] Role</p>
+            <p class="placeholder-text">[TO CONFIRM] Short bio</p>
+          </article>
+        </div>
+
+        <h3 class="group-title t-label" data-placeholder>Alumni</h3>
+        <div class="card-grid" data-placeholder>
+          <article class="card person" data-placeholder>
+            <div class="person__photo"><span class="placeholder-text">Photo [TO CONFIRM]</span></div>
+            <h4 class="card__title">[TO CONFIRM] Name</h4>
+            <p class="person__role t-small">[TO CONFIRM] Role</p>
+          </article>
+        </div>
+
+        <h3 class="group-title t-label" data-placeholder>Partners</h3>
+        <div class="card-grid" data-placeholder>
+          <article class="card person" data-placeholder>
+            <div class="person__photo"><span class="placeholder-text">Photo [TO CONFIRM]</span></div>
+            <h4 class="card__title">[TO CONFIRM] Name</h4>
+            <p class="person__role t-small">[TO CONFIRM] Role</p>
+          </article>
+        </div>
+        </div>
+        <article class="card about__reviews" id="reviews" aria-labelledby="reviews-title">
+          <div class="card__head">
+            <span class="code-tag">01.2 // Reviews</span>
+            <span class="card__ref t-label">From Google</span>
+          </div>
+          <h2 class="card__title" id="reviews-title">What our clients say</h2>
+
+          <div class="reviews__list">
+            <figure class="review">
+              <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg></span>
+              <blockquote class="review__text">
+                <p>We had an absolutely wonderful experience working with Tejas and Nandita. They understood my vision perfectly and brought it to life with incredible attention to detail. What we appreciated most was how beautifully they blended all our ideas and preferences into practical, functional solutions without compromising on the aesthetics.</p>
+                <p>They were available at every step of the process and responded incredibly quickly to all our queries and concerns. They also accompanied me to make every selection for the room.</p>
+                <p>The entire experience was seamless and stress-free. They have a fantastic team that is efficient ,They took complete ownership of the project, handled everything from start to finish, and ensured that we barely had to be involved in the execution. We couldn’t be happier with the outcome and would wholeheartedly recommend them!</p>
+              </blockquote>
+              <figcaption class="review__by t-small">Niharika Satish · Google review, 2026</figcaption>
+            </figure>
+
+            <figure class="review">
+              <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg></span>
+              <blockquote class="review__text">
+                <p>Architect Tejas n Nandita were amazing from start to finish! They took our vague ideas and turned them into a gorgeous, practical layout. They handled all the tricky build details perfectly. Highly recommend this talented, trustworthy team!</p>
+              </blockquote>
+              <figcaption class="review__by t-small">Shivaraj S Gowda · Google review, 2026</figcaption>
+            </figure>
+
+            <figure class="review">
+              <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg></span>
+              <blockquote class="review__text">
+                <p>Tejas has innovative approach in his work. Creative thinking and gets into minute details. Excellent use of space with good ventilation and natural lighting in his designs. Has very good aesthetic sense.</p>
+              </blockquote>
+              <figcaption class="review__by t-small">Bhagya Ramprasad · Google review, 2022</figcaption>
+            </figure>
+
+            <figure class="review">
+              <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg></span>
+              <blockquote class="review__text">
+                <p>Tejas is a very young and enthusiastic architect .<br>Can relay on him for everything. Does his best always.<br>Have seen house which he has designed.<br>House well designed, got maximum space in rooms , hall, kitchen with all needful arrangements.<br>Tiles selection very good, not slippery but attractive.<br>All switches new type, comfortable, compact and stylish.</p>
+              </blockquote>
+              <figcaption class="review__by t-small">abhishek srivastava · Google review, 2022</figcaption>
+            </figure>
+
+            <figure class="review">
+              <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg></span>
+              <blockquote class="review__text">
+                <p>Visited house designed by Tejas.<br>Great spacing and design.</p>
+              </blockquote>
+              <figcaption class="review__by t-small">Abhishek s · Google review, 2022</figcaption>
+            </figure>
+          </div>
+
+          <p class="reviews__foot">
+            <a class="btn btn--outline" href="https://maps.google.com/?cid=2198878192242758514" target="_blank" rel="noopener">See all reviews on Google</a>
+          </p>
+        </article>
+        </div>
+      </section>
+
+      <!-- 02 · Process (Teja's text, 16.12.2026), shown as a diagram, icon points and one maroon panel (R20).
+           Every phrase comes from Teja's text; the full paragraphs sit under "Read more" on each card. -->
+      <section class="cluster" id="process" data-cluster data-x="3400" data-y="-200" data-w="1300"
+               data-code="02 // PROCESS" data-name="Process" aria-labelledby="process-title">
+        <article class="card section-head">
+          <div class="card__head">
+            <span class="code-tag">02 // Process</span>
+            <span class="card__ref t-label">How we work</span>
+          </div>
+          <h2 class="card__title" id="process-title">Process</h2>
+        </article>
+
+        <!-- 02.4 Design process: five stages along a line -->
+        <article class="card process-stages">
+          <div class="card__head"><span class="code-tag">02.4</span><span class="card__ref t-label">Design process</span></div>
+          <h3 class="card__title">Each project moves in clear stages.</h3>
+          <ol class="stages">
+            <li><span class="stage__mark"><svg class="icon"><use href="#i-search"/></svg></span><span class="t-label stage__no">01</span><h4>Brief and site study</h4><p>We begin with the brief and site study.</p></li>
+            <li><span class="stage__mark"><svg class="icon"><use href="#i-idea"/></svg></span><span class="t-label stage__no">02</span><h4>Concept</h4><p>We develop the concept and share it with you.</p></li>
+            <li><span class="stage__mark"><svg class="icon"><use href="#i-pencil"/></svg></span><span class="t-label stage__no">03</span><h4>Refine</h4><p>After your feedback, we refine the design.</p></li>
+            <li><span class="stage__mark"><svg class="icon"><use href="#i-drawing"/></svg></span><span class="t-label stage__no">04</span><h4>Detailed drawings</h4><p>Architecture, structure and services.</p></li>
+            <li><span class="stage__mark"><svg class="icon"><use href="#i-site"/></svg></span><span class="t-label stage__no">05</span><h4>On site</h4><p>We support the work on site until completion.</p></li>
+          </ol>
+          <p class="process__note">You always know which stage you are in and what comes next.</p>
+          <details class="more"><summary class="t-label">Read more</summary>
+            <p>Each project moves in clear stages. We begin with the brief and site study, then develop the concept and share it with you. After your feedback, we refine the design and prepare detailed drawings, covering architecture, structure and services. Finally, we support the work on site until completion. You always know which stage you are in and what comes next.</p>
+          </details>
+        </article>
+
+        <div class="card-grid process-cards">
+          <!-- 02.1 Working with clients -->
+          <article class="card">
+            <div class="card__head"><span class="code-tag">02.1</span><span class="card__ref t-label">With clients</span></div>
+            <h3 class="card__title">Every project starts with listening.</h3>
+            <ul class="points">
+              <li><svg class="icon"><use href="#i-talk"/></svg>An open conversation</li>
+              <li><svg class="icon"><use href="#i-form"/></svg>A short intake form</li>
+              <li><svg class="icon"><use href="#i-drawing"/></svg>Clear drawings at each stage</li>
+              <li><svg class="icon"><use href="#i-clock"/></svg>Honest timelines</li>
+              <li><svg class="icon"><use href="#i-tag"/></svg>A fee agreed upfront</li>
+            </ul>
+            <p class="process__note">So there are no surprises along the way.</p>
+            <details class="more"><summary class="t-label">Read more</summary>
+              <p>Every project starts with listening. We spend time understanding how you live or work, what you need, and what you hope to feel in the space. A short intake form and an open conversation set the brief. From there, you stay involved at each stage through clear drawings, honest timelines and a fee agreed upfront, so there are no surprises along the way.</p>
+            </details>
+          </article>
+
+          <!-- 02.2 Working with contractors and vendors -->
+          <article class="card">
+            <div class="card__head"><span class="code-tag">02.2</span><span class="card__ref t-label">On site</span></div>
+            <h3 class="card__title">Good buildings are made by good teams.</h3>
+            <ul class="points">
+              <li><svg class="icon"><use href="#i-drawing"/></svg>Clear drawings, schedules and specifications</li>
+              <li><svg class="icon"><use href="#i-site"/></svg>Site visits</li>
+              <li><svg class="icon"><use href="#i-quick"/></svg>Questions answered quickly</li>
+              <li><svg class="icon"><use href="#i-partners"/></svg>Contractors and vendors as partners</li>
+              <li><svg class="icon"><use href="#i-pay"/></svg>Timely payments</li>
+            </ul>
+            <details class="more"><summary class="t-label">Read more</summary>
+              <p>Good buildings are made by good teams. We share clear drawings, schedules and specifications so everyone on site knows what is expected. We visit the site, answer questions quickly, and treat contractors and vendors as partners in the work. Respect, clarity and timely payments to the people building the project help it reach the quality we promise our clients.</p>
+            </details>
+          </article>
+
+          <!-- 02.5 How we work -->
+          <article class="card">
+            <div class="card__head"><span class="code-tag">02.5</span><span class="card__ref t-label">The studio</span></div>
+            <h3 class="card__title">A small, focused studio in Bengaluru.</h3>
+            <ul class="points">
+              <li><svg class="icon"><use href="#i-home"/></svg>Residential, interior and commercial</li>
+              <li><svg class="icon"><use href="#i-team"/></svg>One team for design, drawings and coordination</li>
+              <li><svg class="icon"><use href="#i-cube"/></svg>3D models and renders early</li>
+              <li><svg class="icon"><use href="#i-talk"/></svg>Brief, warm and regular communication</li>
+            </ul>
+            <details class="more"><summary class="t-label">Read more</summary>
+              <p>Titan Designers is a small, focused studio in Bengaluru. We work on residential, interior and commercial projects, with a single team handling design, drawings and coordination so nothing gets lost between hands. We use 3D models and renders early, so you can see the space before it is built. Our communication is brief, warm and regular.</p>
+            </details>
+          </article>
+        </div>
+
+        <!-- 02.3 Design philosophy: the one maroon panel on this part of the page (guide 2.1) -->
+        <article class="card philosophy">
+          <div class="card__head"><span class="code-tag philosophy__tag">02.3</span><span class="card__ref t-label">Design philosophy</span></div>
+          <h3 class="philosophy__lead">We design for people first.</h3>
+          <ul class="philosophy__words t-label">
+            <li>Light</li><li>Proportion</li><li>Material</li><li>Quiet</li>
+          </ul>
+          <p class="philosophy__line">A space should feel calm, work well for daily life, and hold up over time.</p>
+          <p class="philosophy__tagline t-tagline">“Unfolding narratives”</p>
+          <details class="more"><summary class="t-label">Read more</summary>
+            <p>We design for people first. A space should feel calm, work well for daily life, and hold up over time. Our approach is shaped by mindfulness: paying attention to light, proportion, material and quiet, and removing what isn't needed. The aim is a home or workplace that supports the people inside it. Unfolding narratives is how we think of each project.</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- 04 · Contact (Teja, 16.12.2026: on Home, not a separate page; placed lower-left of the logo).
+           Email from Teja; address and map pin from the studio's Google Maps listing (16.12.2026).
+           No phone-call links anywhere (guide rule 0.8). -->
+      <section class="cluster" id="contact" data-cluster data-x="-2500" data-y="2350" data-w="1800"
+               data-code="03 // CONTACT" data-name="Contact" aria-labelledby="contact-title">
+        <!-- Start a project (left) and Contact (right) together (Teja, R20) -->
+        <div class="contact-pair">
+        <article class="card" id="start-project" aria-labelledby="start-project-title">
+          <div class="card__head">
+            <span class="code-tag">03.1 // Start a project</span>
+            <span class="card__ref t-label">Enquiries</span>
+          </div>
+          <h2 class="card__title" id="start-project-title">Start a project</h2>
+          <div class="card__body">
+            <!-- DRAFT wording by Claude, for Teja to edit -->
+            <p>Every project begins with a conversation. Tell us about your site, the people who will live or work there, and what you hope the space will become. We listen first, and then come back to you with how we can help.</p>
+
+            <!-- Enquiry form: whatever is filled in is emailed to architect@titandesigners.com.
+                 The sending service is set by data-endpoint / data-key (see README, "Enquiry form"). -->
+            <form class="enquiry" id="enquiry" novalidate method="post" data-endpoint="" data-key="">
+              <div class="field">
+                <label for="eq-name" class="t-label">Your name</label>
+                <input id="eq-name" name="name" type="text" autocomplete="name" required aria-describedby="eq-name-err">
+                <p class="field__error" id="eq-name-err" hidden></p>
+              </div>
+              <div class="field">
+                <label for="eq-contact" class="t-label">Phone or email</label>
+                <input id="eq-contact" name="contact" type="text" autocomplete="email" required aria-describedby="eq-contact-err">
+                <p class="field__error" id="eq-contact-err" hidden></p>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="eq-type" class="t-label">Project type</label>
+                  <select id="eq-type" name="type" required aria-describedby="eq-type-err">
+                    <option value="">Choose one</option>
+                    <option>Residential</option>
+                    <option>Commercial</option>
+                    <option>Interior</option>
+                    <option>Renovation</option>
+                    <option>Something else</option>
+                  </select>
+                  <p class="field__error" id="eq-type-err" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="eq-location" class="t-label">Location <span class="t-muted">(optional)</span></label>
+                  <input id="eq-location" name="location" type="text" autocomplete="address-level2">
+                </div>
+              </div>
+              <div class="field">
+                <label for="eq-about" class="t-label">About your project</label>
+                <textarea id="eq-about" name="about" rows="4" required aria-describedby="eq-about-err"></textarea>
+                <p class="field__error" id="eq-about-err" hidden></p>
+              </div>
+              <div class="field">
+                <label for="eq-link" class="t-label">Link to drawings or photos <span class="t-muted">(optional)</span></label>
+                <input id="eq-link" name="link" type="url" inputmode="url" placeholder="https://" aria-describedby="eq-link-err">
+                <p class="field__error" id="eq-link-err" hidden></p>
+              </div>
+              <!-- Honeypot: hidden from people; spam robots fill it in, and those messages are dropped -->
+              <div class="visually-hidden" aria-hidden="true">
+                <label for="eq-website">Leave this empty</label>
+                <input id="eq-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="button-row">
+                <button type="submit" class="btn btn--primary">Send enquiry</button>
+                <!-- WhatsApp +91 88615 16419 (Teja), with a greeting already typed in -->
+                <a class="btn btn--outline" href="https://wa.me/918861516419?text=Hello%20Titan%20Designers%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp us</a>
+              </div>
+              <p class="enquiry__status" role="status" aria-live="polite" hidden></p>
+            </form>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__head">
+            <span class="code-tag">03.2 // Contact</span>
+            <span class="card__ref t-label">Studio</span>
+          </div>
+          <h2 class="card__title" id="contact-title">Contact</h2>
+          <div class="contact">
+            <dl class="contact__list">
+              <div>
+                <dt class="t-label">Office</dt>
+                <dd>
+                  <address>537/26, 63rd Cross Road, 5th Block,<br>Rajajinagar, Bengaluru 560010</address>
+                  <!-- Opens the studio's own Google Maps listing (Titan Designers, Rajajinagar) -->
+                  <a href="https://maps.google.com/?cid=2198878192242758514" target="_blank" rel="noopener">Open in Google Maps</a>
+                </dd>
+              </div>
+              <div>
+                <dt class="t-label">Reviews</dt>
+                <dd>
+                  <!-- Opens the Google listing, where the reviews are. The rating is not copied here, so the page never shows an out-of-date number. -->
+                  <a href="https://maps.google.com/?cid=2198878192242758514" target="_blank" rel="noopener">Read our Google reviews</a>
+                </dd>
+              </div>
+              <div>
+                <dt class="t-label">Email</dt>
+                <dd><a href="mailto:architect@titandesigners.com">architect@titandesigners.com</a></dd>
+              </div>
+              <div>
+                <dt class="t-label">WhatsApp</dt>
+                <!-- WhatsApp only, never a phone-call link (guide rule 0.8) -->
+                <dd>
+                  <a class="btn btn--outline" href="https://wa.me/918861516419?text=Hello%20Titan%20Designers%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp us</a>
+                </dd>
+              </div>
+            </dl>
+            <!-- The studio map is always shown (Teja, R15). loading="lazy": it loads as the visitor nears Contact. -->
+            <div class="contact__map">
+              <iframe src="https://www.google.com/maps?q=Titan%20Designers%2C%20537%2F26%2C%2063rd%20Cross%20Rd%2C%205th%20Block%2C%20Rajajinagar%2C%20Bengaluru%20560010&amp;ll=12.9834182,77.5535403&amp;z=17&amp;output=embed"
+                      title="Map of the Titan Designers studio in Rajajinagar, Bengaluru" loading="lazy"
+                      referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Plain list of the same content (guide 4.1, 9.3). Works without JavaScript. -->
+  <section id="list-view" class="list-view ui-panel visually-hidden" aria-labelledby="list-title">
+    <div class="list-view__head">
+      <h2 id="list-title">List view</h2>
+      <a class="btn btn--outline" href="#" data-close>Close</a>
+    </div>
+    <ol>
+      <li><a href="#start"><span class="list-view__code t-label">00 // Start</span><span class="list-view__name">Titan Designers</span></a></li>
+      <li><a href="#about"><span class="list-view__code t-label">01 // About</span><span class="list-view__name">About and client reviews</span></a></li>
+      <li><a href="#process"><span class="list-view__code t-label">02 // Process</span><span class="list-view__name">Process</span></a></li>
+      <li><a href="#contact"><span class="list-view__code t-label">03 // Contact</span><span class="list-view__name">Start a project and contact</span></a></li>
+    </ol>
+  </section>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/canvas.js"></script>
+  <script src="/js/ground.js"></script>
+  <script src="/js/wayfinding.js"></script>
+  <script src="/js/reveal.js"></script>
+  <script src="/js/hub.js"></script>
+  <script src="/js/glimpses.js"></script>
+  <script src="/js/form.js"></script>
+  <script>
+    if (TD.canvas.init()) {
+      TD.ground.init();
+      TD.wayfinding.init();
+      TD.listView.init();
+      TD.reveal.init();
+      TD.glimpses.init();
+    }
+    TD.enquiry.init();
+    TD.hub.init();
+  </script>
+</body>
+</html>

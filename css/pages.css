@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Page-specific styles (guide 5). Uses tokens.css only.
+   ========================================================================== */
+
+/* ---- Placeholders ([TO CONFIRM]) ----
+   Anything marked data-placeholder is hidden on the real site.
+   On this computer it is shown (dashed, labelled) so the layout can be checked
+   before the real content arrives; ?live hides it, as visitors will see it. */
+[data-placeholder] { display: none !important; }
+.show-placeholders [data-placeholder] { display: revert !important; }
+.show-placeholders .btn[data-placeholder] { display: inline-flex !important; }
+.show-placeholders .card-grid[data-placeholder] { display: grid !important; }
+.show-placeholders .card[data-placeholder],
+.show-placeholders [data-placeholder] .card { border-style: dashed; }
+.placeholder-text { color: var(--muted); font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--tr-label); }
+
+/* ---- Home: landing ---- */
+.landing__tagline { margin: 0 auto var(--s-5); color: var(--ink); }
+.landing h1 { margin: 0; }
+
+/* ---- Home: sections of cards (People, Process) ---- */
+.section-head { margin-bottom: var(--s-6); }
+.section-head .card__title { margin-bottom: 0; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min), 1fr));
+  gap: var(--s-6);
+}
+.card-grid + .group-title { margin-top: var(--s-7); }
+.group-title { margin-bottom: var(--s-4); }
+
+/* Zoomed out below 40% (label mode): small cards in a grid are too narrow for a
+   readable title, so they show as plain blocks; the section titles carry the labels. */
+.world.is-label-mode .card-grid .card { padding: var(--s-6); }
+.world.is-label-mode .card-grid .card > * { visibility: hidden; }
+.world.is-label-mode .card-grid .card .card__title { font-size: var(--fs-h3); }
+.world.is-label-mode .card-grid .card .code-tag { font-size: var(--fs-label); }
+
+/* About: studio text on the left, a pointer to Process in the space on the right */
+.about__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(var(--card-min), 1fr);
+  grid-template-areas: "text aside";
+  gap: var(--s-7);
+  align-items: center;
+}
+.about__layout .about__text { grid-area: text; }
+.about__aside { grid-area: aside; }
+.about__aside p { color: var(--ink); margin-bottom: var(--s-4); }
+@media (max-width: 599px) {
+  .about__layout { grid-template-columns: 1fr; grid-template-areas: "text" "aside"; }
+}
+
+/* About: the studio text */
+.about__text p:not(.about__lead) { max-width: var(--measure); }
+.about__lead {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--w-light);
+  letter-spacing: var(--tr-h2);
+  color: var(--ink);
+}
+
+/* ---- Home: project windows around the logo (js/glimpses.js) ---- */
+html:not(.js) .glimpses { display: none; }
+.glimpse {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-2);
+  background: var(--paper);
+  border: var(--hair) solid var(--line);
+  border-radius: var(--r-field);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(var(--rise));
+  pointer-events: none;
+  transition: opacity var(--glimpse-fade) var(--ease), transform var(--glimpse-fade) var(--ease);
+}
+.glimpse.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.glimpse__img { flex: 1; min-height: 0; overflow: hidden; border-radius: var(--r-chip); background: var(--stone); }
+.glimpse__img img { width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform var(--t-slow) var(--ease); }
+.glimpse:hover .glimpse__img img { transform: scale(var(--hover-scale)); }
+.glimpse__cap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.glimpse:hover .glimpse__cap { color: var(--maroon); }
+
+/* ---- Home: About (left) and Reviews (right), one stop (R21) ---- */
+.about-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--card-min) * 2), 1fr));
+  gap: var(--s-7);
+  align-items: start;
+}
+.about__reviews .reviews__list { columns: 2 var(--card-min); }
+
+/* ---- Home: Start a project (left) and Contact (right), one stop (R20) ---- */
+.contact-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--card-min) * 2), 1fr));
+  gap: var(--s-7);
+  align-items: start;
+}
+
+/* ---- Home: Contact ---- */
+.contact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr));
+  gap: var(--s-6);
+  align-items: start;
+}
+.contact__list { display: grid; gap: var(--s-5); margin: 0; }
+.contact__list dt { color: var(--muted); margin-bottom: var(--s-1); }
+.contact__list dd { margin: 0; }
+.contact__list address { font-style: normal; color: var(--ink); margin-bottom: var(--s-2); }
+.contact__list a:not(.btn) { display: inline-flex; align-items: center; min-height: var(--touch); }
+.contact__map {
+  aspect-ratio: var(--map-ratio);
+  border: var(--hair) solid var(--line);
+  border-radius: var(--r-field);
+  background: var(--stone);
+  overflow: hidden;
+}
+.contact__map iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* ---- Home: Process (R20) ---- */
+.process-stages, .process-cards, .philosophy { margin-top: var(--s-6); }
+.process-cards { grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr)); } /* the three cards share the full width */
+.stages { list-style: none; padding: 0; margin: var(--s-5) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--s-8) * 2.5), 1fr)); gap: var(--s-5); position: relative; }
+.stages::before { content: ""; position: absolute; left: var(--s-6); right: var(--s-6); top: var(--s-6); border-top: var(--hair) dashed var(--dot); }
+.stages li { position: relative; display: grid; gap: var(--s-2); justify-items: start; }
+.stage__mark { width: var(--s-8); height: var(--s-8); display: grid; place-items: center; border-radius: 50%; background: var(--paper); border: var(--hair) solid var(--maroon); color: var(--maroon); }
+.stage__mark .icon { width: var(--s-5); height: var(--s-5); }
+.stage__no { color: var(--muted); }
+.stages h4 { font-size: var(--fs-body-l); font-weight: var(--w-semibold); color: var(--ink); }
+.stages p { font-size: var(--fs-small); color: var(--text); }
+.process__note { color: var(--ink); font-weight: var(--w-semibold); }
+.points { list-style: none; padding: 0; margin: var(--s-3) 0; display: grid; gap: var(--s-3); }
+.points li { display: grid; grid-template-columns: var(--s-5) 1fr; gap: var(--s-3); align-items: start; color: var(--ink); }
+.points .icon { width: var(--s-5); height: var(--s-5); color: var(--maroon); }
+.more { margin-top: var(--s-4); }
+.more summary { cursor: pointer; color: var(--maroon); min-height: var(--touch); display: inline-flex; align-items: center; }
+.more p { margin-top: var(--s-2); }
+.philosophy { background: var(--maroon); border-color: var(--maroon); color: var(--cream); }
+.philosophy .card__ref, .philosophy .more summary { color: var(--cream); }
+.philosophy__tag { background: var(--cream); color: var(--maroon); }
+.philosophy__lead { font-size: var(--fs-display); line-height: var(--lh-display); font-weight: var(--w-light); letter-spacing: var(--tr-display); color: var(--cream); margin: var(--s-4) 0 var(--s-5); }
+.philosophy__words { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); color: var(--cream); margin-bottom: var(--s-5); }
+.philosophy__line, .philosophy__tagline { color: var(--cream); }
+.philosophy__tagline { margin-top: var(--s-4); }
+
+/* ---- Home: client reviews (copied from Google, R17) ----
+   Laid out in columns so short and long reviews sit together without gaps. */
+.reviews__list { columns: 3 var(--card-min); column-gap: var(--s-5); margin-bottom: var(--s-5); }
+.review {
+  break-inside: avoid;
+  margin: 0 0 var(--s-5);
+  padding: var(--s-5);
+  display: grid;
+  gap: var(--s-3);
+  background: var(--stone);
+  border-radius: var(--r-field);
+}
+.review__text { margin: 0; font-style: italic; color: var(--text); }   /* italic: client voices (guide 2.3) */
+.review__text p + p { margin-top: var(--s-3); }
+.review__by { color: var(--muted); }
+.reviews__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+.stars { display: inline-flex; gap: var(--s-1); }
+.star { width: var(--icon); height: var(--icon); fill: var(--maroon); }
+
+/* ---- Home: enquiry form (Start a project) ---- */
+.enquiry { display: grid; gap: var(--s-4); margin-top: var(--s-5); }
+.enquiry__status { padding: var(--s-3) var(--s-4); border-radius: var(--r-field); background: var(--maroon-tint); color: var(--maroon); }
+
+/* A row of buttons (Start a project) */
+.button-row { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+
+/* Person card */
+.person__photo {
+  aspect-ratio: var(--photo-ratio);
+  margin-bottom: var(--s-4);
+  border-radius: var(--r-field);
+  background: var(--stone);
+  border: var(--hair) dashed var(--line);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.person__photo img { width: 100%; height: 100%; object-fit: cover; }
+.person__role { color: var(--muted); margin-bottom: var(--s-3); }
+

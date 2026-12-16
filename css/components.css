@@ -1,0 +1,366 @@
+/* ==========================================================================
+   Components (guide 2.4, 2.5, 4.2, 4.4). Uses tokens.css only.
+   ========================================================================== */
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--touch);
+  padding: 0 var(--s-5);
+  border-radius: var(--r-pill);
+  border: var(--hair) solid transparent;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.btn--primary { background: var(--maroon); color: var(--cream); }
+.btn--primary:hover { background: var(--maroon-hover); color: var(--cream); }
+.btn--secondary { background: var(--ink); color: var(--cream); }
+.btn--secondary:hover { color: var(--cream); }
+.btn--outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn--outline:hover { color: var(--ink); background: var(--paper); }
+
+/* ---- Form fields (guide 2.5): 44 px, white, 1 px line, 12 px radius, mono label above ---- */
+.field { display: grid; gap: var(--s-2); }
+.field label { color: var(--ink); }
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--s-2) var(--s-3);
+  background: var(--white);
+  border: var(--hair) solid var(--line);
+  border-radius: var(--r-field);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.field textarea { resize: vertical; line-height: var(--lh-body); }
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible { outline: var(--focus-w) solid var(--maroon); outline-offset: var(--focus-w); }
+.field [aria-invalid="true"] { border-color: var(--maroon); }
+.field__error { color: var(--maroon); font-size: var(--fs-small); }
+.field__error::before { content: "! "; font-weight: var(--w-semibold); } /* never colour alone (guide 2.2) */
+.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr)); gap: var(--s-4); }
+
+/* ---- Code tag, e.g. 01 // OVERVIEW ---- */
+.code-tag {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: var(--r-tag);
+  padding: var(--s-1) var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---- Card (guide 2.4) ---- */
+.card {
+  position: relative;
+  background: var(--paper);
+  border: var(--hair) solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--s-6);
+}
+/* Two small + registration marks outside opposite corners */
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  width: var(--s-3);
+  height: var(--s-3);
+  background:
+    linear-gradient(var(--muted), var(--muted)) center / 100% var(--hair) no-repeat,
+    linear-gradient(var(--muted), var(--muted)) center / var(--hair) 100% no-repeat;
+  pointer-events: none;
+}
+.card::before { top: calc(-1 * var(--s-5)); left: calc(-1 * var(--s-5)); }
+.card::after { bottom: calc(-1 * var(--s-5)); right: calc(-1 * var(--s-5)); }
+
+.card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-4);
+  margin-bottom: var(--s-5);
+}
+.card__ref { color: var(--muted); }
+.card__title { margin-bottom: var(--s-3); }
+.card__body > * + * { margin-top: var(--s-4); }
+
+/* ---- Fixed canvas UI: HUD, list link, minimap, pointers ---- */
+.ui-panel {
+  background: var(--paper);
+  border: var(--hair) solid var(--line);
+  border-radius: var(--r-field);
+  box-shadow: var(--shadow-card);
+}
+
+.hud {
+  position: fixed;
+  top: var(--s-4);
+  left: var(--s-4);
+  z-index: var(--z-ui);
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-1) var(--s-1) var(--s-1) var(--s-4);
+  color: var(--ink);
+}
+.hud__readout { display: flex; gap: var(--s-4); font-variant-numeric: tabular-nums; }
+.hud__readout span { min-width: 9ch; }
+.hud__readout span:last-child { min-width: 5ch; }
+.hud .btn { min-height: var(--touch); }
+
+.list-link {
+  position: fixed;
+  top: var(--s-4);
+  right: var(--s-4);
+  z-index: var(--z-ui);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding: 0 var(--s-4);
+  color: var(--ink);
+  text-decoration: none;
+}
+.list-link:hover { color: var(--maroon); }
+
+.minimap {
+  position: fixed;
+  right: var(--s-4);
+  bottom: var(--s-4);
+  z-index: var(--z-ui);
+  width: var(--minimap-w);
+  height: var(--minimap-h);
+  overflow: hidden;
+  cursor: pointer;
+}
+.minimap__box,
+.minimap__view { left: 0; top: 0; }
+.minimap__box {
+  position: absolute;
+  border: var(--hair) solid var(--muted);
+  background: var(--white);
+}
+.minimap__view {
+  position: absolute;
+  border: var(--stroke) solid var(--maroon);
+  pointer-events: none;
+}
+
+.pointer {
+  position: fixed;
+  z-index: var(--z-ui);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--touch);
+  padding: 0 var(--s-4) 0 var(--s-3);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--maroon);
+  color: var(--cream);
+  white-space: nowrap;
+  transition: opacity var(--t-base) var(--ease), background-color var(--t-fast) var(--ease);
+}
+.pointer:hover { background: var(--maroon-hover); }
+.pointer svg { width: var(--icon); height: var(--icon); flex: none; }
+.pointer[hidden] { display: none; }
+
+/* Icons: inline stroke SVG, currentColor (guide 2.5) */
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- List view panel (guide 4.1, 9.3) ---- */
+.list-view {
+  position: fixed;
+  top: var(--s-4);
+  right: var(--s-4);
+  bottom: var(--s-4);
+  z-index: var(--z-panel);
+  width: min(calc(100vw - 2 * var(--s-4)), calc(var(--s-8) * 6));
+  overflow-y: auto;
+  padding: var(--s-6);
+  border-radius: var(--r-card);
+}
+.list-view__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--s-5);
+}
+.list-view ol { list-style: none; padding: 0; }
+.list-view li + li { border-top: var(--hair) solid var(--line); }
+.list-view li a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-4) 0;
+  min-height: var(--touch);
+  color: var(--ink);
+  text-decoration: none;
+}
+.list-view li a:hover .list-view__name { color: var(--maroon); }
+.list-view__code { color: var(--muted); }
+.list-view__name { font-size: var(--fs-body-l); }
+
+/* Without JS, the list panel opens with the #list-view link (CSS :target) */
+.list-view:target {
+  position: fixed !important;
+  width: min(calc(100vw - 2 * var(--s-4)), calc(var(--s-8) * 6)) !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: var(--s-6) !important;
+  overflow-y: auto !important;
+  clip: auto !important;
+  clip-path: none !important;
+  white-space: normal !important;
+}
+
+/* ---- Floating logo hub (guide 4.4) ---- */
+.hub {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-hub);
+  width: var(--hub);
+  height: var(--hub);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--maroon);
+  /* a thin maroon ring with a small stone gap, so the disc reads as a button */
+  box-shadow:
+    0 0 0 var(--s-1) var(--stone),
+    0 0 0 calc(var(--s-1) + var(--hair)) var(--maroon),
+    var(--shadow-lift);
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  transition: background-color var(--t-fast) var(--ease);
+}
+.hub:hover { background: var(--maroon-hover); }
+.hub.is-dragging { cursor: grabbing; }
+/* after a menu choice the hub glides to its next spot, with its label */
+.hub.is-traveling,
+.hub-hint.is-traveling { transition: transform var(--t-slow) var(--ease), background-color var(--t-fast) var(--ease), opacity var(--t-base) var(--ease); }
+/* Home: the hub calls for attention with a gentle bounce until it is first opened:
+   a hop up, back down, a smaller hop, then a rest (Teja, R19).
+   The separate "translate" property only adds a straight up-and-down offset on top
+   of the hub's position, so it can never drift sideways or off the screen. */
+@keyframes hub-bounce {
+  0%   { translate: 0 0; }
+  12%  { translate: 0 var(--bounce-height); }
+  24%  { translate: 0 0; }
+  33%  { translate: 0 calc(var(--bounce-height) * 0.4); }
+  42%  { translate: 0 0; }
+  100% { translate: 0 0; }
+}
+.hub.is-calling { animation: hub-bounce var(--bounce-period) ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hub.is-calling { animation: none; } }
+
+/* The "Click to start" label beside the hub */
+.hub-hint {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-hub);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  border: var(--hair) solid var(--line);
+  color: var(--maroon);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity var(--t-base) var(--ease);
+}
+.hub-hint[hidden] { display: none; }
+.hub-hint.is-calling { border-color: var(--maroon); }
+/* while the menu is open the label steps back */
+body.hub-open .hub-hint { opacity: 0; }
+
+.hub img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+@media (max-width: 1023px) { .hub { width: var(--hub-tablet); height: var(--hub-tablet); } }
+@media (max-width: 599px)  { .hub { width: var(--hub-phone);  height: var(--hub-phone); } }
+
+.hub-menu { position: fixed; inset: 0; z-index: var(--z-scrim); }
+.hub-menu[hidden] { display: none; }
+.hub-menu__scrim { position: absolute; inset: 0; background: var(--scrim); }
+.hub-menu__rings { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.hub-menu__rings circle { fill: none; stroke: var(--line); stroke-width: var(--hair); stroke-dasharray: var(--s-1) var(--s-2); }
+
+.ring-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--ring-item);
+  height: var(--ring-item);
+  padding: 0 var(--s-4);
+  border: var(--hair) solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-mono);
+  font-size: var(--fs-chip);
+  line-height: 1;
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.ring-item[hidden] { display: none; }
+/* While the hub is dragged with the menu open, items glide to their new places */
+.hub-menu.is-following .ring-item {
+  transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.ring-item[aria-current="page"] { background: var(--maroon-tint); color: var(--maroon); border-color: var(--maroon); }
+.ring-item:hover,
+.ring-item:focus-visible { background: var(--maroon); color: var(--cream); border-color: var(--maroon); }
+@media (max-width: 599px) { .ring-item { height: var(--ring-item-phone); min-width: var(--ring-item-phone); } }
+
+.hub-menu__notice {
+  position: absolute;
+  left: 50%;
+  top: var(--s-6);
+  transform: translateX(-50%);
+  padding: var(--s-3) var(--s-4);
+  max-width: calc(100vw - 2 * var(--s-4));
+  color: var(--ink);
+}
+
+/* ---- Phones: no HUD, no minimap (guide 2.5, 7) ---- */
+@media (max-width: 599px) {
+  .hud, .minimap { display: none; }
+}
+@media (max-width: 1023px) {
+  .minimap { display: none; }
+}

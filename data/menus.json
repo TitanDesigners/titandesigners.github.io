@@ -1,0 +1,71 @@
+{
+  "_about": "Hub ring menu for each page (build guide 4.4). Every menu below is a PLACEHOLDER for testing the engine. Teja decides the real menus. When a menu is decided, set its status to DECIDED and the placeholder notice disappears. Item types: link (href), action (one of: overview, fit-all, zoom-in, zoom-out, toggle-grid, list-view, jump), filter (Projects only). Labels: 14 characters or fewer.",
+
+  "test": {
+    "status": "PLACEHOLDER",
+    "reveal": "together",
+    "rings": [
+      {
+        "ring": 1,
+        "items": [
+          { "id": "ph-overview",  "label": "Overview",  "type": "action", "action": "overview" },
+          { "id": "ph-zoom-in",   "label": "Zoom in",   "type": "action", "action": "zoom-in" },
+          { "id": "ph-zoom-out",  "label": "Zoom out",  "type": "action", "action": "zoom-out" },
+          { "id": "ph-list",      "label": "List view", "type": "action", "action": "list-view" }
+        ]
+      },
+      {
+        "ring": 2,
+        "items": [
+          { "id": "ph-jump-a", "label": "Go to test A", "type": "action", "action": "jump", "target": "test-a" },
+          { "id": "ph-jump-b", "label": "Go to test B", "type": "action", "action": "jump", "target": "test-b" },
+          { "id": "ph-jump-c", "label": "Go to test C", "type": "action", "action": "jump", "target": "test-c" },
+          { "id": "ph-jump-d", "label": "Go to test D", "type": "action", "action": "jump", "target": "test-d" },
+          { "id": "ph-jump-e", "label": "Go to test E", "type": "action", "action": "jump", "target": "test-e" }
+        ]
+      },
+      {
+        "ring": 3,
+        "items": [
+          { "id": "ph-fit",   "label": "Fit all",     "type": "action", "action": "fit-all" },
+          { "id": "ph-grid",  "label": "Grid on/off", "type": "action", "action": "toggle-grid" },
+          { "id": "ph-start", "label": "Start",       "type": "action", "action": "jump", "target": "start" },
+          { "id": "ph-page",  "label": "Test page",   "type": "link",   "href": "/test/" }
+        ]
+      }
+    ]
+  },
+
+  "home": {
+    "status": "DECIDED",
+    "_decided": "Teja, 16.12.2026",
+    "reveal": "together",
+    "_rings": "Teja, 16.12.2026: always three separate rings — About, Process, Contact together; Projects on its own; Home on its own.",
+    "rings": [
+      {
+        "ring": 1,
+        "items": [
+          { "id": "home-about",    "label": "About",    "type": "action", "action": "jump", "target": "about" },
+          { "id": "home-process",  "label": "Process",  "type": "action", "action": "jump", "target": "process" },
+          { "id": "home-contact",  "label": "Contact",  "type": "action", "action": "jump", "target": "contact" }
+        ]
+      },
+      {
+        "ring": 2,
+        "items": [
+          { "id": "home-projects", "label": "Projects", "type": "link",   "href": "/projects/" }
+        ]
+      },
+      {
+        "ring": 3,
+        "items": [
+          { "id": "home-start",    "label": "Home",     "type": "action", "action": "jump", "target": "start" }
+        ]
+      }
+    ]
+  },
+  "projects":     { "status": "TO DECIDE", "reveal": "together", "rings": [] },
+  "contact":      { "status": "TO DECIDE", "reveal": "together", "rings": [] },
+  "project-page": { "status": "TO DECIDE", "reveal": "together", "rings": [] },
+  "not-found":    { "status": "TO DECIDE", "reveal": "together", "rings": [] }
+}

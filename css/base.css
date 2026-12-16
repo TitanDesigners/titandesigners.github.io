@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Base: fonts, reset, type, focus, helpers. Uses tokens.css only.
+   ========================================================================== */
+
+/* ---- Self-hosted fonts (guide 2.3), Latin subset, in /assets/fonts/.
+   open-sans-latin and jetbrains-mono-latin are variable fonts: one file holds
+   all weights (300 to 600 used). The italic file holds 400 italic only. ---- */
+@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 600; font-display: swap;
+  src: url('/assets/fonts/open-sans-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Open Sans'; font-style: italic; font-weight: 400; font-display: swap;
+  src: url('/assets/fonts/open-sans-italic-latin.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url('/assets/fonts/jetbrains-mono-latin.woff2') format('woff2'); }
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--stone);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--w-regular);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Type roles (guide 2.3). Headings are sentence case. ---- */
+.t-display { font-size: var(--fs-display); line-height: var(--lh-display); font-weight: var(--w-light); letter-spacing: var(--tr-display); color: var(--ink); }
+h1, .t-h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: var(--w-light); letter-spacing: var(--tr-h1); color: var(--ink); }
+h2, .t-h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--w-regular); letter-spacing: var(--tr-h2); color: var(--ink); }
+h3, .t-h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--w-semibold); color: var(--ink); }
+.t-body-l { font-size: var(--fs-body-l); }
+.t-small, small { font-size: var(--fs-small); line-height: var(--lh-small); }
+p { max-width: var(--measure); }
+strong { font-weight: var(--w-semibold); }
+
+.t-tagline { font-style: italic; font-size: var(--fs-tagline); line-height: var(--lh-tagline); }
+
+/* Mono label / sheet code: always uppercase, wide tracking, never sentences */
+.t-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: var(--w-regular);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+}
+.t-muted { color: var(--muted); }
+
+a { color: var(--maroon); text-underline-offset: 0.2em; text-decoration-thickness: var(--hair); }
+a:hover { color: var(--maroon-hover); }
+
+/* ---- Focus (guide 8): 2 px maroon ring with offset, everywhere ---- */
+:focus-visible {
+  outline: var(--focus-w) solid var(--maroon);
+  outline-offset: var(--focus-w);
+}
+
+/* ---- Helpers ---- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link: hidden until focused (guide 4.4) */
+.skip-link {
+  position: fixed;
+  top: var(--s-3);
+  left: var(--s-3);
+  z-index: var(--z-skip);
+  transform: translateY(calc(-100% - var(--s-6)));
+  background: var(--ink);
+  color: var(--cream);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-pill);
+  text-decoration: none;
+}
+.skip-link:focus { transform: none; color: var(--cream); }
+
+/* ---- Reduced motion (guide 0.6, 4.1) ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
