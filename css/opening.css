@@ -1,0 +1,74 @@
+/* The Home opening (js/opening.js). --k = 1 / opening zoom, so text has its normal size when the page opens. */
+@property --lens { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.canvas .landing { max-width: none; text-align: left; }
+.opening { position: relative; --thin: calc(var(--hair) * var(--k)); }
+.opening > * { position: absolute; }
+.opening svg { left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* lines: thick outlines, fine details */
+.opening .line { fill: none; stroke: var(--accent); stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.opening .main .line { stroke-width: calc(var(--thin) * 2); transition: stroke-dashoffset 650ms var(--ease); }
+.opening .fine .line { stroke-width: calc(var(--thin) * 0.9); opacity: 0; transition: stroke-dashoffset 600ms var(--ease), opacity 150ms linear; transition-delay: calc(var(--i) * 700ms); }
+.opening .trees .line { stroke: var(--muted); stroke-width: calc(var(--thin) * 0.9); opacity: 0; transition: stroke-dashoffset 1600ms var(--ease) 300ms, opacity 300ms linear 300ms; }
+.go-lines .main .line { stroke-dashoffset: 0; }
+.is-free .main .line { stroke-dasharray: none; transition: none; }
+.go-fine .fine .line { stroke-dashoffset: 0; opacity: 0.8; }
+.is-turning .fine .line { transition-delay: 0ms; transition-duration: 350ms; }
+.go-words .trees .line { stroke-dashoffset: 0; opacity: 0.55; }
+.opening__logo, .opening svg, .opening__shadow { pointer-events: none; }
+.opening__logo { opacity: 0; transition: opacity 350ms var(--ease); }
+.go-logo .opening__logo { opacity: 1; }
+
+/* the picture: soft at its sides and foot, and see-through round the mouse */
+.opening__photo { display: block; opacity: 0; transition: opacity 700ms var(--ease), --lens 350ms var(--ease);
+  --m1: radial-gradient(circle var(--lens) at var(--lx, 50%) var(--ly, 50%), transparent 68%, #000 100%);
+  --m2: linear-gradient(90deg, transparent var(--f0), #000 var(--f1), #000 var(--f2), transparent var(--f3));
+  --m3: linear-gradient(#000 var(--f4), transparent var(--f5));
+  -webkit-mask-image: var(--m1), var(--m2), var(--m3); -webkit-mask-composite: source-in; mask-image: var(--m1), var(--m2), var(--m3); mask-composite: intersect; }
+.opening__photo canvas { display: block; width: 100%; height: 100%; }
+.opening__photo.is-on { opacity: 1; }
+.opening__photo.is-on.is-drawing { opacity: 0; }
+.opening__shadow { height: calc(var(--s-6) * var(--k)); opacity: 0; background: radial-gradient(closest-side, var(--ink), transparent); transition: opacity 900ms var(--ease); }
+.has-photo .opening__shadow { opacity: 0.22; }
+[data-theme="dark"] .opening__shadow { display: none; }
+
+/* the words */
+.opening__words { left: 7%; top: 47%; width: 35%; transform: translateY(-50%); }
+.opening__words p { max-width: none; margin: 0; }
+.opening__words > * { opacity: 0; translate: 0 var(--rise); transition: opacity var(--t-reveal) var(--ease), translate var(--t-reveal) var(--ease); }
+.go-words .opening__words > * { opacity: 1; translate: none; }
+.go-words .opening__words > :nth-child(3) { transition-delay: 100ms; } .go-words .opening__words > :nth-child(n+4) { transition-delay: 200ms; }
+.opening__mark { width: calc(var(--s-8) * 2.6 * var(--k)); height: auto; margin-bottom: calc(var(--s-5) * var(--k)); }
+.opening__words .t-tagline { color: var(--ink); font-size: calc(var(--fs-tagline) * var(--k)); line-height: var(--lh-tagline); }
+.opening__words .opening__say { margin: calc(var(--s-3) * var(--k)) 0; min-height: calc(var(--fs-h1) * var(--lh-h1) * 2 * var(--k)); display: flex; align-items: flex-end; color: var(--ink); font-size: calc(var(--fs-h1) * var(--k)); line-height: var(--lh-h1); font-weight: var(--w-light); letter-spacing: var(--tr-h1); text-wrap: balance; }
+.opening__what { color: var(--muted); font-size: calc(var(--fs-body) * var(--k)); line-height: var(--lh-body); }
+.opening .t-label { font-size: calc(var(--fs-label) * var(--k)); }
+.opening__words .opening__row { margin-top: calc(var(--s-5) * var(--k)); }
+.opening__name { display: inline-flex; align-items: center; min-height: calc(var(--s-6) * var(--k)); color: var(--accent); text-decoration: underline; text-underline-offset: 0.4em; }
+.opening__pick { display: flex; gap: calc(var(--s-2) * var(--k)); }
+.opening__pick button { width: calc(var(--touch) * var(--k)); height: calc(var(--touch) * var(--k)); padding: 0; border: 0; background: linear-gradient(var(--line-strong, var(--muted)), var(--line-strong, var(--muted))) center / 100% calc(var(--thin) * 1) no-repeat; cursor: pointer; opacity: 0.6; }
+.opening__pick button[aria-pressed="true"] { background-image: linear-gradient(var(--accent), var(--accent)); background-size: 100% calc(var(--thin) * 3); opacity: 1; }
+.opening__pick button:hover { opacity: 1; }
+.opening__hint { color: var(--muted); }
+.go-words.is-used .opening__hint { opacity: 0; }
+.opening__say, .opening__name { transition: opacity 300ms var(--ease); }
+.go-words.is-turning .opening__words > .opening__say, .is-turning .opening__name { opacity: 0; transition-delay: 0ms; }
+
+/* tablets and phones: the words stand above the building */
+.opening:not(.is-side) .opening__words { left: 4%; width: 92%; top: 8.5%; transform: none; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.opening:not(.is-side) .opening__mark { width: calc(var(--s-8) * 1.5 * var(--k)); margin-bottom: calc(var(--s-3) * var(--k)); }
+.opening:not(.is-side) .opening__say, .opening:not(.is-side) .opening__what { display: none; }
+.opening:not(.is-side) .opening__row { margin-top: calc(var(--s-1) * var(--k)); }
+.opening:not(.is-side) .opening__pick button { height: calc(var(--s-5) * var(--k)); }
+
+/* a phone on its side: only the essentials, smaller */
+.is-low.is-side .opening__words { top: calc((var(--s-8) + var(--s-2)) * var(--k)); transform: none; } /* below the Overview button */
+.is-low.is-side .opening__pick button { height: calc(var(--s-5) * var(--k)); }
+.is-low.is-side .opening__mark { width: calc(var(--s-8) * 1.3 * var(--k)); margin-bottom: calc(var(--s-3) * var(--k)); }
+.is-low.is-side .opening__words .opening__what, .is-low.is-side .opening__words .opening__say, .is-low.is-side .opening__words .opening__hint { display: none; }
+.is-low.is-side .opening__words .opening__row { margin-top: calc(var(--s-1) * var(--k)); }
+.is-low.is-side .opening__words .t-tagline { white-space: nowrap; }
+
+@media (max-width: 599px) { .opening:not(.is-side) .opening__words { top: 4%; } }
+@media (prefers-reduced-motion: reduce) { .opening *, .opening { transition: none !important; } }
+.at-opening .minimap { opacity: 0; pointer-events: none; }

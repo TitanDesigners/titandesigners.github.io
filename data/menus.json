@@ -1,5 +1,5 @@
 {
-  "_about": "Hub ring menu for each page (build guide 4.4). Every menu below is a PLACEHOLDER for testing the engine. Teja decides the real menus. When a menu is decided, set its status to DECIDED and the placeholder notice disappears. Item types: link (href), action (one of: overview, fit-all, zoom-in, zoom-out, toggle-grid, list-view, jump), filter (Projects only). Labels: 14 characters or fewer.",
+  "_about": "Hub ring menu for each page (build guide 4.4). Every menu below is a PLACEHOLDER for testing the engine. Teja decides the real menus. When a menu is decided, set its status to DECIDED and the placeholder notice disappears. Item types: link (href), action (one of: overview, fit-all, zoom-in, zoom-out, toggle-grid, list-view, jump, and filter on Projects only). Labels: 14 characters or fewer.",
 
   "test": {
     "status": "PLACEHOLDER",
@@ -66,23 +66,23 @@
   },
   "projects": {
     "status": "DECIDED",
-    "_decided": "PROPOSED by Claude, 22.12.2026, in the same three-ring pattern as Home. Waiting for Teja to confirm.",
+    "_decided": "Teja, 22.12.2026: the kinds of project stay in the menu; each one reshuffles the field to that kind only.",
     "reveal": "together",
     "rings": [
       {
         "ring": 1,
         "items": [
-          { "id": "pr-residential",   "label": "Residential",   "type": "action", "action": "jump", "target": "residential" },
-          { "id": "pr-commercial",    "label": "Commercial",    "type": "action", "action": "jump", "target": "commercial" },
-          { "id": "pr-institutional", "label": "Institutional", "type": "action", "action": "jump", "target": "institutional" },
-          { "id": "pr-hospitality",   "label": "Hospitality",   "type": "action", "action": "jump", "target": "hospitality" },
-          { "id": "pr-interiors",     "label": "Interiors",     "type": "action", "action": "jump", "target": "interiors" }
+          { "id": "pr-residential", "label": "Residential", "type": "action", "action": "filter", "filter": "residential" },
+          { "id": "pr-commercial", "label": "Commercial", "type": "action", "action": "filter", "filter": "commercial" },
+          { "id": "pr-institutional", "label": "Institutional", "type": "action", "action": "filter", "filter": "institutional" },
+          { "id": "pr-hospitality", "label": "Hospitality", "type": "action", "action": "filter", "filter": "hospitality" },
+          { "id": "pr-interiors", "label": "Interiors", "type": "action", "action": "filter", "filter": "interior" }
         ]
       },
       {
         "ring": 2,
         "items": [
-          { "id": "pr-all",  "label": "All projects", "type": "action", "action": "fit-all" }
+          { "id": "pr-all",  "label": "All projects", "type": "action", "action": "filter", "filter": "all" }
         ]
       },
       {
@@ -94,6 +94,32 @@
     ]
   },
   "contact":      { "status": "TO DECIDE", "reveal": "together", "rings": [] },
-  "project-page": { "status": "TO DECIDE", "reveal": "together", "rings": [] },
+  "project-page": {
+    "status": "DECIDED",
+    "_decided": "Teja, 22.12.2026: as in the approved Svasti Koramangala mockup. A link that starts with # travels along the page.",
+    "reveal": "together",
+    "rings": [
+      {
+        "ring": 1,
+        "items": [
+          { "id": "pp-plans",   "label": "Plans",   "type": "link", "href": "#homes" },
+          { "id": "pp-gallery", "label": "Gallery", "type": "link", "href": "#gallery" },
+          { "id": "pp-enquire", "label": "Enquire", "type": "link", "href": "#talk" }
+        ]
+      },
+      {
+        "ring": 2,
+        "items": [
+          { "id": "pp-projects", "label": "Projects", "type": "link", "href": "/projects/" }
+        ]
+      },
+      {
+        "ring": 3,
+        "items": [
+          { "id": "pp-home", "label": "Home", "type": "link", "href": "/" }
+        ]
+      }
+    ]
+  },
   "not-found":    { "status": "TO DECIDE", "reveal": "together", "rings": [] }
 }

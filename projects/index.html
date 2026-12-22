@@ -29,25 +29,15 @@
   <a class="skip-link t-label" href="#main">Skip to content</a>
   <a class="skip-link t-label" href="#list-view">List view</a>
 
-  <!-- The Projects canvas. The clumps of pictures and the list are drawn by js/projects.js
+  <!-- The Projects canvas: an endless field of pictures, drawn by js/projects.js
        from data/projects.json, so no project is typed into this page. -->
-  <main id="main" class="canvas" data-canvas data-zoom="--zoom-start-projects" data-read="--zoom-read-pictures" tabindex="-1">
+  <main id="main" class="canvas" data-canvas data-zoom="--zoom-start-projects" data-zoom-small="--zoom-start-projects-small" data-zoom-min="--zoom-min-projects" tabindex="-1">
+    <h1 class="visually-hidden">Projects</h1>
     <div class="ground" aria-hidden="true"><div class="ground__dots"></div></div>
-    <div class="world">
-      <div class="ambient" aria-hidden="true"></div>
-      <svg class="axes" width="1" height="1" overflow="visible" aria-hidden="true"></svg>
-      <section class="cluster landing projects-start" id="start" data-cluster data-x="0" data-y="0" data-w="1060" data-mw="640" data-tw="640"
-               data-code="00 // PROJECTS" data-name="Projects">
-        <h1>Projects</h1>
-        <nav class="kinds" aria-label="Kinds of project"></nav>
-        <div class="landing__howto t-label">
-          <span>Drag to move</span>
-          <span>Scroll to zoom</span>
-        </div>
-        <noscript><p>The projects need JavaScript to show. You can also write to <a href="mailto:architect@titandesigners.com">architect@titandesigners.com</a>.</p></noscript>
-      </section>
-    </div>
+    <div class="world"><div class="field"></div></div>
+    <noscript><p>The projects need JavaScript to show. You can also write to <a href="mailto:architect@titandesigners.com">architect@titandesigners.com</a>.</p></noscript>
   </main>
+  <p class="field-hint t-label" role="status">Drag any way <span class="for-mouse">Scroll to zoom</span><span class="for-touch">Pinch to zoom</span></p>
 
   <section id="list-view" class="list-view ui-panel visually-hidden" aria-labelledby="list-title">
     <div class="list-view__head">
@@ -62,7 +52,6 @@
   <script src="/js/canvas.js"></script>
   <script src="/js/ground.js"></script>
   <script src="/js/wayfinding.js"></script>
-  <script src="/js/reveal.js"></script>
   <script src="/js/hub.js"></script>
   <script src="/js/cursor.js"></script>
   <script src="/js/projects.js"></script>

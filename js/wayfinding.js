@@ -13,6 +13,8 @@
   TD.wayfinding = {
     init: function () {
       buildHud();
+      /* a page without sections (the endless Projects field) needs no small map or pointers */
+      if (!C.clusters().length) { C.onChange(updateHud); return; }
       buildMinimap();
       buildPointers();
       C.onChange(function () { updateHud(); updateMinimap(); wakeMinimap(); updatePointers(); });

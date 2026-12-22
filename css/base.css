@@ -4,11 +4,14 @@
 
 /* ---- Self-hosted fonts (guide 2.3), Latin subset, in /assets/fonts/.
    open-sans-latin is a variable font: one file holds
-   all weights (300 to 600 used). The italic file holds 400 italic only. ---- */
+   all weights (300 to 600 used). The italic file holds 400 italic only.
+   jetbrains-mono-latin is for small labels, buttons and project facts only. ---- */
 @font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 600; font-display: swap;
   src: url('/assets/fonts/open-sans-latin.woff2') format('woff2'); }
 @font-face { font-family: 'Open Sans'; font-style: italic; font-weight: 400; font-display: swap;
   src: url('/assets/fonts/open-sans-italic-latin.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap;
+  src: url('/assets/fonts/jetbrains-mono-latin.woff2') format('woff2'); }
 
 /* ---- Reset ---- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -44,6 +47,7 @@ strong { font-weight: var(--w-semibold); }
 
 /* Label / sheet code: small capitals, never sentences */
 .t-label {
+  font-family: var(--font-mono);
   font-size: var(--fs-label);
   line-height: var(--lh-label);
   font-weight: var(--w-medium);

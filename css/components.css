@@ -12,7 +12,7 @@
   padding: 0 var(--s-5);
   border-radius: var(--r-pill);
   border: var(--hair) solid transparent;
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: var(--tr-label);
   text-transform: uppercase;
@@ -60,7 +60,7 @@
   color: var(--on-ink);
   border-radius: var(--r-tag);
   padding: var(--s-1) var(--s-2);
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: var(--fs-label);
   line-height: var(--lh-label);
   letter-spacing: var(--tr-label);
@@ -326,7 +326,7 @@ body.hub-open .hub-hint { opacity: 0; }
   background: var(--paper);
   color: var(--ink);
   box-shadow: var(--shadow-card);
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: var(--fs-chip);
   line-height: 1;
   letter-spacing: var(--tr-item);

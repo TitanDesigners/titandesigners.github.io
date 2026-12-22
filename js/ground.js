@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ground.js — ambient marks and axis lines (guide 4.1, 4.3)
+   ground.js — ambient marks (guide 4.1, 4.3)
    The dot grid itself is pure CSS (see canvas.js render()).
    Here we add sparse decorative marks on the empty ground beyond the
    content. Each 1,600 px chunk gets its marks from a fixed seed, so the
@@ -20,7 +20,7 @@
   var DOT_GROWTH = 0.35;
   var DOT_FADE_MIN = 0.45;
 
-  var layer, axes, chunk, groundEl, dotSize, zoomMin, lastZoom = null;
+  var layer, chunk, groundEl, dotSize, zoomMin, lastZoom = null;
   var active = new Map();     // chunk key -> list of DOM nodes
   var pool = [];
   var created = 0;
@@ -29,14 +29,12 @@
   TD.ground = {
     init: function () {
       layer = document.querySelector('.ambient');
-      axes = document.querySelector('.axes');
       groundEl = document.querySelector('.ground');
       chunk = TD.tokenNum('--chunk');
       dotSize = TD.tokenNum('--dot-size');
       zoomMin = TD.tokenNum('--zoom-min');
-      drawAxes();
       C.onChange(function (cam) { updateDots(cam.zoom); update(); });
-      C.onRebase(function () { clearAll(); drawAxes(); });
+      C.onRebase(function () { clearAll(); });
     }
   };
 
@@ -85,14 +83,9 @@
     var marks = [];
     for (var i = 0; i < count; i++) {
       var p = r();
-      var type = p < 0.75 ? 'cross' : 'axis'; // no coordinate texts (Teja, 22.12.2026)
-      marks.push({
-        type: type,
-        x: x0 + Math.floor(r() * 8) * 200,
-        y: y0 + Math.floor(r() * 8) * 200,
-        vertical: r() < 0.5,
-        length: 400 + Math.floor(r() * 3) * 200
-      });
+      var x = x0 + Math.floor(r() * 8) * 200, y = y0 + Math.floor(r() * 8) * 200;
+      if (p < 0.75) marks.push({ x: x, y: y }); // small crosses only: no coordinate texts, no dashed lines (Teja, 22.12.2026)
+      r(); r(); // keeps every cross where it was
     }
     return marks;
   }
@@ -110,22 +103,10 @@
 
   function fill(node, m) {
     var bs = C.base();
-    node.className = 'amb amb--' + m.type;
+    node.className = 'amb amb--cross';
     node.style.left = (m.x - bs.x) + 'px';
     node.style.top = (m.y - bs.y) + 'px';
-    node.style.width = '';
-    node.style.height = '';
-    if (m.type === 'cross') {
-      node.innerHTML = CROSS;
-    } else {
-      if (m.vertical) {
-        node.className += ' is-vertical';
-        node.style.height = m.length + 'px';
-      } else {
-        node.style.width = m.length + 'px';
-      }
-      node.innerHTML = '';
-    }
+    node.innerHTML = CROSS;
   }
 
   function release(key) {
@@ -144,6 +125,7 @@
   /* ---------- keep marks only near the view ---------- */
 
   function update() {
+    if (!layer) return; // this page has no small crosses
     var v = C.viewRect();
     var cx0 = Math.floor(v.minX / chunk) - 1, cx1 = Math.floor(v.maxX / chunk) + 1;
     var cy0 = Math.floor(v.minY / chunk) - 1, cy1 = Math.floor(v.maxY / chunk) + 1;
@@ -177,47 +159,5 @@
       }
       active.set(key, nodes);
     }
-  }
-
-  /* ---------- the network of dashed lines (Teja, 16.12.2026) ---------- */
-  /* The first section (the logo, at the centre) is linked to every other
-     section, like spokes. The other sections are also linked to their
-     neighbours around the centre, so together they form a web. */
-  function drawAxes() {
-    var list = C.clusters();
-    if (!axes || list.length < 2) return;
-    var bs = C.base();
-    var ns = 'http://www.w3.org/2000/svg';
-    axes.innerHTML = '';
-    var hub = list[0];
-    var around = list.slice(1).sort(function (a, b) {
-      return Math.atan2(a.y - hub.y, a.x - hub.x) - Math.atan2(b.y - hub.y, b.x - hub.x);
-    });
-
-    function link(a, b) {
-      var line = document.createElementNS(ns, 'line');
-      line.setAttribute('vector-effect', 'non-scaling-stroke'); // stays a 1 px hairline at any zoom
-      line.setAttribute('x1', a.x - bs.x); line.setAttribute('y1', a.y - bs.y);
-      line.setAttribute('x2', b.x - bs.x); line.setAttribute('y2', b.y - bs.y);
-      axes.appendChild(line);
-    }
-
-    /* Size the drawing layer to cover the whole network: browsers skip painting
-       lines that fall outside a (nearly) zero-size layer. */
-    var pad = TD.tokenNum('--s-8');
-    var xs = list.map(function (c) { return c.x - bs.x; }), ys = list.map(function (c) { return c.y - bs.y; });
-    var x0 = Math.min.apply(null, xs) - pad, y0 = Math.min.apply(null, ys) - pad;
-    var w = Math.max.apply(null, xs) + pad - x0, h = Math.max.apply(null, ys) + pad - y0;
-    axes.setAttribute('viewBox', x0 + ' ' + y0 + ' ' + w + ' ' + h);
-    axes.setAttribute('width', w);
-    axes.setAttribute('height', h);
-    axes.style.left = x0 + 'px';
-    axes.style.top = y0 + 'px';
-
-    around.forEach(function (c) { link(hub, c); });              // spokes
-    if (around.length === 2) link(around[0], around[1]);        // one rim line
-    if (around.length > 2) around.forEach(function (c, i) {            // the rim, closed
-      link(c, around[(i + 1) % around.length]);
-    });
   }
 })();

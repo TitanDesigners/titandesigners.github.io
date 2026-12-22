@@ -35,7 +35,8 @@
   --overlay: rgba(20, 20, 19, 0.92);
 
   /* ---- Type (guide 2.3) ---- */
-  --font-sans: 'Open Sans', system-ui, sans-serif; /* the only font on the site (Teja, 22.12.2026) */
+  --font-sans: 'Open Sans', system-ui, sans-serif; /* headings and reading */
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace; /* small labels, buttons, project facts (Teja, 22.12.2026) */
 
   /* added: weights */
   --w-light: 300;
@@ -98,6 +99,7 @@
   --t-base: 320ms;
   --t-slow: 700ms;
   --t-reveal: 800ms;       /* added: card reveal, guide says 600 to 900 ms */
+  --t-shuffle: 1100ms;     /* added: pictures travelling to a new place on Projects */
   --stagger-card: 80ms;    /* added */
   --stagger-ring: 60ms;    /* added */
   --stagger-item: 30ms;    /* added */
@@ -106,11 +108,7 @@
   --hover-scale: 1.02;     /* added: photo hover */
   --dim: 0.25;             /* added: non-matching card opacity (guide 5.2) */
 
-  /* added (Home project windows, Teja 16.12.2026): how they come and go */
-  --glimpse-fade: 900ms;   /* fade in / out */
-  --glimpse-show: 4500ms;  /* how long one project stays (plus up to 1.5 s, so they do not all leave together) */
-  --glimpse-step: 1000ms;  /* how often the windows are checked */
-  --glimpse-min: 3;        /* windows always showing around the logo; a new one arrives before an old one leaves (Teja, 22.12.2026) */
+  --opening-hold: 3000ms;  /* Home opening: how long each building stays before the next (Teja, 22.12.2026) */
 
   /* added (Teja, 16.12.2026): the hub bounces on Home until it is first opened */
   --bounce-height: -10px;  /* the first hop up (the second is smaller) */
@@ -123,9 +121,17 @@
   --zoom-min: 0.25;        /* added: guide 4.1; goes lower by itself where needed, so the smallest zoom always shows everything */
   --zoom-max: 1.8;         /* added */
   --zoom-read: 0.8;        /* a menu choice opens a section at this size or larger, so its text can be read (Teja, 22.12.2026) */
-  --zoom-read-pictures: 0.4; /* the same for the picture groups on Projects */
   --zoom-start: 1;         /* added: desktop opening zoom, open decision 11 */
-  --zoom-start-projects: 0.6; /* added: the Projects canvas opens wider, so the clumps show around the title */
+  --zoom-start-projects: 0.85;       /* the endless Projects field (Teja, 22.12.2026) */
+  --zoom-start-projects-small: 0.9; /* the same on phones and tablets */
+  --zoom-min-projects: 0.5;         /* stepping right back on Projects */
+  /* Projects: every picture has its own cell, much larger than the picture, so there is open space all round (Teja, 22.12.2026) */
+  --cell-w: 980px;  --cell-h: 830px;  --cell-pic: 680px;  --cell-gap: 160px;  --cell-cap: 72px;
+  --cell-w-phone: 400px;  --cell-h-phone: 440px;  --cell-pic-phone: 360px;  --cell-gap-phone: 48px;  --cell-cap-phone: 32px;
+  --zoom-far: 0.7;                  /* below this only the project names show, larger */
+  --detail-w: 320px;       /* the details beside a clicked picture (Teja, 22.12.2026) */
+  --open-scale: 1.08;      /* how much that picture grows */
+  --step-back: 0.4;        /* how strongly the other pictures show meanwhile */
   --zoom-start-tablet: 0.6;
   --zoom-start-phone: 0.5;
   --minimap-w: 160px;      /* added: guide 2.5 */

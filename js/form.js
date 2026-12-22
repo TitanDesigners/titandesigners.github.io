@@ -103,3 +103,15 @@
     }
   };
 })();
+
+/* Phones and tablets: a button opens and closes the enquiry form (Teja, 22.12.2026).
+   On a computer the form is always open (css/pages.css). */
+(function () {
+  'use strict';
+  var button = document.querySelector('.enquiry-open');
+  if (!button) return;
+  button.addEventListener('click', function () {
+    button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+    button.dispatchEvent(new Event('toggle')); // tells the canvas the section changed height
+  });
+})();

@@ -52,8 +52,8 @@
     ground = viewport.querySelector('.ground');
 
     zoomMax = TD.tokenNum('--zoom-max');
-    zoomRead = TD.tokenNum(viewport.dataset.read || '--zoom-read');
-    marks = [].slice.call(viewport.querySelectorAll('.ambient, .axes'));
+    zoomRead = TD.tokenNum('--zoom-read');
+    marks = [].slice.call(viewport.querySelectorAll('.ambient'));
     gridMinor = TD.tokenNum('--grid-minor');
     gridMajor = TD.tokenNum('--grid-major');
     chunk = TD.tokenNum('--chunk');
@@ -62,8 +62,8 @@
     readClusters();
 
     var w = window.innerWidth;
-    cam.zoom = w < 600 ? TD.tokenNum('--zoom-start-phone')
-             : w < 1024 ? TD.tokenNum('--zoom-start-tablet')
+    cam.zoom = w < 600 ? TD.tokenNum(viewport.dataset.zoomSmall || '--zoom-start-phone')
+             : w < 1024 ? TD.tokenNum(viewport.dataset.zoomSmall || '--zoom-start-tablet')
              : TD.tokenNum(viewport.dataset.zoom || '--zoom-start'); // a page may name its own opening zoom token
 
     bindPointer();
@@ -76,6 +76,7 @@
       if (vw !== layoutW) relayout(); else setZoomMin(); // phones change only the height when the address bar hides
       requestFrame();
     });
+    world.addEventListener('toggle', noteHeight, true);
     /* The viewport hides overflow, but focusing a card can still scroll it. Undo that. */
     viewport.addEventListener('scroll', function () { viewport.scrollLeft = 0; viewport.scrollTop = 0; });
 
@@ -102,10 +103,21 @@
     for (var i = 0; i < rebaseFns.length; i++) rebaseFns[i](base);
   }
 
+  /* "Read more" opens downwards: the section keeps its top edge and only its height is noted */
+  function noteHeight(e) {
+    var el = e.target.closest && e.target.closest('[data-cluster]'), c = el && C.getCluster(el.id);
+    if (!c || c.h === el.offsetHeight) return;
+    c.y += (el.offsetHeight - c.h) / 2;
+    c.h = el.offsetHeight;
+    computeBounds();
+    setZoomMin();
+    requestFrame();
+  }
+
   /* The smallest zoom always shows the whole canvas, on any screen */
   function setZoomMin() {
     zoomMin = 0;
-    zoomMin = Math.min(TD.tokenNum('--zoom-min'), fitZoom(
+    zoomMin = Math.min(TD.tokenNum(viewport.dataset.zoomMin || '--zoom-min'), fitZoom(
       Math.max(Math.abs(bounds.minX), Math.abs(bounds.maxX)),
       Math.max(Math.abs(bounds.minY), Math.abs(bounds.maxY))));
   }
@@ -362,6 +374,7 @@
 
   /* Overview and the 0 key: glide to the origin and fit all content around it */
   C.overview = function () {
+    if (!clusters.length) { C.glideTo(cam.x, cam.y, zoomMin); return; } // an endless field has no centre: simply step back
     var hw = Math.max(Math.abs(bounds.minX), Math.abs(bounds.maxX));
     var hh = Math.max(Math.abs(bounds.minY), Math.abs(bounds.maxY));
     C.glideTo(0, 0, fitZoom(hw, hh));
@@ -395,7 +408,7 @@
 
   C.toggleGrid = function () {
     gridOn = !gridOn;
-    viewport.querySelectorAll('.ground, .ambient, .axes').forEach(function (el) {
+    viewport.querySelectorAll('.ground, .ambient').forEach(function (el) {
       el.classList.toggle('is-grid-off', !gridOn);
     });
   };
@@ -443,9 +456,14 @@
 
     viewport.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      /* typing, selecting text or choosing in a form field must not drag the canvas */
-      if (e.target.closest && e.target.closest('input, textarea, select, label, iframe')) return;
+      /* With a mouse, typing or selecting text in a form field must not drag the canvas.
+         Fingers may start anywhere, also on the form: on a phone it fills the whole
+         screen, so ignoring it left Contact stuck (Teja, 22.12.2026). A tap still
+         opens the field. */
+      if (e.pointerType === 'mouse' && e.target.closest && e.target.closest('input, textarea, select, label')) return;
       stopMotion();
+      /* a first finger always starts afresh, so a finger the phone lost track of cannot jam the canvas */
+      if (e.isPrimary) { pointers.clear(); drag = null; pinch = null; viewport.classList.remove('is-dragging'); }
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pointers.size === 1) {
         drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY,
@@ -493,6 +511,12 @@
     function end(e) {
       if (!pointers.has(e.pointerId)) return;
       pointers.delete(e.pointerId);
+      if (pinch && pointers.size >= 2) { // a third finger left: carry on from the two that remain
+        var rest = pinchState();
+        rest.raw = pinch.raw; rest.log = pinch.log;
+        pinch = rest;
+        return;
+      }
 
       if (pinch && pointers.size < 2) {
         releasePinch(pinch, e.timeStamp);

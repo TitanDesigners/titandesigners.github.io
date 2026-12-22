@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/canvas.css">
   <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/opening.css">
   <!-- Studio details for search engines: email from Teja, address and pin from the studio's Google Maps listing -->
   <script type="application/ld+json">
   {
@@ -78,38 +79,25 @@
     <div class="ground" aria-hidden="true"><div class="ground__dots"></div></div>
     <div class="world">
       <div class="ambient" aria-hidden="true"></div>
-      <svg class="axes" width="1" height="1" overflow="visible" aria-hidden="true"></svg>
 
-      <!-- 00 · Landing: the logo sits on the origin (0, 0) -->
+      <!-- 00 · Start, on the origin (0, 0): the logo's lines become a building, then the next one (js/opening.js,
+           buildings in js/houses.js). What is written here shows only if that script cannot run. -->
       <section class="cluster landing" id="start" data-cluster data-x="0" data-y="0" data-w="640"
                data-code="00 // START" data-name="Start">
         <h1><img class="landing__logo" src="/assets/logo/logo-full-maroon.svg" width="531" height="442" alt="Titan Designers"></h1>
         <p class="landing__tagline t-tagline">“Unfolding narratives”</p>
         <div class="landing__howto t-label">
           <span>Drag to move</span>
-          <span>Scroll to zoom</span>
+          <span class="for-mouse">Scroll to zoom</span><span class="for-touch">Pinch to zoom</span>
           <span>The logo button opens the menu</span>
         </div>
       </section>
 
       <!-- 01 · About: the studio, then its people (guide 3).
            Studio text and names/roles are from Teja's portfolio "Titan Designers – Selected Works" (R0, 11.12.2026). -->
-      <!-- Project windows around the logo: at least three always show a project (js/glimpses.js).
-           data-fx / data-fy = centre as a share of half the opening screen (0 = logo, 1 = edge); data-tx / data-ty = the same on tall screens;
-           data-sw / data-sh = size with its name, on a 1440 x 820 screen. -->
-      <div class="glimpses" aria-hidden="true">
-        <a class="glimpse" data-glimpse data-place data-fx="-0.7" data-fy="-0.36" data-tx="-0.44" data-ty="-0.72" data-sw="290" data-sh="210" tabindex="-1"></a>
-        <a class="glimpse" data-glimpse data-place data-fx="0.74" data-fy="0.24" data-tx="0.42" data-ty="0.36" data-sw="270" data-sh="200" tabindex="-1"></a>
-        <a class="glimpse" data-glimpse data-place data-fx="-0.64" data-fy="0.64" data-tx="-0.42" data-ty="0.56" data-sw="280" data-sh="205" tabindex="-1"></a>
-        <a class="glimpse" data-glimpse data-place data-fx="0.66" data-fy="-0.52" data-tx="0.45" data-ty="-0.52" data-sw="260" data-sh="190" tabindex="-1"></a>
-        <a class="glimpse" data-glimpse data-place data-fx="0.34" data-fy="0.75" data-tx="0.4" data-ty="0.76" data-sw="235" data-sh="170" tabindex="-1"></a>
-        <a class="glimpse" data-glimpse data-place data-fx="0" data-fy="-0.76" data-tx="-0.45" data-ty="-0.36" data-sw="240" data-sh="165" tabindex="-1"></a>
-      </div>
-
       <!-- The sections sit around the logo like a network (Teja, 16.12.2026), spread out in R20:
-           About (with Reviews) up-left, Process right, Contact (with Start a project) down-left.
-           The dashed lines are drawn by js/ground.js. -->
-      <section class="cluster" id="about" data-cluster data-x="-3100" data-y="-2000" data-w="1300" data-mx="-800" data-mt="-1500" data-mw="400" data-tw="640"
+           About (with Reviews) up-left, Process right, Contact (with Start a project) down-left. -->
+      <section class="cluster" id="about" data-cluster data-x="-3100" data-y="-2000" data-w="1300" data-mx="-1080" data-mt="-2350" data-mw="400" data-tw="640"
                data-code="01 // ABOUT" data-name="About" aria-labelledby="about-title">
         <!-- About (left: studio and people) and Reviews (right) together (Teja, R21) -->
         <div class="about-pair">
@@ -121,8 +109,10 @@
           <h2 class="about__lead" id="about-title">Legacies that grow more meaningful with time</h2>
           <div class="card__body about__text">
             <p>At Titan Designers, architecture is not just about structures. Founded in 2022 in Bengaluru, our studio crafts design solutions that feel contemporary today yet remain relevant for decades.</p>
+            <details class="more"><summary class="t-label"><span class="when-closed">Read more</span><span class="when-open">Read less</span></summary>
             <p>We work at the intersection of cutting-edge technology and the wisdom of natural systems, using both to create spaces that are intuitive, efficient and quietly soulful. Every project is studied at both the micro and macro scale, from the grain of a material to the life of the neighbourhood, so that each design is contextually precise and visually simple.</p>
             <p>For us, every space holds a story. Our role is to listen closely, translate that story into form, light and material, and become the medium through which your vision takes shape.</p>
+            </details>
             <a class="btn btn--outline" href="#process">See our process</a>
           </div>
         </article>
@@ -130,7 +120,7 @@
         <h3 class="visually-hidden">Principal architects</h3>
         <div class="card-grid">
           <article class="card person">
-            <div class="person__photo">
+            <div class="person__photo pic-img">
               <img src="/assets/people/tejas-400.jpg" srcset="/assets/people/tejas-400.jpg 400w, /assets/people/tejas-800.jpg 800w"
                    sizes="(max-width: 599px) 80vw, 280px" width="400" height="533" loading="lazy"
                    alt="Ar Tejas R, smiling, standing against a red sandstone wall">
@@ -140,7 +130,7 @@
             <p class="placeholder-text" data-placeholder>[TO CONFIRM] Short bio</p>
           </article>
           <article class="card person">
-            <div class="person__photo">
+            <div class="person__photo pic-img">
               <img src="/assets/people/nandita-400.jpg" srcset="/assets/people/nandita-400.jpg 400w, /assets/people/nandita-800.jpg 800w"
                    sizes="(max-width: 599px) 80vw, 280px" width="400" height="533" loading="lazy"
                    alt="Ar Nandita HL, smiling, standing beside a small tree in front of a red sandstone wall">
@@ -241,7 +231,7 @@
 
       <!-- 02 · Process (Teja's text, 16.12.2026), shown as a diagram, icon points and one maroon panel (R20).
            Every phrase comes from Teja's text; the full paragraphs sit under "Read more" on each card. -->
-      <section class="cluster" id="process" data-cluster data-x="3400" data-y="-200" data-w="1300" data-mx="800" data-mt="-1100" data-mw="400" data-tw="640"
+      <section class="cluster" id="process" data-cluster data-x="3400" data-y="-200" data-w="1300" data-mx="1080" data-mt="-750" data-mw="400" data-tw="640"
                data-code="02 // PROCESS" data-name="Process" aria-labelledby="process-title">
         <article class="card process-stages">
           <div class="card__head"><span class="code-tag">02 // Process</span></div>
@@ -254,7 +244,7 @@
             <li><span class="stage__mark"><svg class="icon"><use href="#i-site"/></svg></span><h3>On site</h3><p>We support the work on site until completion.</p></li>
           </ol>
           <p class="process__note">You always know which stage you are in and what comes next.</p>
-          <details class="more"><summary class="t-label">Read more</summary>
+          <details class="more"><summary class="t-label"><span class="when-closed">Read more</span><span class="when-open">Read less</span></summary>
             <p>Each project moves in clear stages. We begin with the brief and site study, then develop the concept and share it with you. After your feedback, we refine the design and prepare detailed drawings, covering architecture, structure and services. Finally, we support the work on site until completion. You always know which stage you are in and what comes next.</p>
           </details>
         </article>
@@ -271,9 +261,6 @@
               <li>A fee agreed upfront</li>
             </ul>
             <p class="process__note">So there are no surprises along the way.</p>
-            <details class="more"><summary class="t-label">Read more</summary>
-              <p>Every project starts with listening. We spend time understanding how you live or work, what you need, and what you hope to feel in the space. A short intake form and an open conversation set the brief. From there, you stay involved at each stage through clear drawings, honest timelines and a fee agreed upfront, so there are no surprises along the way.</p>
-            </details>
           </article>
 
           <!-- Working with contractors and vendors -->
@@ -286,9 +273,6 @@
               <li>Contractors and vendors as partners</li>
               <li>Timely payments</li>
             </ul>
-            <details class="more"><summary class="t-label">Read more</summary>
-              <p>Good buildings are made by good teams. We share clear drawings, schedules and specifications so everyone on site knows what is expected. We visit the site, answer questions quickly, and treat contractors and vendors as partners in the work. Respect, clarity and timely payments to the people building the project help it reach the quality we promise our clients.</p>
-            </details>
           </article>
 
           <!-- How we work -->
@@ -300,9 +284,6 @@
               <li>3D models and renders early</li>
               <li>Brief, warm and regular communication</li>
             </ul>
-            <details class="more"><summary class="t-label">Read more</summary>
-              <p>Titan Designers is a small, focused studio in Bengaluru. We work on residential, interior and commercial projects, with a single team handling design, drawings and coordination so nothing gets lost between hands. We use 3D models and renders early, so you can see the space before it is built. Our communication is brief, warm and regular.</p>
-            </details>
           </article>
         </div>
 
@@ -314,16 +295,13 @@
             <li>Light</li><li>Proportion</li><li>Material</li><li>Quiet</li>
           </ul>
           <p class="philosophy__line">A space should feel calm, work well for daily life, and hold up over time.</p>
-          <details class="more"><summary class="t-label">Read more</summary>
-            <p>We design for people first. A space should feel calm, work well for daily life, and hold up over time. Our approach is shaped by mindfulness: paying attention to light, proportion, material and quiet, and removing what isn't needed. The aim is a home or workplace that supports the people inside it. Unfolding narratives is how we think of each project.</p>
-          </details>
         </article>
       </section>
 
       <!-- 04 · Contact (Teja, 16.12.2026: on Home, not a separate page; placed lower-left of the logo).
            Email from Teja; address and map pin from the studio's Google Maps listing (16.12.2026).
            No phone-call links anywhere (guide rule 0.8). -->
-      <section class="cluster" id="contact" data-cluster data-x="-2500" data-y="2350" data-w="1300" data-mx="0" data-mt="1000" data-mw="400" data-tw="640"
+      <section class="cluster" id="contact" data-cluster data-x="-2500" data-y="2350" data-w="1300" data-mx="-450" data-mt="1200" data-mw="400" data-tw="640"
                data-code="03 // CONTACT" data-name="Contact" aria-labelledby="contact-title">
         <!-- Start a project (left) and Contact (right) together (Teja, R20) -->
         <div class="contact-pair">
@@ -335,6 +313,8 @@
           <div class="card__body">
             <!-- DRAFT wording by Claude, for Teja to edit -->
             <p>Every project begins with a conversation. Tell us about your site, the people who will live or work there, and what you hope the space will become. We listen first, and then come back to you with how we can help.</p>
+            <!-- Phones and tablets only: the form opens from this button, so the Contact card below is in view (Teja, 22.12.2026) -->
+            <button type="button" class="btn btn--primary enquiry-open" aria-expanded="false" aria-controls="enquiry"><span class="when-closed">Fill the enquiry form</span><span class="when-open">Close the form</span></button>
 
             <!-- Enquiry form: whatever is filled in is emailed to architect@titandesigners.com.
                  The sending service is set by data-endpoint / data-key (see README, "Enquiry form"). -->
@@ -427,6 +407,8 @@
               <iframe src="https://www.google.com/maps?q=Titan%20Designers%2C%20537%2F26%2C%2063rd%20Cross%20Rd%2C%205th%20Block%2C%20Rajajinagar%2C%20Bengaluru%20560010&amp;ll=12.9834182,77.5535403&amp;z=17&amp;output=embed"
                       title="Map of the Titan Designers studio in Rajajinagar, Bengaluru" loading="lazy"
                       referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <!-- On touch screens the map is a still picture, so fingers can move the page; a tap opens Google Maps. -->
+              <a class="contact__map-link" href="https://maps.google.com/?cid=2198878192242758514" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
             </div>
           </div>
         </article>
@@ -456,19 +438,22 @@
   <script src="/js/reveal.js"></script>
   <script src="/js/hub.js"></script>
   <script src="/js/cursor.js"></script>
-  <script src="/js/glimpses.js"></script>
+  <script src="/js/houses.js"></script>
+  <script src="/js/opening.js"></script>
   <script src="/js/form.js"></script>
   <script>
-    TD.glimpses.place();
+    var asked = location.hash.slice(1);   // e.g. "Start a project" on a project page links to /#contact (the canvas clears it from the address)
+    TD.opening.place();
     if (TD.canvas.init()) {
       TD.ground.init();
       TD.wayfinding.init();
       TD.listView.init();
       TD.reveal.init();
-      TD.glimpses.init();
+      TD.opening.init();
     }
     TD.enquiry.init();
     TD.hub.init();
+    if (asked && TD.canvas.getCluster && TD.canvas.getCluster(asked)) requestAnimationFrame(function () { TD.canvas.jumpTo(asked); TD.hub.stepAside(); });
   </script>
 </body>
 </html>

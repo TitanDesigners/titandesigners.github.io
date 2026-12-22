@@ -23,10 +23,11 @@
     'zoom-out':    function () { canvasDo('zoomOut'); },
     'toggle-grid': function () { canvasDo('toggleGrid'); },
     'list-view':   function () { if (TD.listView) TD.listView.open(hub); },
+    'filter':      function (item) { if (TD.projects) TD.projects.filter(item.filter, item.label); },
     'jump':        function (item) { canvasDo('jumpTo', item.target); }
   };
   function canvasDo(name, arg) {
-    if (TD.canvas && TD.canvas.clusters && TD.canvas.clusters().length) TD.canvas[name](arg);
+    if (TD.canvas && TD.canvas.clusters && document.querySelector('[data-canvas]')) TD.canvas[name](arg);
     else console.warn('[hub] action "' + name + '" needs a canvas page');
   }
 
@@ -36,7 +37,7 @@
   var isOpen = false;
   var itemEls = [];             // in ring order
 
-  TD.hub = { init: init };
+  TD.hub = { init: init, stepAside: function () { settle = true; waitForRest(); } };
 
   /* ---------- setup ---------- */
 
@@ -160,11 +161,14 @@
     var half = hub.offsetWidth / 2 + TD.tokenNum('--s-2'), label = hint ? hint.offsetWidth + TD.tokenNum('--s-2') : 0;
     var L = p.x - half, R = p.x + half, T = p.y - half, B = p.y + half, score = 0;
     if (R + label > window.innerWidth) L -= label; else R += label;
-    document.querySelectorAll('main a[href], main button, main input, main select, main textarea, main iframe, main summary, main p, main li, main h2, main h3, main dd').forEach(function (e) {
+    document.querySelectorAll('main a[href], main button, main input:not([type="range"]), main select, main textarea, main iframe, main summary, main p, main li, main h1, main h2, main h3, main dd').forEach(function (e) {
       var r = e.getBoundingClientRect();
-      if (!r.width || r.right < L || r.left > R || r.bottom < T || r.top > B || e.closest('.visually-hidden, .glimpses')) return;
+      if (!r.width || e.matches('.opening__photo') || r.right < L || r.left > R || r.bottom < T || r.top > B || e.closest('.visually-hidden')) return;
+      if (e.closest('.detail, .ptile.is-open')) { score += 100; return; } // never on what the visitor just opened
       score += /^(P|LI|H2|H3|DD)$/.test(e.tagName) ? 1 : 10;
     });
+    var a = TD.opening && TD.opening.area();
+    if (a && a.left < R && a.right > L && a.top < B && a.bottom > T) score += 10; // the buildings on the Home opening
     return score;
   }
 
@@ -188,7 +192,9 @@
 
   function waitForRest() {
     clearTimeout(settleTimer);
-    settleTimer = setTimeout(stepAside, 400);
+    var mine = settleTimer = setTimeout(function () {   // two more frames, so a slow phone has really finished moving
+      requestAnimationFrame(function () { requestAnimationFrame(function () { if (mine === settleTimer) stepAside(); }); });
+    }, 400);
   }
 
   function glideTo(next) {
@@ -394,9 +400,11 @@
         if (item.type === 'link') {
           el = document.createElement('a');
           el.href = item.href;
-          if (isCurrent(item.href)) el.setAttribute('aria-current', 'page');
+          var along = item.href.charAt(0) === '#';           // a place further along this same page
+          if (!along && isCurrent(item.href)) el.setAttribute('aria-current', 'page');
           el.addEventListener('click', function (e) {
             TD.session.set(STORE_KEY, pos);
+            if (along && TD.page) { e.preventDefault(); close(true); TD.page.goTo(item.href.slice(1)); return; }
             if (isCurrent(item.href)) { e.preventDefault(); close(true); return; }
             close(false, true);
           });
@@ -405,8 +413,7 @@
           el.type = 'button';
           el.addEventListener('click', function () {
             var fn = ACTIONS[item.action];
-            if (item.type === 'filter') console.warn('[hub] filter items are for the Projects page (not built yet)');
-            else if (!fn) console.warn('[hub] unknown action:', item.action);
+            if (!fn) console.warn('[hub] unknown action:', item.action);
             close(item.action !== 'list-view');
             if (fn) fn(item);
             /* after the menu has folded away, the hub glides to its next spot */
