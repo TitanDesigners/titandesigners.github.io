@@ -27,6 +27,7 @@
     }
   </script>
   <link rel="preload" href="/assets/fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/theme.js"></script>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/components.css">
@@ -66,25 +67,15 @@
     <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></symbol>
     <symbol id="i-drawing" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 20L20 4M9 4v5H4"/></symbol>
     <symbol id="i-site" viewBox="0 0 24 24"><path d="M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></symbol>
-    <symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/></symbol>
-    <symbol id="i-form" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM9 10h6M9 14h6M9 18h4"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
-    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12l9-9h7v7l-9 9z"/><circle cx="15.5" cy="8.5" r="1.5"/></symbol>
-    <symbol id="i-quick" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
-    <symbol id="i-partners" viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></symbol>
-    <symbol id="i-pay" viewBox="0 0 24 24"><path d="M4 7h15v12H4zM4 7l12-3v3M15 13h2"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M6 10v10h12V10"/></symbol>
-    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15 15c3 0 6 1.5 6 4"/></symbol>
-    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
   </svg>
 
   <a class="skip-link t-label" href="#main">Skip to content</a>
-  <a class="list-link ui-panel t-label" href="#list-view">List view</a>
+  <a class="skip-link t-label" href="#list-view">List view</a>
 
   <!-- The Home canvas. data-x / data-y = centre of a section in world px, data-w = its width.
        Anything marked data-placeholder holds [TO CONFIRM] and is hidden on the site. -->
   <main id="main" class="canvas" data-canvas tabindex="-1">
-    <div class="ground" aria-hidden="true"><div class="ground__dots"></div><div class="ground__lines"></div></div>
+    <div class="ground" aria-hidden="true"><div class="ground__dots"></div></div>
     <div class="world">
       <div class="ambient" aria-hidden="true"></div>
       <svg class="axes" width="1" height="1" overflow="visible" aria-hidden="true"></svg>
@@ -103,48 +94,40 @@
 
       <!-- 01 · About: the studio, then its people (guide 3).
            Studio text and names/roles are from Teja's portfolio "Titan Designers – Selected Works" (R0, 11.12.2026). -->
-      <!-- Project windows around the logo: a few at a time fade in, show a project, and fade out
-           (js/glimpses.js). data-x / data-y = centre, data-w / data-h = size, in world px.
-           data-mx / data-my = the centre on phones and tablets (under 1024 px wide), closer to the logo so they are on screen (R20). -->
+      <!-- Project windows around the logo: at least three always show a project (js/glimpses.js).
+           data-fx / data-fy = centre as a share of half the opening screen (0 = logo, 1 = edge); data-tx / data-ty = the same on tall screens;
+           data-sw / data-sh = size with its name, on a 1440 x 820 screen. -->
       <div class="glimpses" aria-hidden="true">
-        <a class="glimpse" data-glimpse data-place data-x="-712" data-y="-165" data-mx="-160" data-my="-560" data-w="364" data-h="255" tabindex="-1"></a>
-        <a class="glimpse" data-glimpse data-place data-x="373" data-y="-335" data-mx="210" data-my="-400" data-w="233" data-h="171" tabindex="-1"></a>
-        <a class="glimpse" data-glimpse data-place data-x="710" data-y="124" data-mx="0" data-my="420" data-w="415" data-h="221" tabindex="-1"></a>
-        <a class="glimpse" data-glimpse data-place data-x="-624" data-y="319" data-mx="-200" data-my="-300" data-w="254" data-h="172" tabindex="-1"></a>
-        <a class="glimpse" data-glimpse data-place data-x="1150" data-y="560" data-mx="215" data-my="690" data-w="320" data-h="210" tabindex="-1"></a>
-        <a class="glimpse" data-glimpse data-place data-x="-1150" data-y="700" data-mx="-170" data-my="660" data-w="300" data-h="200" tabindex="-1"></a>
+        <a class="glimpse" data-glimpse data-place data-fx="-0.7" data-fy="-0.36" data-tx="-0.44" data-ty="-0.72" data-sw="290" data-sh="210" tabindex="-1"></a>
+        <a class="glimpse" data-glimpse data-place data-fx="0.74" data-fy="0.24" data-tx="0.42" data-ty="0.36" data-sw="270" data-sh="200" tabindex="-1"></a>
+        <a class="glimpse" data-glimpse data-place data-fx="-0.64" data-fy="0.64" data-tx="-0.42" data-ty="0.56" data-sw="280" data-sh="205" tabindex="-1"></a>
+        <a class="glimpse" data-glimpse data-place data-fx="0.66" data-fy="-0.52" data-tx="0.45" data-ty="-0.52" data-sw="260" data-sh="190" tabindex="-1"></a>
+        <a class="glimpse" data-glimpse data-place data-fx="0.34" data-fy="0.75" data-tx="0.4" data-ty="0.76" data-sw="235" data-sh="170" tabindex="-1"></a>
+        <a class="glimpse" data-glimpse data-place data-fx="0" data-fy="-0.76" data-tx="-0.45" data-ty="-0.36" data-sw="240" data-sh="165" tabindex="-1"></a>
       </div>
 
       <!-- The sections sit around the logo like a network (Teja, 16.12.2026), spread out in R20:
            About (with Reviews) up-left, Process right, Contact (with Start a project) down-left.
            The dashed lines are drawn by js/ground.js. -->
-      <section class="cluster" id="about" data-cluster data-x="-3100" data-y="-2000" data-w="2300"
+      <section class="cluster" id="about" data-cluster data-x="-3100" data-y="-2000" data-w="1300" data-mx="-800" data-mt="-1500" data-mw="400" data-tw="640"
                data-code="01 // ABOUT" data-name="About" aria-labelledby="about-title">
         <!-- About (left: studio and people) and Reviews (right) together (Teja, R21) -->
         <div class="about-pair">
         <div class="about-main">
-        <article class="card section-head">
+        <article class="card about__studio">
           <div class="card__head">
             <span class="code-tag">01 // About</span>
-            <span class="card__ref t-label">The studio</span>
           </div>
-          <h2 class="card__title" id="about-title">About</h2>
-          <div class="about__layout">
-          <!-- Points to Process; hidden on the real site until Process has its real text -->
-          <aside class="about__aside">
-            <p class="t-body-l">Check out our process to see how we work and what we do.</p>
-            <a class="btn btn--outline" href="#process">See our process</a>
-          </aside>
+          <h2 class="about__lead" id="about-title">Legacies that grow more meaningful with time</h2>
           <div class="card__body about__text">
-            <p class="about__lead">Legacies that grow more meaningful with time.</p>
-            <p>At Titan Designers, architecture is not just about structures. It is about legacies that grow more meaningful with time. Founded in 2022 in Bengaluru, our studio crafts design solutions that feel contemporary today yet remain relevant for decades.</p>
+            <p>At Titan Designers, architecture is not just about structures. Founded in 2022 in Bengaluru, our studio crafts design solutions that feel contemporary today yet remain relevant for decades.</p>
             <p>We work at the intersection of cutting-edge technology and the wisdom of natural systems, using both to create spaces that are intuitive, efficient and quietly soulful. Every project is studied at both the micro and macro scale, from the grain of a material to the life of the neighbourhood, so that each design is contextually precise and visually simple.</p>
             <p>For us, every space holds a story. Our role is to listen closely, translate that story into form, light and material, and become the medium through which your vision takes shape.</p>
-          </div>
+            <a class="btn btn--outline" href="#process">See our process</a>
           </div>
         </article>
 
-        <h3 class="group-title t-label">Principal architects</h3>
+        <h3 class="visually-hidden">Principal architects</h3>
         <div class="card-grid">
           <article class="card person">
             <div class="person__photo">
@@ -203,10 +186,6 @@
         </div>
         </div>
         <article class="card about__reviews" id="reviews" aria-labelledby="reviews-title">
-          <div class="card__head">
-            <span class="code-tag">01.2 // Reviews</span>
-            <span class="card__ref t-label">From Google</span>
-          </div>
           <h2 class="card__title" id="reviews-title">What our clients say</h2>
 
           <div class="reviews__list">
@@ -262,26 +241,17 @@
 
       <!-- 02 · Process (Teja's text, 16.12.2026), shown as a diagram, icon points and one maroon panel (R20).
            Every phrase comes from Teja's text; the full paragraphs sit under "Read more" on each card. -->
-      <section class="cluster" id="process" data-cluster data-x="3400" data-y="-200" data-w="1300"
+      <section class="cluster" id="process" data-cluster data-x="3400" data-y="-200" data-w="1300" data-mx="800" data-mt="-1100" data-mw="400" data-tw="640"
                data-code="02 // PROCESS" data-name="Process" aria-labelledby="process-title">
-        <article class="card section-head">
-          <div class="card__head">
-            <span class="code-tag">02 // Process</span>
-            <span class="card__ref t-label">How we work</span>
-          </div>
-          <h2 class="card__title" id="process-title">Process</h2>
-        </article>
-
-        <!-- 02.4 Design process: five stages along a line -->
         <article class="card process-stages">
-          <div class="card__head"><span class="code-tag">02.4</span><span class="card__ref t-label">Design process</span></div>
-          <h3 class="card__title">Each project moves in clear stages.</h3>
+          <div class="card__head"><span class="code-tag">02 // Process</span></div>
+          <h2 class="card__title" id="process-title">Each project moves in clear stages</h2>
           <ol class="stages">
-            <li><span class="stage__mark"><svg class="icon"><use href="#i-search"/></svg></span><span class="t-label stage__no">01</span><h4>Brief and site study</h4><p>We begin with the brief and site study.</p></li>
-            <li><span class="stage__mark"><svg class="icon"><use href="#i-idea"/></svg></span><span class="t-label stage__no">02</span><h4>Concept</h4><p>We develop the concept and share it with you.</p></li>
-            <li><span class="stage__mark"><svg class="icon"><use href="#i-pencil"/></svg></span><span class="t-label stage__no">03</span><h4>Refine</h4><p>After your feedback, we refine the design.</p></li>
-            <li><span class="stage__mark"><svg class="icon"><use href="#i-drawing"/></svg></span><span class="t-label stage__no">04</span><h4>Detailed drawings</h4><p>Architecture, structure and services.</p></li>
-            <li><span class="stage__mark"><svg class="icon"><use href="#i-site"/></svg></span><span class="t-label stage__no">05</span><h4>On site</h4><p>We support the work on site until completion.</p></li>
+            <li><span class="stage__mark"><svg class="icon"><use href="#i-search"/></svg></span><h3>Brief and site study</h3><p>We begin with the brief and site study.</p></li>
+            <li><span class="stage__mark"><svg class="icon"><use href="#i-idea"/></svg></span><h3>Concept</h3><p>We develop the concept and share it with you.</p></li>
+            <li><span class="stage__mark"><svg class="icon"><use href="#i-pencil"/></svg></span><h3>Refine</h3><p>After your feedback, we refine the design.</p></li>
+            <li><span class="stage__mark"><svg class="icon"><use href="#i-drawing"/></svg></span><h3>Detailed drawings</h3><p>Architecture, structure and services.</p></li>
+            <li><span class="stage__mark"><svg class="icon"><use href="#i-site"/></svg></span><h3>On site</h3><p>We support the work on site until completion.</p></li>
           </ol>
           <p class="process__note">You always know which stage you are in and what comes next.</p>
           <details class="more"><summary class="t-label">Read more</summary>
@@ -289,17 +259,16 @@
           </details>
         </article>
 
-        <div class="card-grid process-cards">
-          <!-- 02.1 Working with clients -->
-          <article class="card">
-            <div class="card__head"><span class="code-tag">02.1</span><span class="card__ref t-label">With clients</span></div>
-            <h3 class="card__title">Every project starts with listening.</h3>
+        <div class="card process-cards">
+          <!-- Working with clients -->
+          <article>
+            <h3 class="card__title">Every project starts with listening</h3>
             <ul class="points">
-              <li><svg class="icon"><use href="#i-talk"/></svg>An open conversation</li>
-              <li><svg class="icon"><use href="#i-form"/></svg>A short intake form</li>
-              <li><svg class="icon"><use href="#i-drawing"/></svg>Clear drawings at each stage</li>
-              <li><svg class="icon"><use href="#i-clock"/></svg>Honest timelines</li>
-              <li><svg class="icon"><use href="#i-tag"/></svg>A fee agreed upfront</li>
+              <li>An open conversation</li>
+              <li>A short intake form</li>
+              <li>Clear drawings at each stage</li>
+              <li>Honest timelines</li>
+              <li>A fee agreed upfront</li>
             </ul>
             <p class="process__note">So there are no surprises along the way.</p>
             <details class="more"><summary class="t-label">Read more</summary>
@@ -307,31 +276,29 @@
             </details>
           </article>
 
-          <!-- 02.2 Working with contractors and vendors -->
-          <article class="card">
-            <div class="card__head"><span class="code-tag">02.2</span><span class="card__ref t-label">On site</span></div>
-            <h3 class="card__title">Good buildings are made by good teams.</h3>
+          <!-- Working with contractors and vendors -->
+          <article>
+            <h3 class="card__title">Good buildings are made by good teams</h3>
             <ul class="points">
-              <li><svg class="icon"><use href="#i-drawing"/></svg>Clear drawings, schedules and specifications</li>
-              <li><svg class="icon"><use href="#i-site"/></svg>Site visits</li>
-              <li><svg class="icon"><use href="#i-quick"/></svg>Questions answered quickly</li>
-              <li><svg class="icon"><use href="#i-partners"/></svg>Contractors and vendors as partners</li>
-              <li><svg class="icon"><use href="#i-pay"/></svg>Timely payments</li>
+              <li>Clear drawings, schedules and specifications</li>
+              <li>Site visits</li>
+              <li>Questions answered quickly</li>
+              <li>Contractors and vendors as partners</li>
+              <li>Timely payments</li>
             </ul>
             <details class="more"><summary class="t-label">Read more</summary>
               <p>Good buildings are made by good teams. We share clear drawings, schedules and specifications so everyone on site knows what is expected. We visit the site, answer questions quickly, and treat contractors and vendors as partners in the work. Respect, clarity and timely payments to the people building the project help it reach the quality we promise our clients.</p>
             </details>
           </article>
 
-          <!-- 02.5 How we work -->
-          <article class="card">
-            <div class="card__head"><span class="code-tag">02.5</span><span class="card__ref t-label">The studio</span></div>
-            <h3 class="card__title">A small, focused studio in Bengaluru.</h3>
+          <!-- How we work -->
+          <article>
+            <h3 class="card__title">A small, focused studio in Bengaluru</h3>
             <ul class="points">
-              <li><svg class="icon"><use href="#i-home"/></svg>Residential, interior and commercial</li>
-              <li><svg class="icon"><use href="#i-team"/></svg>One team for design, drawings and coordination</li>
-              <li><svg class="icon"><use href="#i-cube"/></svg>3D models and renders early</li>
-              <li><svg class="icon"><use href="#i-talk"/></svg>Brief, warm and regular communication</li>
+              <li>Residential, interior and commercial</li>
+              <li>One team for design, drawings and coordination</li>
+              <li>3D models and renders early</li>
+              <li>Brief, warm and regular communication</li>
             </ul>
             <details class="more"><summary class="t-label">Read more</summary>
               <p>Titan Designers is a small, focused studio in Bengaluru. We work on residential, interior and commercial projects, with a single team handling design, drawings and coordination so nothing gets lost between hands. We use 3D models and renders early, so you can see the space before it is built. Our communication is brief, warm and regular.</p>
@@ -339,15 +306,14 @@
           </article>
         </div>
 
-        <!-- 02.3 Design philosophy: the one maroon panel on this part of the page (guide 2.1) -->
+        <!-- Design philosophy: the one maroon panel on this part of the page (guide 2.1) -->
         <article class="card philosophy">
-          <div class="card__head"><span class="code-tag philosophy__tag">02.3</span><span class="card__ref t-label">Design philosophy</span></div>
-          <h3 class="philosophy__lead">We design for people first.</h3>
-          <ul class="philosophy__words t-label">
+          <div class="card__head"><span class="code-tag philosophy__tag">Design philosophy</span></div>
+          <h3 class="philosophy__lead">We design for people first</h3>
+          <ul class="philosophy__words">
             <li>Light</li><li>Proportion</li><li>Material</li><li>Quiet</li>
           </ul>
           <p class="philosophy__line">A space should feel calm, work well for daily life, and hold up over time.</p>
-          <p class="philosophy__tagline t-tagline">“Unfolding narratives”</p>
           <details class="more"><summary class="t-label">Read more</summary>
             <p>We design for people first. A space should feel calm, work well for daily life, and hold up over time. Our approach is shaped by mindfulness: paying attention to light, proportion, material and quiet, and removing what isn't needed. The aim is a home or workplace that supports the people inside it. Unfolding narratives is how we think of each project.</p>
           </details>
@@ -357,14 +323,13 @@
       <!-- 04 · Contact (Teja, 16.12.2026: on Home, not a separate page; placed lower-left of the logo).
            Email from Teja; address and map pin from the studio's Google Maps listing (16.12.2026).
            No phone-call links anywhere (guide rule 0.8). -->
-      <section class="cluster" id="contact" data-cluster data-x="-2500" data-y="2350" data-w="1800"
+      <section class="cluster" id="contact" data-cluster data-x="-2500" data-y="2350" data-w="1300" data-mx="0" data-mt="1000" data-mw="400" data-tw="640"
                data-code="03 // CONTACT" data-name="Contact" aria-labelledby="contact-title">
         <!-- Start a project (left) and Contact (right) together (Teja, R20) -->
         <div class="contact-pair">
         <article class="card" id="start-project" aria-labelledby="start-project-title">
           <div class="card__head">
-            <span class="code-tag">03.1 // Start a project</span>
-            <span class="card__ref t-label">Enquiries</span>
+            <span class="code-tag">03 // Contact</span>
           </div>
           <h2 class="card__title" id="start-project-title">Start a project</h2>
           <div class="card__body">
@@ -427,10 +392,6 @@
           </div>
         </article>
         <article class="card">
-          <div class="card__head">
-            <span class="code-tag">03.2 // Contact</span>
-            <span class="card__ref t-label">Studio</span>
-          </div>
           <h2 class="card__title" id="contact-title">Contact</h2>
           <div class="contact">
             <dl class="contact__list">
@@ -494,9 +455,11 @@
   <script src="/js/wayfinding.js"></script>
   <script src="/js/reveal.js"></script>
   <script src="/js/hub.js"></script>
+  <script src="/js/cursor.js"></script>
   <script src="/js/glimpses.js"></script>
   <script src="/js/form.js"></script>
   <script>
+    TD.glimpses.place();
     if (TD.canvas.init()) {
       TD.ground.init();
       TD.wayfinding.init();

@@ -2,7 +2,9 @@
    canvas.js — the infinite canvas (guide 4.1, 4.3)
    Camera = { x, y, zoom }: x and y are the world point at the centre of the
    screen. There are NO limits on x or y anywhere: the world never ends.
-   Only zoom has a range (25% to 180%, from the tokens).
+   Only zoom has a range: up to 180%, and down to the zoom that shows everything.
+   Nothing changes shape while zooming: text and pictures simply get smaller or
+   larger together, like a map (Teja, 22.12.2026).
    ========================================================================== */
 (function () {
   'use strict';
@@ -17,6 +19,9 @@
   var MAX_FLING = 4000 / 1000 * FRAME; // 4,000 px/s, as px per frame
   var GLIDE = 0.11;             // glide covers 11% of the remaining way per frame
   var ZOOM_EASE = 0.16;         // wheel / trackpad / key zoom: 16% of the remaining change per frame (R2)
+  var PINCH_CARRY = 160;        // ms: after a pinch, the zoom runs on for about this long and settles
+  var PINCH_STRETCH = 0.2;      // past the smallest / largest zoom, a pinch stretches this softly, then springs back
+  var REST = 180;               // ms without movement before the text is redrawn sharp
   var KEY_STEP = 80;            // arrow keys
   var KEY_STEP_BIG = 400;       // arrow keys with Shift
   var DRAG_THRESHOLD = 6;       // px before a press counts as a drag, not a tap
@@ -26,7 +31,7 @@
   var cam = { x: 0, y: 0, zoom: 1 };
   var base = { x: 0, y: 0 };    // re-base offset; world positions are drawn relative to it
   var vw = 0, vh = 0;
-  var zoomMin, zoomMax, zoomLabel, gridMinor, gridMajor, chunk;
+  var zoomMin, zoomMax, zoomRead, gridMinor, gridMajor, chunk;
   var clusters = [];
   var bounds = null;
   var changeFns = [], rebaseFns = [];
@@ -36,7 +41,7 @@
   var glide = null;             // { x, y, zoom } — zoom null means "leave zoom alone"
   var zoomEase = null;          // { target, sx, sy } — smooth zoom around a screen point
   var gridOn = true;
-  var labelMode = null;
+  var marks = [], restTimer = 0, layoutW = 0;
 
   /* ---------- setup ---------- */
 
@@ -46,9 +51,9 @@
     world = viewport.querySelector('.world');
     ground = viewport.querySelector('.ground');
 
-    zoomMin = TD.tokenNum('--zoom-min');
     zoomMax = TD.tokenNum('--zoom-max');
-    zoomLabel = TD.tokenNum('--zoom-label');
+    zoomRead = TD.tokenNum(viewport.dataset.read || '--zoom-read');
+    marks = [].slice.call(viewport.querySelectorAll('.ambient, .axes'));
     gridMinor = TD.tokenNum('--grid-minor');
     gridMajor = TD.tokenNum('--grid-major');
     chunk = TD.tokenNum('--chunk');
@@ -59,19 +64,23 @@
     var w = window.innerWidth;
     cam.zoom = w < 600 ? TD.tokenNum('--zoom-start-phone')
              : w < 1024 ? TD.tokenNum('--zoom-start-tablet')
-             : TD.tokenNum('--zoom-start');
+             : TD.tokenNum(viewport.dataset.zoom || '--zoom-start'); // a page may name its own opening zoom token
 
     bindPointer();
     bindWheel();
     bindKeys();
     bindLinks();
 
-    window.addEventListener('resize', function () { measureViewport(); placeClusters(); requestFrame(); });
+    window.addEventListener('resize', function () {
+      measureViewport();
+      if (vw !== layoutW) relayout(); else setZoomMin(); // phones change only the height when the address bar hides
+      requestFrame();
+    });
     /* The viewport hides overflow, but focusing a card can still scroll it. Undo that. */
     viewport.addEventListener('scroll', function () { viewport.scrollLeft = 0; viewport.scrollTop = 0; });
 
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { readClusters(); requestFrame(); });
+      document.fonts.ready.then(function () { relayout(); requestFrame(); });
     }
 
     /* Every visit and every reload starts at Home: the logo in the centre
@@ -87,33 +96,48 @@
     vh = viewport.clientHeight;
   }
 
+  /* measure and place everything again, and redraw the lines between sections */
+  function relayout() {
+    readClusters();
+    for (var i = 0; i < rebaseFns.length; i++) rebaseFns[i](base);
+  }
+
+  /* The smallest zoom always shows the whole canvas, on any screen */
+  function setZoomMin() {
+    zoomMin = 0;
+    zoomMin = Math.min(TD.tokenNum('--zoom-min'), fitZoom(
+      Math.max(Math.abs(bounds.minX), Math.abs(bounds.maxX)),
+      Math.max(Math.abs(bounds.minY), Math.abs(bounds.maxY))));
+  }
+
   /* Clusters are written in the HTML as [data-cluster] with data-x / data-y
-     (the cluster's centre in world px) and data-w (its width). */
+     (the cluster's centre in world px) and data-w (its width).
+     Phones and tablets (under 1024 px) stack things in one narrow column, so they
+     may have their own numbers: data-mw / data-tw = width on a phone / a tablet,
+     data-mx = centre, data-mt = TOP edge (the height depends on the text). */
   function readClusters() {
+    layoutW = vw;
+    var compact = window.innerWidth < 1024, phone = window.innerWidth < 600;
     var els = viewport.querySelectorAll('[data-cluster]');
     clusters = [];
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
-      el.style.contentVisibility = 'visible'; // measure the real height first
-      el.style.width = el.dataset.w + 'px';
+      var d = el.dataset, w = parseFloat((phone ? d.mw : compact ? d.tw : null) || d.w);
+      el.style.width = w + 'px';
       if (!el.getClientRects().length) continue; // hidden (e.g. still a placeholder): not on the canvas
       clusters.push({
         id: el.id,
         el: el,
-        x: parseFloat(el.dataset.x),
-        y: parseFloat(el.dataset.y),
-        w: parseFloat(el.dataset.w),
+        x: parseFloat(compact && d.mx != null ? d.mx : d.x),
+        y: compact && d.mt != null ? parseFloat(d.mt) + el.offsetHeight / 2 : parseFloat(d.y),
+        w: w,
         h: el.offsetHeight,
         code: el.dataset.code || '',
         name: el.dataset.name || el.id
       });
     }
-    clusters.forEach(function (c) {
-      /* After measuring, let the browser skip drawing clusters that are far away */
-      c.el.style.containIntrinsicSize = c.w + 'px ' + c.h + 'px';
-      c.el.style.contentVisibility = 'auto';
-    });
     computeBounds();
+    setZoomMin();
     placeClusters();
   }
 
@@ -220,26 +244,23 @@
     var tx = vw / 2 - (cam.x - base.x) * z;
     var ty = vh / 2 - (cam.y - base.y) * z;
     world.style.transform = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + z + ')';
-    world.style.setProperty('--zoom', z);
+    /* only the lines and marks need to know the zoom (telling every card would make phones stutter) */
+    for (var m = 0; m < marks.length; m++) marks[m].style.setProperty('--zoom', z);
+    /* while moving, the canvas slides as one picture; at rest it is redrawn sharp */
+    if (!restTimer) world.classList.add('is-moving');
+    clearTimeout(restTimer);
+    restTimer = setTimeout(function () { restTimer = 0; world.classList.remove('is-moving'); }, REST);
 
     /* The ground: only its pattern position and size change, so it is
        equally cheap 10 px or 10 million px from the origin. */
     var ox = vw / 2 - mod(cam.x, gridMajor) * z;
     var oy = vh / 2 - mod(cam.y, gridMajor) * z;
-    var gMajor = gridMajor * z, gMinor = gridMinor * z; // always 4 x 4 dots per square, at every zoom
+    var gMinor = gridMinor * z;
     var s = ground.style;
     s.setProperty('--g-minor', gMinor + 'px');
-    s.setProperty('--g-major', gMajor + 'px');
     s.setProperty('--g-minor-x', (ox - gMinor / 2) + 'px');
     s.setProperty('--g-minor-y', (oy - gMinor / 2) + 'px');
-    s.setProperty('--g-major-x', ox + 'px');
-    s.setProperty('--g-major-y', oy + 'px');
 
-    var lm = z < zoomLabel;
-    if (lm !== labelMode) {
-      labelMode = lm;
-      world.classList.toggle('is-label-mode', lm);
-    }
 
     for (var i = 0; i < changeFns.length; i++) changeFns[i](cam);
   }
@@ -266,7 +287,6 @@
 
   /* Set a new zoom while keeping the world point under (sx, sy) still */
   function applyZoom(nz, sx, sy) {
-    nz = TD.clamp(nz, zoomMin, zoomMax);
     var wx = cam.x + (sx - vw / 2) / cam.zoom;
     var wy = cam.y + (sy - vh / 2) / cam.zoom;
     cam.x = wx - (sx - vw / 2) / nz;
@@ -274,9 +294,26 @@
     cam.zoom = nz;
   }
 
-  /* Instant zoom: used by finger pinch, which follows the fingers directly */
+  /* Instant zoom, used when the visitor prefers no motion */
   function zoomAt(factor, sx, sy) {
-    applyZoom(cam.zoom * factor, sx, sy);
+    applyZoom(TD.clamp(cam.zoom * factor, zoomMin, zoomMax), sx, sy);
+    requestFrame();
+  }
+
+  /* Finger pinch: follows the fingers exactly, but stretches softly past the limits */
+  function stretch(z) {
+    if (z < zoomMin) return zoomMin * Math.pow(z / zoomMin, PINCH_STRETCH);
+    if (z > zoomMax) return zoomMax * Math.pow(z / zoomMax, PINCH_STRETCH);
+    return z;
+  }
+  /* Letting go: the zoom carries on a little in the same direction and settles */
+  function releasePinch(p, now) {
+    var last = p.log[p.log.length - 1], first = p.log[0], speed = 0;
+    if (now - last.t < 60 && last.t > first.t) speed = TD.clamp((last.z - first.z) / (last.t - first.t), -0.006, 0.006);
+    var calm = TD.reducedMotion();
+    var target = TD.clamp(cam.zoom * Math.exp(calm ? 0 : speed * PINCH_CARRY), zoomMin, zoomMax);
+    if (calm) applyZoom(target, p.x, p.y);
+    else if (target !== cam.zoom) zoomEase = { target: target, sx: p.x, sy: p.y };
     requestFrame();
   }
 
@@ -313,8 +350,11 @@
     requestFrame();
   };
 
+  /* space left around a section on screen: slim on phones, so text is as large as possible */
+  function edgePad() { return TD.tokenNum(vw < 600 ? '--s-3' : '--s-8'); }
+
   function fitZoom(halfW, halfH) {
-    var pad = TD.tokenNum('--s-8');
+    var pad = edgePad();
     var zx = (vw / 2 - pad) / Math.max(1, halfW);
     var zy = (vh / 2 - pad) / Math.max(1, halfH);
     return TD.clamp(Math.min(zx, zy, 1), zoomMin, zoomMax);
@@ -340,13 +380,15 @@
     var c = C.getCluster(id);
     if (!c) return false;
     var whole = fitZoom(c.w / 2, c.h / 2);
-    if (whole >= zoomLabel) { C.glideTo(c.x, c.y, whole); return true; }
+    var pad = edgePad(), wide = TD.clamp((vw - 2 * pad) / c.w, 0, 1);
+    /* on a phone a section fills the width of the screen, unless all of it fits at nearly that size */
+    if (whole >= (vw < 600 ? wide * 0.8 : zoomRead)) { C.glideTo(c.x, c.y, whole); return true; }
     /* A tall section would only fit at a tiny, unreadable zoom. Instead go to
        its top at a readable size; the rest is below, a drag away. */
-    var pad = TD.tokenNum('--s-8');
-    var z = TD.clamp((vw - 2 * pad) / c.w, Math.min(1, zoomLabel * 1.25), 1);
+    var padTop = TD.tokenNum('--s-8') + TD.tokenNum('--s-3'); // clear of the buttons at the top
+    var z = vw < 600 ? Math.max(wide, Math.min(1, zoomRead)) : Math.max(wide, zoomRead);
     var x = (c.w * z > vw - 2 * pad) ? c.x - c.w / 2 + (vw / 2 - pad) / z : c.x; // too wide: start at its left edge
-    var y = c.y - c.h / 2 + (vh / 2 - pad) / z;
+    var y = c.y - c.h / 2 + (vh / 2 - padTop) / z;
     C.glideTo(x, y, z);
     return true;
   };
@@ -410,6 +452,8 @@
                  moved: false, samples: [{ t: e.timeStamp, x: e.clientX, y: e.clientY }] };
       } else if (pointers.size === 2) {
         pinch = pinchState();
+        pinch.raw = cam.zoom;
+        pinch.log = [{ t: e.timeStamp, z: Math.log(pinch.raw) }];
         if (drag) drag.moved = true;
         pointers.forEach(function (_, id) { try { viewport.setPointerCapture(id); } catch (err) { /* ignore */ } });
       }
@@ -422,8 +466,12 @@
 
       if (pinch && pointers.size >= 2) {
         var now = pinchState();
-        if (pinch.dist > 0) zoomAt(now.dist / pinch.dist, now.x, now.y);
+        now.raw = pinch.raw * (pinch.dist > 0 && now.dist > 0 ? now.dist / pinch.dist : 1);
+        now.log = pinch.log;
+        now.log.push({ t: e.timeStamp, z: Math.log(now.raw) });
+        while (now.log.length > 2 && e.timeStamp - now.log[0].t > 100) now.log.shift();
         panScreen(now.x - pinch.x, now.y - pinch.y);
+        applyZoom(stretch(now.raw), now.x, now.y);
         pinch = now;
         return;
       }
@@ -447,6 +495,7 @@
       pointers.delete(e.pointerId);
 
       if (pinch && pointers.size < 2) {
+        releasePinch(pinch, e.timeStamp);
         pinch = null;
         if (pointers.size === 1) {
           /* one finger left after a pinch: keep panning with it, no fling */

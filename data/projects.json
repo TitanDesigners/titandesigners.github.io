@@ -1,10 +1,38 @@
 {
   "_about": "One file for every project (build guide 3.2). It drives the Home project windows now, and later the Projects canvas, list view, project pages and sitemap. Never invent facts: unknown values are \"[TO CONFIRM]\" (text) or null, and empty fields are hidden on the site. Facts for TD-01, TD-02, TD-04 and TD-05 are copied from the portfolio 'Titan Designers – Selected Works' R0 (11.12.2026). Slugs and display names are provisional until Teja confirms them.",
   "_lists": {
-    "category": ["residential", "commercial", "interior"],
+    "category": ["residential", "commercial", "institutional", "hospitality", "interior"],
     "status": ["built", "in progress", "concept"],
     "scope": ["architecture", "interiors", "renovation", "landscape"]
   },
+  "_clumps": "The Projects canvas (Teja, 22.12.2026): one clump of pictures per category. x, y = centre of the clump in world px; w, h = its size. Each tile is a project (slug) at x, y inside the clump, w x h. 'file' = a second picture of the same project; without it, the project's cover is used. A project without a cover shows as a text card.",
+  "clumps": [
+    { "id": "residential", "label": "Residential", "small": { "x": -700, "top": -900 }, "x": -1400, "y": -480, "w": 1940, "h": 1040, "tiles": [
+      { "slug": "hongirana", "x": 0, "y": 200, "w": 480, "h": 360 },
+      { "slug": "sannithi", "x": 520, "y": 80, "w": 360, "h": 480 },
+      { "slug": "ananta", "x": 920, "y": 0, "w": 560, "h": 420 },
+      { "slug": "split-house", "x": 1520, "y": 120, "w": 420, "h": 280 },
+      { "slug": "svasti-koramangala", "x": 0, "y": 600, "w": 620, "h": 350 },
+      { "slug": "guru", "x": 660, "y": 600, "w": 320, "h": 426 },
+      { "slug": "amrish-farmhouse", "x": 1020, "y": 460, "w": 520, "h": 292 },
+      { "slug": "chaya", "x": 1580, "y": 440, "w": 360, "h": 200 },
+      { "slug": "kemmangundi-residence", "x": 1020, "y": 792, "w": 440, "h": 248 } ] },
+    { "id": "commercial", "label": "Commercial", "small": { "x": 700, "top": -700 }, "x": 1000, "y": -520, "w": 900, "h": 660, "tiles": [
+      { "slug": "svasti-commercial", "x": 0, "y": 200, "w": 480, "h": 454 },
+      { "slug": "svasti-commercial", "file": "svasti-commercial/01", "alt": "The same building at night, lit from inside", "x": 520, "y": 60, "w": 380, "h": 281 } ] },
+    { "id": "institutional", "label": "Institutional", "small": { "x": 0, "top": -1060 }, "x": 1060, "y": 220, "w": 1100, "h": 560, "tiles": [
+      { "slug": "dronalaya-school", "x": 0, "y": 200, "w": 620, "h": 350 },
+      { "slug": "dronalaya-school", "file": "dronalaya-school/01", "alt": "The library and multipurpose hall, at the corner of the block", "x": 660, "y": 40, "w": 440, "h": 248 },
+      { "slug": "dronalaya-school", "file": "dronalaya-school/02", "alt": "The deep entrance canopy, with steps and a ramp", "x": 660, "y": 328, "w": 380, "h": 214 } ] },
+    { "id": "hospitality", "label": "Hospitality", "small": { "x": 700, "top": 400 }, "x": 760, "y": 900, "w": 1060, "h": 540, "tiles": [
+      { "slug": "kemmangundi-homestay", "x": 0, "y": 200, "w": 600, "h": 338 },
+      { "slug": "kemmangundi-homestay", "file": "kemmangundi-homestay/01", "alt": "The reception terrace, seen from the red steps", "x": 640, "y": 0, "w": 420, "h": 238 },
+      { "slug": "kemmangundi-homestay", "file": "kemmangundi-homestay/02", "alt": "A glazed room raised on steel supports, under the long roof", "x": 640, "y": 278, "w": 360, "h": 203 } ] },
+    { "id": "interiors", "label": "Interiors", "small": { "x": 0, "top": 380 }, "x": -560, "y": 560, "w": 860, "h": 720, "tiles": [
+      { "slug": "soukhya", "x": 0, "y": 200, "w": 360, "h": 450 },
+      { "slug": "soukhya", "file": "soukhya/01", "alt": "The living room, with a blue sofa between two pink chairs", "x": 400, "y": 80, "w": 460, "h": 368 },
+      { "slug": "soukhya", "file": "soukhya/02", "alt": "The television wall, lit from behind", "x": 400, "y": 488, "w": 340, "h": 227 } ] }
+  ],
   "projects": [
     {
       "slug": "hongirana",
@@ -34,7 +62,7 @@
       "aka": null,
       "tag": "An old home, renewed.",
       "type": "Renovation and interiors",
-      "category": "[TO CONFIRM]",
+      "category": "interior",
       "location": "Uttarahalli, Bengaluru",
       "year": 2024,
       "site": "1,050 sft",
@@ -94,19 +122,19 @@
       "slug": "guru",
       "code": "TD-07",
       "name": "Guru",
-      "aka": null,
+      "aka": "Guru Residence",
       "tag": "[TO CONFIRM]",
-      "type": "[TO CONFIRM]",
-      "category": "[TO CONFIRM]",
-      "location": "[TO CONFIRM]",
+      "type": "Independent villa",
+      "category": "residential",
+      "location": "Jnana Bharathi Layout, Bengaluru",
       "year": null,
-      "site": null,
-      "scale": null,
+      "site": "1,200 sft",
+      "scale": "4,600 sft",
       "scope": [],
-      "status": "[TO CONFIRM]",
+      "status": "built",
       "summary": "[TO CONFIRM]",
       "story": "",
-      "cover": null,
+      "cover": { "file": "guru/cover", "alt": "Guru: the front of the house from below, with terracotta walls and three balconies", "width": 800, "height": 1067 },
       "images": [],
       "canvas": null,
       "launch": true
@@ -131,6 +159,70 @@
       "images": [],
       "canvas": null,
       "launch": true
+    }
+    ,
+    {
+      "slug": "sannithi", "code": "TD-06", "name": "Sannithi", "aka": "Shankar Residence",
+      "tag": "A home built around devotion.", "type": "Residential villa", "category": "residential",
+      "location": "Sanjay Nagar, Bengaluru", "year": 2025, "site": "1,200 sft", "scale": "4,500 sft", "scope": [], "status": "built",
+      "summary": "Sannithi is built around the client's devotion to his puja, with a custom room clad in granite and set along a traditional mantapa. The plan pairs a double-height living space with a closed kitchen, as the family wanted a traditional setup. Custom mild steel grillwork covers the living room and master bedroom balconies of this corner plot, giving security and comfort while keeping the views of the surrounding greenery open.",
+      "story": "", "cover": { "file": "sannithi/cover", "alt": "Sannithi: the corner of the house, with slatted grillwork across two floors of balconies", "width": 652, "height": 869 },
+      "images": [], "canvas": null, "launch": false
+    },
+    {
+      "slug": "chaya", "code": null, "name": "Chaya", "aka": null,
+      "tag": "A home that grows with its children.", "type": "Residential villa", "category": "residential",
+      "location": "Vidyaranyapura, Bengaluru", "year": 2024, "site": "1,200 sft", "scale": "4,500 sft", "scope": [], "status": "built",
+      "summary": "Chaya is shaped around light and a growing family. An open plan draws daylight through skylights, screened with terracotta jaalis, into the puja, bedrooms and bathrooms. A terrace mezzanine works as a study and a play space, with a covered terrace garden beside it, and the interiors stay flexible so the children can adapt them as they grow.",
+      "story": "", "cover": null, "images": [], "canvas": null, "launch": false
+    },
+    {
+      "slug": "split-house", "code": null, "name": "The Split House", "aka": "Jayanth Residence",
+      "tag": "Levels that look into each other.", "type": "Independent villa", "category": "residential",
+      "location": "Electronic City, Bengaluru", "year": null, "site": "1,600 sft", "scale": "4,600 sft", "scope": [], "status": "in progress",
+      "summary": "[TO CONFIRM]",
+      "story": "", "cover": { "file": "split-house/cover", "alt": "The Split House: a render of the front of the house", "width": 800, "height": 533 },
+      "images": [], "canvas": null, "launch": false
+    },
+    {
+      "slug": "amrish-farmhouse", "code": "TD-11", "name": "Amrish Farmhouse", "aka": null,
+      "tag": "Concrete, stone and a long sloping roof.", "type": "Residential villa (farmhouse)", "category": "residential",
+      "location": "Jain Farms, Belathur", "year": null, "site": "½ acre", "scale": "4,000 sft", "scope": [], "status": "[TO CONFIRM]",
+      "summary": "[TO CONFIRM]",
+      "story": "", "cover": { "file": "amrish-farmhouse/cover", "alt": "Amrish Farmhouse: a render of the house across its lawn", "width": 800, "height": 450 },
+      "images": [], "canvas": null, "launch": false
+    },
+    {
+      "slug": "kemmangundi-residence", "code": null, "name": "Kemmangundi Residence", "aka": null,
+      "tag": "Pavilions stepping down the slope.", "type": "Independent villa", "category": "residential",
+      "location": "Kemmangundi, Karnataka", "year": null, "site": "1 acre", "scale": "3,500 sft", "scope": [], "status": "in progress",
+      "summary": "[TO CONFIRM]",
+      "story": "", "cover": { "file": "kemmangundi-residence/cover", "alt": "Kemmangundi Residence: a render of the pavilions on their grassy slope", "width": 800, "height": 450 },
+      "images": [], "canvas": null, "launch": false
+    },
+    {
+      "slug": "svasti-commercial", "code": "TD-10", "name": "Svasti Commercial", "aka": null,
+      "tag": "A lattice of light on a street corner.", "type": "Café and offices", "category": "commercial",
+      "location": "Domlur, Bengaluru", "year": null, "site": "40 × 31 ft", "scale": "3,465 sft", "scope": [], "status": "in progress",
+      "summary": "[TO CONFIRM]",
+      "story": "", "cover": { "file": "svasti-commercial/cover", "alt": "Svasti Commercial: a render of the corner building by day, with diagonal braces and rounded glass corners", "width": 800, "height": 757 },
+      "images": [], "canvas": null, "launch": false
+    },
+    {
+      "slug": "dronalaya-school", "code": null, "name": "Dronalaya School", "aka": null,
+      "tag": "[TO CONFIRM]", "type": "School campus", "category": "institutional",
+      "location": "Kikkeri, Karnataka", "year": null, "site": "1.5 acres", "scale": "45,000 sft", "scope": [], "status": "in progress",
+      "summary": "[TO CONFIRM]",
+      "story": "", "cover": { "file": "dronalaya-school/cover", "alt": "Dronalaya School: a render of the three-storey block with red fins, from its driveway", "width": 800, "height": 450 },
+      "images": [], "canvas": null, "launch": false
+    },
+    {
+      "slug": "kemmangundi-homestay", "code": null, "name": "Kemmangundi Homestay", "aka": null,
+      "tag": "Roofs that open to the hills.", "type": "Homestay", "category": "hospitality",
+      "location": "Kemmangundi, Karnataka", "year": null, "site": "5 acres", "scale": "10,000 sft", "scope": [], "status": "in progress",
+      "summary": "[TO CONFIRM]",
+      "story": "", "cover": { "file": "kemmangundi-homestay/cover", "alt": "Kemmangundi Homestay: a render of the entrance under two rising butterfly roofs", "width": 800, "height": 450 },
+      "images": [], "canvas": null, "launch": false
     }
   ]
 }

@@ -87,6 +87,7 @@
       if (isOpen) layout();
     });
 
+    if (TD.canvas && document.querySelector('.canvas')) TD.canvas.onChange(function () { if (settle) waitForRest(); });
     loadMenus();
   }
 
@@ -151,9 +152,46 @@
     }
   }
 
+  /* Once the canvas has come to rest after a menu choice, the hub steps aside
+     if it covers something to read or press, to the calmest of its spots. */
+  var settle = false, settleTimer = 0;
+
+  function covers(p) {
+    var half = hub.offsetWidth / 2 + TD.tokenNum('--s-2'), label = hint ? hint.offsetWidth + TD.tokenNum('--s-2') : 0;
+    var L = p.x - half, R = p.x + half, T = p.y - half, B = p.y + half, score = 0;
+    if (R + label > window.innerWidth) L -= label; else R += label;
+    document.querySelectorAll('main a[href], main button, main input, main select, main textarea, main iframe, main summary, main p, main li, main h2, main h3, main dd').forEach(function (e) {
+      var r = e.getBoundingClientRect();
+      if (!r.width || r.right < L || r.left > R || r.bottom < T || r.top > B || e.closest('.visually-hidden, .glimpses')) return;
+      score += /^(P|LI|H2|H3|DD)$/.test(e.tagName) ? 1 : 10;
+    });
+    return score;
+  }
+
+  function stepAside() {
+    if (!settle || isOpen || TD.session.get(MOVED_KEY)) return;
+    settle = false;
+    var now = TD.session.get(SPOT_KEY) || 0, best = now, low = covers(spotPosition(now));
+    for (var i = 1; i < SPOTS && low; i++) {
+      var s = (now + i) % SPOTS, c = covers(spotPosition(s));
+      if (c < low) { low = c; best = s; }
+    }
+    if (best !== now) glideTo(best);
+  }
+
   function travel() {
     if (TD.session.get(MOVED_KEY)) return;
-    var next = ((TD.session.get(SPOT_KEY) || 0) + 1) % SPOTS;
+    glideTo(((TD.session.get(SPOT_KEY) || 0) + 1) % SPOTS);
+    settle = true;
+    waitForRest();
+  }
+
+  function waitForRest() {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(stepAside, 400);
+  }
+
+  function glideTo(next) {
     TD.session.set(SPOT_KEY, next);
     pos = spotPosition(next);
     hub.classList.add('is-traveling');
@@ -475,6 +513,10 @@
       return { out: out, used: used, left: queue, moved: moved };
     }
 
+    /* A ring starts at its own circle and grows in small steps, only until its
+       items fit, so the open menu stays compact (Teja, 22.12.2026). */
+    var spacing = S.rings[1] - S.rings[0], GROW = 8, maxR = Math.hypot(vw, vh);
+
     /* Rings stay together (Teja, 16.12.2026): each ring's items are never mixed
        with another ring's. If a ring does not fit at its circle, the WHOLE ring
        moves out to the next bigger circle, and the rings after it move out too.
@@ -482,18 +524,19 @@
     function attemptTogether(gap) {
       var placed = [{ l: pos.x - half, r: pos.x + half, t: pos.y - half, b: pos.y + half }];
       if (noticeRect) placed.push(noticeRect);
-      var out = new Map(), used = [], moved = 0, next = 0;
+      var out = new Map(), used = [], moved = 0, last = 0;
       for (var i = 0; i < groups.length; i++) {
         var items = groups[i];
         if (!items.length) continue;
         var done = false;
-        for (var k = Math.max(next, i); k < radii.length; k++) {
-          var got = placeRing(items, radii[k], placed, gap);
+        var from = Math.max(S.rings[i], last ? last + spacing : 0);
+        for (var R = from; R <= maxR; R += GROW) {
+          var got = placeRing(items, R, placed, gap);
           if (got.length === items.length) {
             got.forEach(function (r, j) { out.set(items[j], r); placed.push(r); });
-            used.push(radii[k]);
-            moved += (k - i) * items.length;
-            next = k + 1;
+            used.push(R);
+            moved += (R - S.rings[i]) * items.length;
+            last = R;
             done = true;
             break;
           }

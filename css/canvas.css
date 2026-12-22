@@ -26,35 +26,23 @@
 .js .canvas.is-dragging { cursor: grabbing; }
 
 /* The ground repeats forever: JS only moves its background position and size.
-   Three layers (guide 2.4, 4.3, R2):
-   1. dots every 40 px (their size and strength follow --g-dot-r / --g-dot-a);
-   2. a narrow stone band along each 200 px line, which hides the dots that
-      would sit on a line, so every square shows the same 4 x 4 dots;
-   3. the 200 px lines on top. */
+   Only evenly spaced dots, every 40 px; no grid lines (Teja, 22.12.2026).
+   Their size and strength follow --g-dot-r / --g-dot-a. */
 .js .ground {
   display: block;
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
-.js .ground__dots,
-.js .ground__lines { position: absolute; inset: 0; }
+.js .ground__dots { position: absolute; inset: 0; }
 .js .ground__dots {
-  opacity: var(--g-dot-a, 1);
+  opacity: calc(var(--g-dot-a, 1) * var(--dot-strength));
   background-image: radial-gradient(circle at center, var(--dot) var(--g-dot-r, var(--dot-size)), transparent calc(var(--g-dot-r, var(--dot-size)) + var(--dot-soft)));
   background-size: var(--g-minor) var(--g-minor);
   background-position: var(--g-minor-x) var(--g-minor-y);
 }
-.js .ground__lines {
-  background-image:
-    linear-gradient(to right, var(--line) var(--hair), transparent var(--hair)),
-    linear-gradient(to bottom, var(--line) var(--hair), transparent var(--hair)),
-    linear-gradient(to right, var(--stone) var(--dot-clear), transparent var(--dot-clear), transparent calc(100% - var(--dot-clear)), var(--stone) calc(100% - var(--dot-clear))),
-    linear-gradient(to bottom, var(--stone) var(--dot-clear), transparent var(--dot-clear), transparent calc(100% - var(--dot-clear)), var(--stone) calc(100% - var(--dot-clear)));
-  background-size: var(--g-major) var(--g-major);
-  background-position: var(--g-major-x) var(--g-major-y);
-}
 .js .ground.is-grid-off { display: none; }
+
 
 .js .world {
   position: absolute;
@@ -63,14 +51,13 @@
   width: 0;
   height: 0;
   transform-origin: 0 0;
-  will-change: transform;
 }
+.js .world.is-moving { will-change: transform; } /* only while moving, so text is sharp at rest (canvas.js) */
 
 .js .canvas .cluster {
   position: absolute;
   margin: 0;
   max-width: none;
-  content-visibility: auto;
 }
 
 .cluster > .card + .card { margin-top: var(--s-7); }
@@ -81,7 +68,7 @@
 .js .ambient.is-grid-off, .js .axes.is-grid-off { display: none; }
 /* Marks keep a readable size on screen when zoomed out (R2):
    below 100% zoom they are scaled back up by 1 / zoom. */
-.js .world { --amb-scale: max(1, 1 / var(--zoom, 1)); }
+.js .ambient, .js .axes { --amb-scale: max(1, 1 / var(--zoom, 1)); }
 .amb { position: absolute; color: var(--muted); }
 .amb svg { overflow: visible; max-width: none; }
 .amb--cross {
@@ -90,28 +77,15 @@
   transform: scale(var(--amb-scale));
 }
 .amb--cross path { stroke: var(--muted); stroke-width: var(--hair); }
-.amb--coord { white-space: nowrap; transform: scale(var(--amb-scale)); transform-origin: 0 0; }
 .amb--axis { border-top: calc(var(--hair) * var(--amb-scale)) dashed var(--line); }
 .amb--axis.is-vertical { border-top: 0; border-left: calc(var(--hair) * var(--amb-scale)) dashed var(--line); }
-.amb--axis span { position: absolute; left: 0; top: var(--s-2); white-space: nowrap; transform: scale(var(--amb-scale)); transform-origin: 0 0; }
-.amb--axis.is-vertical span { left: var(--s-2); top: 0; }
 
 /* The network lines between sections: dashes keep a steady size on screen at any zoom */
 .axes line {
   stroke: var(--dot);
-  stroke-width: var(--hair);
+  stroke-width: calc(var(--hair) * var(--amb-scale));
   stroke-dasharray: calc(var(--s-2) * var(--amb-scale)) calc(var(--s-2) * var(--amb-scale));
 }
-.axes text { fill: var(--muted); font-family: var(--font-mono); font-size: calc(var(--fs-label) * var(--amb-scale)); letter-spacing: var(--tr-label); }
-
-/* ---- Label mode below 40% zoom (guide 4.1): code chip and name only,
-   drawn at a steady on-screen size. JS sets --zoom on the world. ---- */
-.world.is-label-mode .card__body,
-.world.is-label-mode .card__ref { display: none; }
-.world.is-label-mode .card__head { margin-bottom: calc(var(--s-3) / var(--zoom)); }
-.world.is-label-mode .card .code-tag { font-size: calc(var(--fs-label) / var(--zoom)); }
-.world.is-label-mode .card__title { font-size: calc(var(--fs-h3) / var(--zoom)); margin: 0; }
-.world.is-label-mode .card { padding: calc(var(--s-4) / var(--zoom)); }
 
 /* ---- Reveal ("unfold", guide 4.5) ---- */
 .js .card.is-pending { opacity: 0; transform: translateY(var(--rise)); }

@@ -15,7 +15,7 @@
 
       var gap = TD.tokenMs('--stagger-card');
       clusters.forEach(function (c) {
-        c.querySelectorAll('.card').forEach(function (card) { card.classList.add('is-pending'); });
+        c.querySelectorAll('.card, .ptile').forEach(function (card) { card.classList.add('is-pending'); });
       });
 
       var io = new IntersectionObserver(function (entries) {
@@ -23,7 +23,7 @@
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
           io.unobserve(entry.target);
-          entry.target.querySelectorAll('.card.is-pending').forEach(function (card) {
+          entry.target.querySelectorAll('.card.is-pending, .ptile.is-pending').forEach(function (card) {
             card.style.setProperty('--reveal-delay', (n++ * gap) + 'ms');
             card.classList.remove('is-pending');
             card.classList.add('is-revealed');

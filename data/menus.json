@@ -64,7 +64,35 @@
       }
     ]
   },
-  "projects":     { "status": "TO DECIDE", "reveal": "together", "rings": [] },
+  "projects": {
+    "status": "DECIDED",
+    "_decided": "PROPOSED by Claude, 22.12.2026, in the same three-ring pattern as Home. Waiting for Teja to confirm.",
+    "reveal": "together",
+    "rings": [
+      {
+        "ring": 1,
+        "items": [
+          { "id": "pr-residential",   "label": "Residential",   "type": "action", "action": "jump", "target": "residential" },
+          { "id": "pr-commercial",    "label": "Commercial",    "type": "action", "action": "jump", "target": "commercial" },
+          { "id": "pr-institutional", "label": "Institutional", "type": "action", "action": "jump", "target": "institutional" },
+          { "id": "pr-hospitality",   "label": "Hospitality",   "type": "action", "action": "jump", "target": "hospitality" },
+          { "id": "pr-interiors",     "label": "Interiors",     "type": "action", "action": "jump", "target": "interiors" }
+        ]
+      },
+      {
+        "ring": 2,
+        "items": [
+          { "id": "pr-all",  "label": "All projects", "type": "action", "action": "fit-all" }
+        ]
+      },
+      {
+        "ring": 3,
+        "items": [
+          { "id": "pr-home", "label": "Home",         "type": "link",   "href": "/" }
+        ]
+      }
+    ]
+  },
   "contact":      { "status": "TO DECIDE", "reveal": "together", "rings": [] },
   "project-page": { "status": "TO DECIDE", "reveal": "together", "rings": [] },
   "not-found":    { "status": "TO DECIDE", "reveal": "together", "rings": [] }

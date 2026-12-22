@@ -82,12 +82,10 @@
     var r = random(hash(cx, cy));
     var v = r();
     var count = v < 0.3 ? 0 : v < 0.85 ? 1 : 2;
-    var marks = [], hasCoord = false;
+    var marks = [];
     for (var i = 0; i < count; i++) {
       var p = r();
-      /* crosses, coordinate labels (at most one per chunk) and dashed axes; no fold fragments (R2) */
-      var type = p < 0.4 ? 'cross' : p < 0.75 ? 'coord' : 'axis';
-      if (type === 'coord') { if (hasCoord) type = 'cross'; hasCoord = true; }
+      var type = p < 0.75 ? 'cross' : 'axis'; // no coordinate texts (Teja, 22.12.2026)
       marks.push({
         type: type,
         x: x0 + Math.floor(r() * 8) * 200,
@@ -119,9 +117,6 @@
     node.style.height = '';
     if (m.type === 'cross') {
       node.innerHTML = CROSS;
-    } else if (m.type === 'coord') {
-      node.className += ' t-label';
-      node.textContent = 'X ' + TD.fmt(m.x) + ' · Y ' + TD.fmt(m.y);
     } else {
       if (m.vertical) {
         node.className += ' is-vertical';
@@ -129,7 +124,7 @@
       } else {
         node.style.width = m.length + 'px';
       }
-      node.innerHTML = '<span class="t-label">' + (m.vertical ? 'X ' + TD.fmt(m.x) : 'Y ' + TD.fmt(m.y)) + '</span>';
+      node.innerHTML = '';
     }
   }
 
@@ -187,8 +182,7 @@
   /* ---------- the network of dashed lines (Teja, 16.12.2026) ---------- */
   /* The first section (the logo, at the centre) is linked to every other
      section, like spokes. The other sections are also linked to their
-     neighbours around the centre, so together they form a web.
-     Spoke labels show the distance from the centre. */
+     neighbours around the centre, so together they form a web. */
   function drawAxes() {
     var list = C.clusters();
     if (!axes || list.length < 2) return;
@@ -200,18 +194,12 @@
       return Math.atan2(a.y - hub.y, a.x - hub.x) - Math.atan2(b.y - hub.y, b.x - hub.x);
     });
 
-    function link(a, b, label) {
+    function link(a, b) {
       var line = document.createElementNS(ns, 'line');
       line.setAttribute('vector-effect', 'non-scaling-stroke'); // stays a 1 px hairline at any zoom
       line.setAttribute('x1', a.x - bs.x); line.setAttribute('y1', a.y - bs.y);
       line.setAttribute('x2', b.x - bs.x); line.setAttribute('y2', b.y - bs.y);
       axes.appendChild(line);
-      if (!label) return;
-      var text = document.createElementNS(ns, 'text');
-      text.setAttribute('x', (a.x + b.x) / 2 - bs.x + 12);
-      text.setAttribute('y', (a.y + b.y) / 2 - bs.y - 12);
-      text.textContent = TD.fmt(Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 10) * 10) + ' PX';
-      axes.appendChild(text);
     }
 
     /* Size the drawing layer to cover the whole network: browsers skip painting
@@ -226,10 +214,10 @@
     axes.style.left = x0 + 'px';
     axes.style.top = y0 + 'px';
 
-    around.forEach(function (c) { link(hub, c, true); });              // spokes
-    if (around.length === 2) link(around[0], around[1], false);        // one rim line
+    around.forEach(function (c) { link(hub, c); });              // spokes
+    if (around.length === 2) link(around[0], around[1]);        // one rim line
     if (around.length > 2) around.forEach(function (c, i) {            // the rim, closed
-      link(c, around[(i + 1) % around.length], false);
+      link(c, around[(i + 1) % around.length]);
     });
   }
 })();

@@ -3,14 +3,12 @@
    ========================================================================== */
 
 /* ---- Self-hosted fonts (guide 2.3), Latin subset, in /assets/fonts/.
-   open-sans-latin and jetbrains-mono-latin are variable fonts: one file holds
+   open-sans-latin is a variable font: one file holds
    all weights (300 to 600 used). The italic file holds 400 italic only. ---- */
 @font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 600; font-display: swap;
   src: url('/assets/fonts/open-sans-latin.woff2') format('woff2'); }
 @font-face { font-family: 'Open Sans'; font-style: italic; font-weight: 400; font-display: swap;
   src: url('/assets/fonts/open-sans-italic-latin.woff2') format('woff2'); }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 500; font-display: swap;
-  src: url('/assets/fonts/jetbrains-mono-latin.woff2') format('woff2'); }
 
 /* ---- Reset ---- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -44,23 +42,22 @@ strong { font-weight: var(--w-semibold); }
 
 .t-tagline { font-style: italic; font-size: var(--fs-tagline); line-height: var(--lh-tagline); }
 
-/* Mono label / sheet code: always uppercase, wide tracking, never sentences */
+/* Label / sheet code: small capitals, never sentences */
 .t-label {
-  font-family: var(--font-mono);
   font-size: var(--fs-label);
   line-height: var(--lh-label);
-  font-weight: var(--w-regular);
+  font-weight: var(--w-medium);
   letter-spacing: var(--tr-label);
   text-transform: uppercase;
 }
 .t-muted { color: var(--muted); }
 
-a { color: var(--maroon); text-underline-offset: 0.2em; text-decoration-thickness: var(--hair); }
-a:hover { color: var(--maroon-hover); }
+a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: var(--hair); }
+a:hover { color: var(--accent-hover); }
 
 /* ---- Focus (guide 8): 2 px maroon ring with offset, everywhere ---- */
 :focus-visible {
-  outline: var(--focus-w) solid var(--maroon);
+  outline: var(--focus-w) solid var(--accent);
   outline-offset: var(--focus-w);
 }
 
@@ -84,12 +81,12 @@ a:hover { color: var(--maroon-hover); }
   z-index: var(--z-skip);
   transform: translateY(calc(-100% - var(--s-6)));
   background: var(--ink);
-  color: var(--cream);
+  color: var(--on-ink);
   padding: var(--s-3) var(--s-4);
   border-radius: var(--r-pill);
   text-decoration: none;
 }
-.skip-link:focus { transform: none; color: var(--cream); }
+.skip-link:focus { transform: none; color: var(--on-ink); }
 
 /* ---- Reduced motion (guide 0.6, 4.1) ---- */
 @media (prefers-reduced-motion: reduce) {

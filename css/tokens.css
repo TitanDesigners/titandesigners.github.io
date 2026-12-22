@@ -21,6 +21,13 @@
   --paper: #FAF9F6;
   --white: #FFFFFF;
 
+  /* added with the dark theme (Teja, 22.12.2026): the same accent in two jobs.
+     --maroon fills buttons and panels; --accent is for text, icons and thin lines,
+     because maroon text cannot be read on black. In light they are the same colour. */
+  --accent: var(--maroon);
+  --accent-hover: var(--maroon-hover);
+  --on-ink: #FEF7ED;       /* text on an ink-coloured chip or button */
+
   /* added: the stone scrim behind the open hub menu (guide 4.4). 90% so the page
      fades well back and only the menu stands out (Teja, 01.12.2026; was 60%). */
   --scrim: rgba(244, 242, 237, 0.9);
@@ -28,8 +35,7 @@
   --overlay: rgba(20, 20, 19, 0.92);
 
   /* ---- Type (guide 2.3) ---- */
-  --font-sans: 'Open Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Open Sans', system-ui, sans-serif; /* the only font on the site (Teja, 22.12.2026) */
 
   /* added: weights */
   --w-light: 300;
@@ -45,7 +51,7 @@
   --fs-body-l: 18px;    --lh-body: 1.6;
   --fs-body: 15px;
   --fs-small: 13px;     --lh-small: 1.55;
-  --fs-label: 12px;     --lh-label: 1.4;     --tr-label: 0.16em;
+  --fs-label: 12px;     --lh-label: 1.4;     --tr-label: 0.1em;
   --fs-chip: 11px;
   --fs-tagline: 24px;   --lh-tagline: 1.3;
   --measure: 65ch;      /* body line length, 55 to 70 characters */
@@ -75,11 +81,16 @@
   --touch: 44px;        /* minimum touch target */
   --dot-size: 1px;      /* radius of one ground dot at 100% zoom (guide 2.4, R2) */
   --dot-soft: 0.6px;    /* added: soft edge of a dot so it does not look jagged */
-  --dot-clear: 4px;    /* stone band along each major line that keeps dots off it (guide 4.3, R2) */
+  --dot-strength: 0.5;  /* how strong the ground dots look: 1 = full, lower = fainter (Teja, 22.12.2026) */
 
   /* ---- Shadow (guide 2) ---- */
-  --shadow-card: 0 12px 32px -12px rgba(20, 20, 19, 0.08);
-  --shadow-lift: 0 12px 32px -12px rgba(20, 20, 19, 0.18);
+  /* two layers since 22.12.2026 (Teja: everything on the canvas has a light shadow) */
+  --shadow-card: 0 1px 3px rgba(20, 20, 19, 0.06), 0 14px 36px -10px rgba(20, 20, 19, 0.16);
+  --shadow-lift: 0 2px 4px rgba(20, 20, 19, 0.08), 0 22px 48px -12px rgba(20, 20, 19, 0.26);
+
+  /* ---- Drawing-lines cursor, on every page (js/cursor.js; Teja, 22.12.2026) ---- */
+  --cross-box: 11px;     /* small box where the two cursor lines meet */
+  --cross-line: 0.35;    /* strength of the two cursor lines */
 
   /* ---- Motion (guide 2, 4.4, 4.5) ---- */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -99,7 +110,7 @@
   --glimpse-fade: 900ms;   /* fade in / out */
   --glimpse-show: 4500ms;  /* how long one project stays (plus up to 1.5 s, so they do not all leave together) */
   --glimpse-step: 1000ms;  /* how often the windows are checked */
-  --glimpse-max: 2;        /* windows showing at the same time, at most (always at least 1) */
+  --glimpse-min: 3;        /* windows always showing around the logo; a new one arrives before an old one leaves (Teja, 22.12.2026) */
 
   /* added (Teja, 16.12.2026): the hub bounces on Home until it is first opened */
   --bounce-height: -10px;  /* the first hop up (the second is smaller) */
@@ -109,30 +120,33 @@
   --grid-minor: 40px;
   --grid-major: 200px;
   --chunk: 1600px;
-  --zoom-min: 0.25;        /* added: guide 4.1, open decision 11 */
+  --zoom-min: 0.25;        /* added: guide 4.1; goes lower by itself where needed, so the smallest zoom always shows everything */
   --zoom-max: 1.8;         /* added */
-  --zoom-label: 0.4;       /* added: below this, cards switch to label mode */
+  --zoom-read: 0.8;        /* a menu choice opens a section at this size or larger, so its text can be read (Teja, 22.12.2026) */
+  --zoom-read-pictures: 0.4; /* the same for the picture groups on Projects */
   --zoom-start: 1;         /* added: desktop opening zoom, open decision 11 */
+  --zoom-start-projects: 0.6; /* added: the Projects canvas opens wider, so the clumps show around the title */
   --zoom-start-tablet: 0.6;
   --zoom-start-phone: 0.5;
   --minimap-w: 160px;      /* added: guide 2.5 */
   --minimap-h: 120px;
 
   /* ---- Floating hub and ring menu (guide 2, 4.4, 7) ---- */
-  --hub: 64px;             /* made smaller by Teja, 16.12.2026 (was 80 / 72 / 64) */
-  --hub-tablet: 60px;      /* added: guide 7 */
-  --hub-phone: 52px;
-  --ring-1: 104px;
-  --ring-2: 184px;
-  --ring-3: 264px;
-  --ring-tablet-1: 94px;   /* added: guide 7 */
-  --ring-tablet-2: 166px;
-  --ring-tablet-3: 238px;
-  --ring-phone-1: 84px;
-  --ring-phone-2: 148px;
-  --ring-phone-3: 212px;
-  --ring-item: 52px;
-  --ring-item-phone: 48px;
+  --hub: 54px;             /* made smaller by Teja, 22.12.2026 (was 64 / 60 / 52) */
+  --hub-tablet: 50px;      /* added: guide 7 */
+  --hub-phone: 46px;
+  /* the open menu, made smaller by Teja, 22.12.2026 (rings were 104 / 184 / 264, items 52) */
+  --ring-1: 80px;          /* smallest circle for each ring; a ring grows only as far as its items need */
+  --ring-2: 126px;
+  --ring-3: 172px;
+  --ring-tablet-1: 76px;   /* added: guide 7 */
+  --ring-tablet-2: 122px;
+  --ring-tablet-3: 168px;
+  --ring-phone-1: 68px;
+  --ring-phone-2: 112px;
+  --ring-phone-3: 156px;
+  --ring-item: 36px;       /* what is seen; the area that can be tapped is 44 px */
+  --tr-item: 0.06em;       /* added: letter spacing inside menu items */
   --ring-gap: 12px;        /* added: min gap between items */
   --ring-gap-tight: 8px;   /* added */
   --edge-margin: 12px;     /* added: hub and menu keep this far from edges */
@@ -157,4 +171,28 @@
     --fs-body-l: 17px;
     --fs-tagline: 20px;
   }
+}
+
+/* ---- Dark theme (Teja, 22.12.2026) ----
+   Only colours and shadows change; every size and space stays the same.
+   js/theme.js sets data-theme on <html>. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --maroon: #6B1A26;       /* a step lighter, so buttons and panels stand out on black */
+  --maroon-hover: #842634;
+  --maroon-tint: #2B0F14;
+  --accent: #E3A3AA;       /* the maroon as a pale tint: readable text, icons and lines on black */
+  --accent-hover: #F1C6CA;
+  --ink: #F5F1E8;
+  --on-ink: #141413;
+  --text: #CFC9BD;
+  --muted: #A39D91;
+  --line: #2E2B27;
+  --dot: #55504A;
+  --stone: #000000;        /* the ground */
+  --paper: #131211;        /* cards */
+  --white: #1C1A18;        /* form fields */
+  --scrim: rgba(0, 0, 0, 0.88);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.5), 0 14px 36px -10px rgba(0, 0, 0, 0.8);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.5), 0 22px 48px -12px rgba(0, 0, 0, 0.9);
 }

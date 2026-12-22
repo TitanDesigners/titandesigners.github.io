@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (Google Analytics). Must be the first script on every page. -->
+  <script src="/js/analytics.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Projects | Titan Designers, Bengaluru</title>
+  <meta name="description" content="Residential, commercial, institutional, hospitality and interior projects by Titan Designers, an architecture and interior design studio in Bengaluru.">
+  <link rel="canonical" href="https://www.titandesigners.com/projects/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Titan Designers">
+  <meta property="og:title" content="Projects | Titan Designers, Bengaluru">
+  <meta property="og:description" content="Residential, commercial, institutional, hospitality and interior projects by Titan Designers, an architecture and interior design studio in Bengaluru.">
+  <meta property="og:url" content="https://www.titandesigners.com/projects/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/canvas.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body data-page="projects" data-page-name="Projects">
+  <a class="skip-link t-label" href="#main">Skip to content</a>
+  <a class="skip-link t-label" href="#list-view">List view</a>
+
+  <!-- The Projects canvas. The clumps of pictures and the list are drawn by js/projects.js
+       from data/projects.json, so no project is typed into this page. -->
+  <main id="main" class="canvas" data-canvas data-zoom="--zoom-start-projects" data-read="--zoom-read-pictures" tabindex="-1">
+    <div class="ground" aria-hidden="true"><div class="ground__dots"></div></div>
+    <div class="world">
+      <div class="ambient" aria-hidden="true"></div>
+      <svg class="axes" width="1" height="1" overflow="visible" aria-hidden="true"></svg>
+      <section class="cluster landing projects-start" id="start" data-cluster data-x="0" data-y="0" data-w="1060" data-mw="640" data-tw="640"
+               data-code="00 // PROJECTS" data-name="Projects">
+        <h1>Projects</h1>
+        <nav class="kinds" aria-label="Kinds of project"></nav>
+        <div class="landing__howto t-label">
+          <span>Drag to move</span>
+          <span>Scroll to zoom</span>
+        </div>
+        <noscript><p>The projects need JavaScript to show. You can also write to <a href="mailto:architect@titandesigners.com">architect@titandesigners.com</a>.</p></noscript>
+      </section>
+    </div>
+  </main>
+
+  <section id="list-view" class="list-view ui-panel visually-hidden" aria-labelledby="list-title">
+    <div class="list-view__head">
+      <h2 id="list-title">All projects</h2>
+      <a class="btn btn--outline" href="#" data-close>Close</a>
+    </div>
+    <ol></ol>
+  </section>
+  <p class="toast" role="status" hidden></p>
+
+  <script src="/js/core.js"></script>
+  <script src="/js/canvas.js"></script>
+  <script src="/js/ground.js"></script>
+  <script src="/js/wayfinding.js"></script>
+  <script src="/js/reveal.js"></script>
+  <script src="/js/hub.js"></script>
+  <script src="/js/cursor.js"></script>
+  <script src="/js/projects.js"></script>
+  <script>TD.projects.init();</script>
+</body>
+</html>

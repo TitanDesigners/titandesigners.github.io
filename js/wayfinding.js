@@ -1,6 +1,6 @@
 /* ==========================================================================
    wayfinding.js — staying oriented on an infinite canvas (guide 4.2)
-   HUD (X, Y, zoom + Overview), adaptive minimap, edge pointers,
+   HUD (zoom + Overview; the cursor shows the position), adaptive minimap, edge pointers,
    and the plain list view panel.
    ========================================================================== */
 (function () {
@@ -15,7 +15,8 @@
       buildHud();
       buildMinimap();
       buildPointers();
-      C.onChange(function () { updateHud(); updateMinimap(); updatePointers(); });
+      C.onChange(function () { updateHud(); updateMinimap(); wakeMinimap(); updatePointers(); });
+      wakeMinimap();
       setInterval(updatePointers, 250);
       window.addEventListener('resize', function () { updateMinimap(); updatePointers(); });
     }
@@ -25,28 +26,24 @@
 
   /* ---------- HUD (top left, hidden on phones by CSS) ---------- */
 
-  var hudX, hudY, hudZ, lastHud = '';
+  var hudZ, lastHud = '';
 
   function buildHud() {
     var hud = document.createElement('div');
     hud.className = 'hud ui-panel t-label';
     hud.innerHTML =
-      '<div class="hud__readout" aria-hidden="true"><span data-x></span><span data-y></span><span data-z></span></div>' +
+      '<div class="hud__readout" aria-hidden="true"></div>' +
       '<button type="button" class="btn btn--outline">Overview</button>';
-    hudX = hud.querySelector('[data-x]');
-    hudY = hud.querySelector('[data-y]');
-    hudZ = hud.querySelector('[data-z]');
+    hudZ = hud.querySelector('.hud__readout');
     hud.querySelector('button').addEventListener('click', C.overview);
     document.body.appendChild(hud);
   }
 
   function updateHud() {
-    var cam = C.camera();
-    var x = 'X ' + TD.fmt(cam.x), y = 'Y ' + TD.fmt(cam.y), z = Math.round(cam.zoom * 100) + '%';
-    var s = x + y + z;
+    var s = Math.round(C.camera().zoom * 100) + '%';
     if (s === lastHud) return;
     lastHud = s;
-    hudX.textContent = x; hudY.textContent = y; hudZ.textContent = z;
+    hudZ.textContent = s;
   }
 
   /* ---------- Adaptive minimap (bottom right, desktop only) ---------- */
@@ -75,6 +72,23 @@
       C.glideTo(wx, wy);
     });
     document.body.appendChild(map);
+  }
+
+  /* While the canvas moves the map shows; once it rests, the map fades away
+     if it would cover a section or a picture. */
+  var quiet = 0;
+  function wakeMinimap() {
+    map.classList.remove('is-away');
+    clearTimeout(quiet);
+    quiet = setTimeout(function () {
+      var r = map.getBoundingClientRect();
+      if (map.matches(':hover')) { wakeMinimap(); return; }
+      var hit = Array.prototype.some.call(document.querySelectorAll('.cluster .card, .ptile'), function (e) {
+        var c = e.getBoundingClientRect();
+        return c.right > r.left && c.left < r.right && c.bottom > r.top && c.top < r.bottom;
+      });
+      map.classList.toggle('is-away', hit);
+    }, 1200);
   }
 
   function updateMinimap() {
@@ -148,10 +162,10 @@
       if (!n) { p.hidden = true; return; }
       var c = n.c;
       p.dataset.target = c.id;
-      var label = (c.code ? c.code + ' · ' : '') + TD.fmt(Math.round(n.d / 100) * 100) + ' PX';
+      var label = c.code || c.name;
       var span = p.querySelector('span');
       if (span.textContent !== label) span.textContent = label;
-      p.setAttribute('aria-label', 'Go to ' + c.name + ', ' + TD.fmt(Math.round(n.d / 100) * 100) + ' pixels away');
+      p.setAttribute('aria-label', 'Go to ' + c.name);
       p.hidden = false;
 
       var s = C.worldToScreen(c.x, c.y);
