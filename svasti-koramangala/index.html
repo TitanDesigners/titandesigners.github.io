@@ -82,7 +82,7 @@
       </div>
       <dl class="facts facts--pair">
         <div><dt class="t-label">Location</dt><dd>Koramangala, Bengaluru</dd></div>
-        <div><dt class="t-label">Pictures</dt><dd>Renders, unless noted</dd></div>
+        <div><dt class="t-label">Pictures</dt><dd>Photos and renders</dd></div>
         <div><dt class="t-label">Site area</dt><dd>4,000 sq ft</dd></div>
         <div><dt class="t-label">Built-up</dt><dd>12,000 sq ft</dd></div>
         <div><dt class="t-label">Completed</dt><dd>2026</dd></div>
@@ -91,7 +91,8 @@
     </div>
   </section>
 
-  <section data-room="Elevation" class="panel">
+  <!-- order set by Teja, 30.12.2026: day and night, photos of the finished building, then plans and the other renders -->
+  <section data-room="Day and night" class="panel">
     <div class="sun" data-in="fold" style="--i:2">
       <img src="/assets/projects/svasti-koramangala/day.jpg" alt="Render of Svasti Koramangala from the street corner, by day">
       <img class="dusk" src="/assets/projects/svasti-koramangala/dusk.jpg" alt="The same view at dusk, with the homes lit from inside">
@@ -104,16 +105,25 @@
     </div>
   </section>
 
-  <section class="panel shade" id="sun">
-    <div data-in="fold" style="--i:1">
-      <div class="shade__img">
-        <img src="/assets/projects/svasti-koramangala/elevation.jpg" width="1100" height="619" alt="Render of the front of the building, with four numbered features">
-        <button class="pin" style="left:24.8%;top:47.5%" data-pin="1" aria-label="1, Custom-fabricated sun screens"><span>1</span></button>
-        <button class="pin" style="left:75.5%;top:45.3%" data-pin="2" aria-label="2, Three-foot slab projection"><span>2</span></button>
-        <button class="pin" style="left:36%;top:62%" data-pin="3" aria-label="3, Laterite stone, to reduce heat"><span>3</span></button>
-        <button class="pin" style="left:57.5%;top:52%" data-pin="4" aria-label="4, Balconies facing green canopies"><span>4</span></button>
-      </div>
-      <p class="pic-cap" id="pin-name" aria-live="polite"></p>
+  <section data-room="The building" class="panel">
+    <div class="hero" data-in="fold" style="--i:2"><img src="/assets/projects/svasti-koramangala/hero.jpg" width="1280" height="1600" alt="Svasti Koramangala: the front of the finished building"></div>
+  </section>
+
+  <section class="panel gal" id="gallery">
+    <div class="pics">
+      <button class="pic mid" data-in style="--i:1"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/built-01.jpg" width="1120" height="1400" alt="The building from the street corner, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Corner from the street</span></button>
+      <button class="pic mid" data-in style="--i:0"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/built-02.jpg" width="1120" height="1400" alt="The corner and the roof, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Corner and roof</span></button>
+      <button class="pic mid" data-in style="--i:1"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/built-03.jpg" width="1120" height="1400" alt="The front balconies, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Front balconies</span></button>
+      <button class="pic mid" data-in style="--i:0"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/built-04.jpg" width="1120" height="1400" alt="The corner behind red flowers, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Corner with red flowers</span></button>
+      <button class="pic mid" data-in style="--i:1"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/built-05.jpg" width="1120" height="1400" alt="Looking up at the roof, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Looking up at the roof</span></button>
+      <button class="pic mid" data-in style="--i:0"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/built-06.jpg" width="1120" height="1400" alt="The balconies at the corner, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Corner balconies</span></button>
+      <button class="pic mid" data-in style="--i:1"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/built-07.jpg" width="1120" height="1400" alt="The balconies seen from below, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Balconies from below</span></button>
+      <button class="pic mid" data-in style="--i:0"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/built-08.jpg" width="1120" height="1400" alt="The right side of the front, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Front right side</span></button>
+      <button class="pic mid" data-in style="--i:1"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/built-09.jpg" width="1120" height="1400" alt="A glass balcony above the gate, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Glass balcony and gate</span></button>
+      <button class="pic mid" data-in style="--i:0"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/built-10.jpg" width="1120" height="1400" alt="The gate and a balcony, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Gate and balcony</span></button>
+      <button class="pic mid" data-in style="--i:1"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/built-11.jpg" width="1120" height="1400" alt="The gate beside a tree, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Gate and tree</span></button>
+      <button class="pic mid" data-in style="--i:0"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/built-12.jpg" width="1120" height="1400" alt="The side wall and gate, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Side wall and gate</span></button>
+      <button class="pic mid" data-in style="--i:1"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/built-13.jpg" width="1120" height="1400" alt="The gate, close up, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Gate, close up</span></button>
     </div>
   </section>
 
@@ -127,7 +137,7 @@
     </div>
   </section>
 
-  <section class="panel gal" id="gallery">
+  <section class="panel gal">
     <div class="pics">
       <button data-room="3 BHK" class="pic wide" data-in style="--i:1"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/photo-01.jpg" width="1400" height="788" alt="Render: 3 BHK living room, with a swing, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">3 BHK living room, with a swing</span></button>
       <button class="pic" data-in style="--i:0"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/photo-02.jpg" width="1400" height="788" alt="Render: 3 BHK kitchen, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">3 BHK kitchen</span></button>
@@ -151,7 +161,6 @@
       <button class="pic wide" data-in style="--i:0"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/photo-20.jpg" width="1400" height="788" alt="Render: Penthouse bedroom, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Penthouse bedroom</span></button>
       <button class="pic" data-in style="--i:1"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/photo-21.jpg" width="1400" height="788" alt="Render: Penthouse bedroom, red chair, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Penthouse bedroom, red chair</span></button>
       <button class="pic" data-in style="--i:0"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/photo-22.jpg" width="1400" height="788" alt="Render: Penthouse bedroom, wardrobe, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Penthouse bedroom, wardrobe</span></button>
-      <button data-room="On site" class="pic wide" data-in style="--i:1"><span class="pic-img"><img src="/assets/projects/svasti-koramangala/site.jpg" width="1100" height="825" alt="Photo: on site, during construction, Svasti Koramangala, Koramangala, Bengaluru" loading="lazy"></span><span class="pic-cap" aria-hidden="true">Photo: on site, during construction</span></button>
     </div>
   </section>
 

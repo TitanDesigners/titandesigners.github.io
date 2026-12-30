@@ -7,20 +7,20 @@
 
 /* lines: thick outlines, fine details */
 .opening .line { fill: none; stroke: var(--accent); stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.opening .main .line { stroke-width: calc(var(--thin) * 2); transition: stroke-dashoffset 650ms var(--ease); }
-.opening .fine .line { stroke-width: calc(var(--thin) * 0.9); opacity: 0; transition: stroke-dashoffset 600ms var(--ease), opacity 150ms linear; transition-delay: calc(var(--i) * 700ms); }
+.opening .main .line { stroke-width: calc(var(--thin) * 2); transition: stroke-dashoffset 900ms ease-in-out; }
+.opening .fine .line { stroke-width: calc(var(--thin) * 0.9); opacity: 0; transition: stroke-dashoffset 900ms var(--ease), opacity 400ms ease-in-out; transition-delay: calc(var(--i) * 650ms); }
 .opening .trees .line { stroke: var(--muted); stroke-width: calc(var(--thin) * 0.9); opacity: 0; transition: stroke-dashoffset 1600ms var(--ease) 300ms, opacity 300ms linear 300ms; }
 .go-lines .main .line { stroke-dashoffset: 0; }
 .is-free .main .line { stroke-dasharray: none; transition: none; }
 .go-fine .fine .line { stroke-dashoffset: 0; opacity: 0.8; }
-.is-turning .fine .line { transition-delay: 0ms; transition-duration: 350ms; }
+.is-turning .fine .line { transition-delay: 0ms; transition-duration: 450ms; }
 .go-words .trees .line { stroke-dashoffset: 0; opacity: 0.55; }
 .opening__logo, .opening svg, .opening__shadow { pointer-events: none; }
 .opening__logo { opacity: 0; transition: opacity 350ms var(--ease); }
 .go-logo .opening__logo { opacity: 1; }
 
 /* the picture: soft at its sides and foot, and see-through round the mouse */
-.opening__photo { display: block; opacity: 0; transition: opacity 700ms var(--ease), --lens 350ms var(--ease);
+.opening__photo { display: block; opacity: 0; transition: opacity 1100ms ease-in-out, --lens 350ms var(--ease);
   --m1: radial-gradient(circle var(--lens) at var(--lx, 50%) var(--ly, 50%), transparent 68%, #000 100%);
   --m2: linear-gradient(90deg, transparent var(--f0), #000 var(--f1), #000 var(--f2), transparent var(--f3));
   --m3: linear-gradient(#000 var(--f4), transparent var(--f5));

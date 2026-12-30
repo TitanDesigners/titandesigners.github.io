@@ -20,6 +20,7 @@
     [[45, 742], [352, 605], [352, 157], [592, 45]], [[82, 751], [372, 635], [372, 215], [628, 58]], [[157, 781], [420, 665], [420, 215], [660, 102]],
     [[195, 790], [441, 690], [441, 270], [698, 115]], [[283, 826], [498, 745], [498, 283], [738, 169]], [[315, 835], [519, 735], [519, 330], [773, 182]],
     [[781, 424], [800, 415], [823, 407], [852, 421]], [[781, 504], [835, 482], [903, 455], [929, 469]], [[781, 610], [860, 575], [1000, 513], [1028, 524]]];
+  var BEND = 0.024, SOFT = 5, POINTS = 140;                               // how round the corners are: the logo's (share of its width) and a building's (px); points along one line
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches;
   var start, stage, W, H, k, side, low, phone, layers, lines, words, ground, shadow, facts = {};
   var now = 0, shape = null, busy = true, held = false, chosen = false, since = 0, width = 0, run = 0, wanted = -1;   // wanted = a building chosen while another was still changing
@@ -96,24 +97,24 @@
   /* the part of the screen where the buildings stand, also while one is being drawn: the menu button keeps off it */
   function area() {
     var r = stage.getBoundingClientRect(), z = r.width / W;
-    return { left: r.left + (side ? r.width * 0.4 : 0), right: r.right, top: r.top + (ground - H * (side ? 0.6 : 0.45)) * z, bottom: r.top + ground * z };
+    return { left: r.left + (side ? r.width * 0.4 : 0), right: r.right, top: r.top + (ground - H * (side ? 0.8 : 0.46)) * z, bottom: r.top + ground * z };
   }
 
   /* where a building stands: as large as fits, on the ground line */
   function fit(h) {
     var wide = h.wide && innerWidth > innerHeight * 1.5;               // on squarer screens the words need the room
-    var roomW = side ? W * (wide ? 0.6 : 0.53) : W * (phone ? 0.94 : 0.84), roomH = H * (side ? (low ? 0.7 : 0.79) : low ? 0.41 : phone ? 0.45 : 0.52), s = Math.min(roomW / h.w, roomH / h.h);
-    return { s: s, x: (side ? W * (wide ? 0.68 : 0.705) : W / 2) - h.cx * s, y: ground - h.base * s };
+    var roomW = side ? W * (wide ? 0.555 : 0.53) : W * (phone ? 0.94 : 0.84), roomH = H * (side ? (low ? 0.7 : 0.79) : low ? 0.41 : phone ? 0.45 : 0.52), s = Math.min(roomW / h.w, roomH / h.h);
+    return { s: s, x: (side ? W * (wide ? 0.7 : 0.705) : W / 2) - h.cx * s, y: ground - h.base * s };
   }
   function on(f, p) { return p.map(function (q) { return [f.x + q[0] * f.s, f.y + q[1] * f.s]; }); }
   function logoLines() {
     var w = side ? Math.min(W * 0.3, H * 0.55) : W * 0.6, z = w / 1148;
     var img = stage.querySelector('.opening__logo'); img.style.width = w + 'px'; img.style.left = W / 2 - w / 2 + 'px'; img.style.top = H / 2 - w * 442.3 / 531.2 / 2 + 'px';
-    return LOGO_LINES.map(function (p) { return p.map(function (q) { return [W / 2 + (q[0] - 574) * z, H / 2 + (q[1] - 478) * z]; }); });
+    return LOGO_LINES.map(function (p, n) { return smooth(p.map(function (q) { return [W / 2 + (q[0] - 574) * z, H / 2 + (q[1] - 478) * z]; }), n < 6 ? w * BEND : w); });
   }
   function houseLines(h) {
     var f = fit(h), out = side ? TD.clamp(2200 - W / 2, 0, W / 2) : W * 0.04;   // the ground runs on past the screen, but never into another section
-    return h.main.map(function (p) { return on(f, p); }).concat([[[-out, ground], [W + out, ground]]]);
+    return h.main.map(function (p) { return smooth(on(f, p), SOFT * k); }).concat([smooth([[[-out, ground], [W + out, ground]]][0], 0)]);
   }
 
   /* ---------- drawing ---------- */
@@ -121,9 +122,9 @@
   function drawMain(list) {
     shape = list;
     var g = stage.querySelector('.main');
-    if (!g.children.length) g.innerHTML = list.map(function () { return '<polyline class="line" pathLength="1"/>'; }).join('');
+    if (!g.children.length) g.innerHTML = list.map(function () { return '<path class="line" pathLength="1"/>'; }).join('');
     lines = g.children;
-    list.forEach(function (p, n) { lines[n].setAttribute('points', pts(p)); });
+    list.forEach(function (p, n) { lines[n].setAttribute('d', 'M' + pts(p)); });
   }
   function drawFine(h) {
     var f = fit(h), n = h.fine.length;
@@ -146,22 +147,61 @@
     stage.querySelector('.trees').innerHTML = out;
   }
 
-  /* one set of lines turns into another; every corner stays sharp */
-  function lengths(p) { var t = [0], i; for (i = 1; i < p.length; i++) t.push(t[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return t.map(function (v) { return v / (t[t.length - 1] || 1); }); }
-  function along(p, t, v) { var i = 1; while (i < t.length - 1 && v > t[i]) i++; var u = (v - t[i - 1]) / ((t[i] - t[i - 1]) || 1); return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * u, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * u]; }
-  function morph(to, ms) {
-    var pairs = shape.map(function (a, n) {
-      var b = to[n], ta = lengths(a), tb = lengths(b), all = ta.concat(tb).sort(function (x, y) { return x - y; });
-      return [all.map(function (v) { return along(a, ta, v); }), all.map(function (v) { return along(b, tb, v); })];
+  /* ---------- the lines bend like the ones of the logo (Teja, 30.12.2026) ----------
+     Every line is kept as many points at equal distances, with its corners rounded.
+     While one drawing becomes the next, they gather into one flowing ribbon, the S of
+     the logo, and open out again. */
+  function smooth(p, r) {
+    var fine = [p[0]], i, j;
+    for (i = 1; i < p.length - 1; i++) {
+      var a = p[i - 1], c = p[i], b = p[i + 1], da = Math.hypot(a[0] - c[0], a[1] - c[1]) || 1, db = Math.hypot(b[0] - c[0], b[1] - c[1]) || 1, ra = Math.min(r, da / 2), rb = Math.min(r, db / 2);
+      var s = [c[0] + (a[0] - c[0]) * ra / da, c[1] + (a[1] - c[1]) * ra / da], e = [c[0] + (b[0] - c[0]) * rb / db, c[1] + (b[1] - c[1]) * rb / db];
+      for (j = 0; j <= 10; j++) { var u = j / 10, v = 1 - u; fine.push([v * v * s[0] + 2 * u * v * c[0] + u * u * e[0], v * v * s[1] + 2 * u * v * c[1] + u * u * e[1]]); }
+    }
+    fine.push(p[p.length - 1]);
+    var t = [0]; for (i = 1; i < fine.length; i++) t.push(t[i - 1] + Math.hypot(fine[i][0] - fine[i - 1][0], fine[i][1] - fine[i - 1][1]));
+    var out = [], all = t[t.length - 1] || 1; j = 1;
+    for (i = 0; i <= POINTS; i++) { var d = all * i / POINTS; while (j < t.length - 1 && d > t[j]) j++; var w = (d - t[j - 1]) / ((t[j] - t[j - 1]) || 1); out.push([fine[j - 1][0] + (fine[j][0] - fine[j - 1][0]) * w, fine[j - 1][1] + (fine[j][1] - fine[j - 1][1]) * w]); }
+    return out;
+  }
+  /* takes the corners out of a line: every point becomes the average of its neighbours */
+  function melt(p, reach) {
+    var n = p.length - 1, lo = Math.floor(reach);
+    return p.map(function (q, i) {
+      var x = 0, y = 0, all = 0;
+      for (var j = -lo; j <= lo; j++) {
+        var a = i + j, z = 1 - (j / reach) * (j / reach), v = p[a < 0 ? -a : a > n ? 2 * n - a : a], end = a < 0 ? p[0] : a > n ? p[n] : null; z *= z;
+        x += z * (end ? 2 * end[0] - v[0] : v[0]); y += z * (end ? 2 * end[1] - v[1] : v[1]); all += z;   // past its ends a line simply runs on
+      }
+      return [x / all, y / all];
     });
+  }
+  /* the S of the logo as one flowing ribbon: every line passes through it on its way to the next building */
+  function ribbon(n) {
+    var r = Math.min(W * (side ? 0.4 : 0.7), H * (side ? 0.62 : 0.42)), x = side ? W * 0.7 : W / 2, y = ground - r * 0.62, out = [], o = n - 3.5;
+    for (var i = 0; i <= POINTS; i++) {
+      var u = i / POINTS, s = Math.sin(Math.PI * 2 * u);
+      out.push([x + r * ((u - 0.5) * 1.15 + 0.14 * s + o * 0.052), y - r * ((u - 0.5) * 0.8 - 0.1 * s - o * 0.022)]);
+    }
+    return out;
+  }
+  function morph(to, ms) {
+    var from = shape, mine = run, by = from.map(function (a, n) { return ribbon(n); }), ground9 = from.length - 1;
     return new Promise(function (done) {
       var t0 = performance.now();
       (function frame(time) {
+        if (mine !== run) return done();                               // the window changed size meanwhile
         var rest = false;
-        pairs.forEach(function (p, n) {
-          var t = Math.max(0, Math.min(1, (time - t0 - n * 40) / ms)); if (t < 1) rest = true;
-          t = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-          lines[n].setAttribute('points', pts(p[0].map(function (q, i) { return [q[0] + (p[1][i][0] - q[0]) * t, q[1] + (p[1][i][1] - q[1]) * t]; })));
+        shape = from.map(function (a, n) {
+          var t = Math.max(0, Math.min(1, (time - t0 - n * 45) / ms)), b = to[n], c = by[n]; if (t < 1) rest = true;
+          var e = t * t * (3 - 2 * t), mid = n === ground9 ? 0 : Math.pow(Math.sin(Math.PI * e), 2);
+          var p = a.map(function (q, i) {
+            var x = q[0] + (b[i][0] - q[0]) * e, y = q[1] + (b[i][1] - q[1]) * e;
+            return [x + (c[i][0] - x) * mid, y + (c[i][1] - y) * mid];
+          });
+          if (mid > 0.001) p = melt(p, 1 + mid * POINTS * 0.12);
+          lines[n].setAttribute('d', 'M' + pts(p));
+          return p;                                                    // so a line caught on its way continues from there
         });
         if (rest) requestAnimationFrame(frame); else { drawMain(to); done(); }
       })(t0);
@@ -215,7 +255,7 @@
     /* only the building itself reacts, not the empty part of the picture */
     a.style.clipPath = 'polygon(' + h.cut.map(function (q) { return q[0] / 8 + '% ' + q[1] / h.size[1] * 100 + '%'; }).join() + ')';
     a.append(copy);
-    if (HOUSES[now].dark) { drawMain(houseLines(h)); drawFine(h); }
+    if (quick && HOUSES[now].dark) { drawMain(houseLines(h)); drawFine(h); }
     shadow.insertAdjacentElement('afterend', a);
     shadow.style.cssText = 'left:' + (f.x + (h.cx - h.w * 0.62) * f.s) + 'px;width:' + h.w * 1.24 * f.s + 'px;top:' + (ground - 14 * k) + 'px';
     react(a, f);
@@ -275,9 +315,9 @@
     await wait(80); if (mine !== run) return; stage.classList.add('go-lines');
     await wait(620); if (mine !== run) return; stage.classList.add('go-logo');
     await wait(650); if (mine !== run) return; stage.classList.remove('go-logo'); stage.classList.add('go-words', 'is-free');
-    var h = house(), m = morph(houseLines(h), 1050);
-    await wait(850); if (mine !== run) return; drawFine(h); stage.classList.add('go-fine');
-    await m; if (mine !== run) return; await wait(350); if (mine !== run) return; await picture(); if (mine !== run) return;
+    var h = house(); morph(houseLines(h), 1700);
+    await wait(1250); if (mine !== run) return; drawFine(h); stage.classList.add('go-fine');
+    await wait(550); if (mine !== run) return; await picture(); if (mine !== run) return;
     settled();
     setTimeout(function () { load(HOUSES[1]); if (HOUSES[1].dark && document.documentElement.dataset.theme === 'dark') load(HOUSES[1].dark); load(HOUSES[2]); }, 1500);
   }
@@ -294,13 +334,14 @@
     var old = stage.querySelectorAll('.opening__photo');
     stage.classList.add('is-turning'); stage.classList.remove('has-photo');
     old.forEach(function (o) { o.classList.remove('is-on'); });
-    await wait(300); if (mine !== run) return; stage.classList.remove('go-fine');
-    await wait(200); if (mine !== run) return; old.forEach(function (o) { o.remove(); });
+    await wait(250); if (mine !== run) return; stage.classList.remove('go-fine');
+    setTimeout(function () { old.forEach(function (o) { o.remove(); }); }, 1200);
+    await wait(150); if (mine !== run) return;
     now = i; told = true; held = false;
-    var h = house(), m = morph(houseLines(h), 800);
+    var h = house(); morph(houseLines(h), 1500);
     await wait(200); if (mine !== run) return; label(); stage.classList.remove('is-turning');
-    await wait(350); if (mine !== run) return; drawFine(h); stage.classList.add('go-fine');
-    await m; if (mine !== run) return; await wait(200); if (mine !== run) return; await picture(); if (mine !== run) return;
+    await wait(850); if (mine !== run) return; drawFine(h); stage.classList.add('go-fine');
+    await wait(500); if (mine !== run) return; await picture(); if (mine !== run) return;
     settled();
   }
   function atOpening() {

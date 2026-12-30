@@ -102,12 +102,12 @@
         var w = pw * t.size, h = w * t.shape[1] / t.shape[0];
         var freeX = Math.max(0, cw - w - gap), freeY = Math.max(0, ch - h - cap - gap);
         var tile = {
-          no: n, p: p, t: t, w: w, h: h, cap: cap, first: !first[t.slug],
+          no: n, p: p, t: t, w: w, h: h, cap: cap, first: !t.icon && !first[t.slug],   // a drawn icon never stands for the project in the list
           col: ci, row: ri, cx: ci * cw, cy: ri * ch + ch * DROPS[ci % DROPS.length],
           x: ci * cw + gap / 2 + freeX * ((n * 0.618) % 1),
           y: ri * ch + ch * DROPS[ci % DROPS.length] + gap / 2 + freeY * ((n * 0.382) % 1)
         };
-        first[t.slug] = true;
+        if (!t.icon) first[t.slug] = true;
         if (t.slug === field.opens && !centre) centre = tile;
         tiles.push(tile);
       });
@@ -196,7 +196,8 @@
 
     var cap = el('span', 'pic-cap');
     var name = el('b', '', p.name);
-    if (p.render && file) name.append(el('span', 'ptile__render', 'Render'));   // never let a render pass for a photo
+    if (t.icon) name.append(el('span', 'ptile__render', 'Icon'));
+    else if (p.render && file) name.append(el('span', 'ptile__render', 'Render'));   // never let a render pass for a photo
     cap.append(name);
     facts(p).forEach(function (f) { cap.append(el('span', 'ptile__facts', f)); });
     a.append(pic, cap);

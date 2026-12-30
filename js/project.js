@@ -10,6 +10,7 @@
   var side = root.classList.contains('side');
   var story = $('.story'), words = $('.words'), fixed = !root.classList.contains('phone');
   function room() { return road.clientWidth - (fixed ? story.offsetWidth : 0); }   // the width the pictures have
+  function left(e) { var x = 0; while (e && e !== road) { x += e.offsetLeft; e = e.offsetParent; } return x; }   // measured from the start of the page, also while a part of it leans
   TD.page = { goTo: function (id) { var e = document.getElementById(id); if (e) goTo(e); } };   // the menu's "Plans" and "Gallery" travel along this page
   TD.hub.init();
   TD.hub.stepAside();   // arriving from another page, the menu button moves off the cards
@@ -32,8 +33,10 @@
   var sunMine = false, dawn = 100;
   function setSun(v) { sun.style.setProperty('--p', v + '%'); sunIn.value = v; }
   if (sun) sunIn.addEventListener('input', function () { sunMine = true; sun.style.setProperty('--p', this.value + '%'); });
-  function sunByTravel(pos) { if (!sun || sunMine) return; var end = side ? sun.offsetLeft - (fixed ? story.offsetWidth : 0) + sun.offsetWidth * 0.6 : sun.offsetHeight; setSun(Math.max(0, dawn * (1 - Math.max(0, pos) / end))); }
-  if (calm || !sun) dawn = 60; else { var t0 = 0; requestAnimationFrame(function step(t) { t0 = t0 || t; var k = Math.min(1, Math.max(0, (t - t0 - 900) / 1800)); dawn = 100 - 38 * (1 - Math.pow(1 - k, 3)); sunByTravel(side ? road.scrollLeft : scrollY); if (k < 1) requestAnimationFrame(step); }); }
+  /* it starts turning as the slider comes into view, wherever it stands on the page */
+  var sunFrom = sun && side ? Math.max(0, left(sun) - road.clientWidth) : 0;
+  function sunByTravel(pos) { if (!sun || sunMine) return; var end = side ? left(sun) - (fixed ? story.offsetWidth : 0) + sun.offsetWidth * 0.6 : sun.offsetHeight; setSun(dawn * (1 - TD.clamp((pos - sunFrom) / (end - sunFrom), 0, 1))); }
+  if (sunFrom) dawn = 100; else if (calm || !sun) dawn = 60; else { var t0 = 0; requestAnimationFrame(function step(t) { t0 = t0 || t; var k = Math.min(1, Math.max(0, (t - t0 - 900) / 1800)); dawn = 100 - 38 * (1 - Math.pow(1 - k, 3)); sunByTravel(side ? road.scrollLeft : scrollY); if (k < 1) requestAnimationFrame(step); }); }
 
   /* ---------- the room buttons at the top: made from the data-room names in the page ---------- */
   var tabs = $('.rooms'), spots = $$('[data-room]'), here = null;
@@ -46,7 +49,7 @@
   }
   function mark() {   /* the button of the room now beside the text is lit */
     var x = road.scrollLeft + (fixed ? story.offsetWidth : 0) + room() * 0.35, now = null;
-    spots.forEach(function (e) { if (e.offsetLeft <= x) now = e; });
+    spots.forEach(function (e) { if (left(e) <= x) now = e; });
     if (now === here) return; here = now;
     spots.forEach(function (e) { if (e === now) e.tab.setAttribute('aria-current', 'true'); else e.tab.removeAttribute('aria-current'); });
     if (now) tabs.scrollTo({ left: now.tab.offsetLeft - (tabs.clientWidth - now.tab.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
@@ -71,7 +74,7 @@
     if (on) requestAnimationFrame(run);
   }
   function go(x, el) { aim = el || null; target = TD.clamp(x, 0, max()); if (!on) { on = true; cur = road.scrollLeft; last = performance.now(); requestAnimationFrame(run); } }
-  function spot(el) { return el.offsetLeft - (fixed ? story.offsetWidth : TD.tokenNum('--s-6')); }
+  function spot(el) { return left(el) - (fixed ? story.offsetWidth : TD.tokenNum('--s-6')); }
   function goTo(el) { if (side) go(spot(el), el); else el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); }
   if (side) {
     road.addEventListener('scroll', function () { if (!on) cur = target = road.scrollLeft; paint(); }, { passive: true });
@@ -126,11 +129,6 @@
   function hidden() { return words && words.scrollHeight > words.clientHeight + 2; }
   function fade() { if (words) words.classList.toggle('has-more', words.scrollTop + words.clientHeight < words.scrollHeight - 2); }
   if (words) { words.addEventListener('scroll', fade, { passive: true }); new ResizeObserver(fade).observe(words); document.fonts.ready.then(fade); }
-
-  /* numbered features: the name of the chosen one stands below the picture */
-  function pin(n) { $$('[data-pin]').forEach(function (e) { e.classList.toggle('is-on', e.dataset.pin === n); }); var on = $('.pin.is-on'); if (on) $('#pin-name').textContent = on.getAttribute('aria-label').replace(', ', '. '); }
-  $$('[data-pin]').forEach(function (e) { ['mouseenter', 'focus', 'click'].forEach(function (v) { e.addEventListener(v, function () { pin(e.dataset.pin); }); }); });
-  pin('1');
 
   /* plans: only on pages that list them */
   if ($('#plans')) {

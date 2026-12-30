@@ -6,30 +6,34 @@
     "status": ["built", "in progress", "concept"],
     "scope": ["architecture", "interiors", "renovation", "landscape"]
   },
-  "_field": "The Projects page: columns of pictures that repeat endlessly in every direction. size = how large the picture is (0.45 to 0.92), shape = width and height of the picture. opens = the project in the middle when the page opens. Keep pictures of the same project apart.",
+  "_field": "The Projects page: columns of pictures that repeat endlessly in every direction. size = how large the picture is (0.45 to 0.92), shape = width and height of the picture. opens = the project in the middle when the page opens. Keep pictures of the same project apart. icon: true means the project's drawn icon instead of a picture; keep it away from that project's photo. Chaya is left out for now (Teja, 30.12.2026): to bring it back, add { \"slug\": \"chaya\", \"size\": 0.56, \"shape\": [3, 2] } to a column.",
   "field": {
     "opens": "hongirana",
     "columns": [
       [ { "slug": "dronalaya-school", "file": "dronalaya-school/01", "alt": "The library and multipurpose hall, at the corner of the block", "size": 0.62, "shape": [16, 9] },
         { "slug": "gudi", "size": 0.6, "shape": [3, 2] },
         { "slug": "hongirana", "size": 0.88, "shape": [4, 3] },
-        { "slug": "kemmangundi-residence", "size": 0.74, "shape": [16, 9] } ],
+        { "slug": "ananta", "file": "ananta/icon", "icon": true, "alt": "The icon of Ananta: long maroon bricks standing upright, with nine yellow openings", "size": 0.56, "shape": [3, 2] } ],
       [ { "slug": "svasti-commercial", "size": 0.72, "shape": [20, 19] },
-        { "slug": "amrish-farmhouse", "size": 0.8, "shape": [16, 9] },
+        { "slug": "muse-suite", "file": "muse-suite/icon", "icon": true, "alt": "The icon of The Muse Suite: a mirror outlined by a dashed line and round black bulbs", "size": 0.42, "shape": [3, 4] },
         { "slug": "brick-and-stone", "size": 0.52, "shape": [3, 4] },
-        { "slug": "soukhya", "size": 0.56, "shape": [4, 5] } ],
+        { "slug": "soukhya", "file": "soukhya/01", "alt": "The living room, with a blue sofa between two pink chairs", "size": 0.66, "shape": [5, 4] } ],
       [ { "slug": "kemmangundi-homestay", "size": 0.9, "shape": [16, 9] },
-        { "slug": "soukhya", "file": "soukhya/01", "alt": "The living room, with a blue sofa between two pink chairs", "size": 0.66, "shape": [5, 4] },
-        { "slug": "dronalaya-school", "size": 0.86, "shape": [16, 9] },
-        { "slug": "ananta", "size": 0.7, "shape": [4, 3] } ],
-      [ { "slug": "sannithi", "size": 0.54, "shape": [3, 4] },
-        { "slug": "chaya", "size": 0.56, "shape": [3, 2] },
+        { "slug": "soukhya", "size": 0.56, "shape": [4, 5] },
+        { "slug": "gudi", "file": "gudi/icon", "icon": true, "alt": "The icon of Gudi: a green field with white crosses, maroon triangles and people seen from above", "size": 0.46, "shape": [3, 4] },
+        { "slug": "dronalaya-school", "size": 0.86, "shape": [16, 9] } ],
+      [ { "slug": "hongirana", "file": "hongirana/icon", "icon": true, "alt": "The icon of Hongirana: three folded timber floors with small figures sitting on their edges", "size": 0.52, "shape": [1, 1] },
+        { "slug": "ananta", "size": 0.7, "shape": [4, 3] },
         { "slug": "kemmangundi-homestay", "file": "kemmangundi-homestay/01", "alt": "The reception terrace, seen from the red steps", "size": 0.64, "shape": [16, 9] },
         { "slug": "split-house", "size": 0.78, "shape": [3, 2] } ],
-      [ { "slug": "kemmangundi-homestay", "file": "kemmangundi-homestay/02", "alt": "A glazed room raised on steel supports, under the long roof", "size": 0.6, "shape": [16, 9] },
-        { "slug": "svasti-koramangala", "size": 0.9, "shape": [16, 9] },
-        { "slug": "muse-suite", "size": 0.64, "shape": [4, 3] },
-        { "slug": "svasti-commercial", "file": "svasti-commercial/01", "alt": "The same building at night, lit from inside", "size": 0.62, "shape": [4, 3] } ]
+      [ { "slug": "kemmangundi-residence", "size": 0.74, "shape": [16, 9] },
+        { "slug": "brick-and-stone", "file": "brick-and-stone/icon", "icon": true, "alt": "The icon of Brick and Stone: a curling sheet made only of the word brick", "size": 0.44, "shape": [3, 4] },
+        { "slug": "svasti-koramangala", "size": 0.62, "shape": [4, 5] },
+        { "slug": "sannithi", "size": 0.54, "shape": [3, 4] } ],
+      [ { "slug": "muse-suite", "size": 0.64, "shape": [4, 3] },
+        { "slug": "svasti-commercial", "file": "svasti-commercial/01", "alt": "The same building at night, lit from inside", "size": 0.62, "shape": [4, 3] },
+        { "slug": "soukhya", "file": "soukhya/icon", "icon": true, "alt": "The icon of Soukhya: a maroon ribbon winding upwards, with green leaves along it", "size": 0.46, "shape": [3, 4] },
+        { "slug": "amrish-farmhouse", "size": 0.8, "shape": [16, 9] } ]
     ]
   },
   "projects": [
@@ -78,7 +82,7 @@
       "launch": true
     },
     {
-      "slug": "svasti-koramangala", "render": true,
+      "slug": "svasti-koramangala",
       "page": "/svasti-koramangala/",
       "code": "TD-04",
       "name": "Svasti Koramangala",
@@ -94,7 +98,7 @@
       "status": "built",
       "summary": "A contemporary building of seven homes: a 3 BHK and a 2 BHK on each of three floors, a penthouse on the top floor, and a terrace above for common amenities. With roads to the south and west, the large windows are shielded by custom-fabricated sun screens and a three-foot slab projection, and the walls are clad in natural laterite stone to reduce heat. Open plans, open kitchens and balconies facing green canopies are finished simply, with warm wooden doors, windows and flooring.",
       "story": "",
-      "cover": { "file": "svasti-koramangala/cover", "alt": "Svasti Koramangala: a render of the apartment building on a street corner by day", "width": 800, "height": 450 },
+      "cover": { "file": "svasti-koramangala/cover", "alt": "Svasti Koramangala: the front of the finished building", "width": 800, "height": 1000 },
       "images": [],
       "canvas": null,
       "launch": true

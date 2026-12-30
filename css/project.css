@@ -70,16 +70,6 @@ img { -webkit-user-drag: none; user-select: none; }
 .side .hero { height: var(--H); }
 .side .hero img { width: auto; height: 100%; max-width: none; }
 
-/* ---- the numbered features ---- */
-.shade__img { position: relative; }
-.shade__img img { display: block; width: 100%; aspect-ratio: 1100 / 619; object-fit: cover; border-radius: var(--r-card); box-shadow: var(--shadow-card); }
-.side .shade__img img { height: var(--H); width: auto; max-width: none; }
-.pin { position: absolute; translate: -50% -50%; width: var(--touch); height: var(--touch); display: grid; place-items: center; border: 0; padding: 0; background: none; }
-.pin span { position: relative; display: grid; place-items: center; width: var(--s-6); height: var(--s-6); border-radius: 50%; background: var(--cream); color: var(--maroon); border: var(--hair) solid var(--maroon); font-family: var(--font-mono); font-size: var(--fs-label); transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
-.pin.is-on span { background: var(--maroon); color: var(--cream); }
-.pin.is-on span::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: var(--stroke) solid var(--cream); animation: ping calc(var(--t-slow) * 3) var(--ease) 3 forwards; }
-@keyframes ping { from { scale: 1; opacity: 1; } to { scale: 2.2; opacity: 0; } }
-
 /* ---- the plans ---- */
 .plan { padding: var(--s-4); background: var(--white); display: flex; flex-direction: column; }
 .side .plan { height: var(--H); width: calc(var(--H) * 1.18); }
@@ -105,7 +95,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .side .pic.tall { grid-row: span 2; width: calc(var(--H) * 0.62); }
 .side .pic.mid { grid-row: span 2; width: calc(var(--H) * 0.78); }
 .side .pic.square { grid-row: span 2; width: var(--H); }
-.pic.mid .pic-img img, .pic.square .pic-img img, .pic.tall .pic-img img { width: 100%; margin-left: 0; transform: none; } /* upright photos keep their full width */
+.pic.icon .pic-img img, .pic.mid .pic-img img, .pic.square .pic-img img, .pic.tall .pic-img img { width: 100%; margin-left: 0; transform: none; } /* upright photos keep their full width */
 
 /* ---- the end ---- */
 .next { display: flex; flex-direction: column; aspect-ratio: 4 / 3; text-decoration: none; }
@@ -122,7 +112,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .js [data-in="fold"] { transform: none; clip-path: inset(calc(-1 * var(--s-8)) 100% calc(-1 * var(--s-8)) 0); }
 .js [data-in].is-in { opacity: 1; transform: none; clip-path: inset(calc(-1 * var(--s-8))); }
 .js .pic.is-in { clip-path: none; }
-@media (prefers-reduced-motion: reduce) { .js [data-in] { opacity: 1; transform: none; clip-path: none; } .pin.is-on span::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .js [data-in] { opacity: 1; transform: none; clip-path: none; } }
 
 /* ---- phones: also sideways. Each piece is a little narrower than the screen, so the next one always peeks in ---- */
 .phone { --page: min(84vw, calc(var(--s-8) * 6)); --gap-panel: var(--s-4); --pad-t: calc(var(--s-8) + var(--s-4)); --pad-b: calc(var(--hub-phone) + var(--s-6) + var(--s-3) + var(--cap)); } /* room below for the menu button */
@@ -141,7 +131,6 @@ img { -webkit-user-drag: none; user-select: none; }
 .phone .sun img { object-position: 47% 50%; }
 .phone .hero img { width: 100%; object-fit: cover; }
 .phone .sun input { pointer-events: none; } .phone .sun__grip { display: none; } /* swiping the page itself turns day to dusk */
-.phone .shade__img img { height: calc(var(--H) * 0.62); }
 .phone .pic { width: calc(var(--page) * 0.9); }
 .phone .pic.wide { width: calc(var(--H) * 0.95); }
 .phone .pic.tall, .phone .pic.mid, .phone .pic.square { width: calc(var(--page) * 0.9); }
