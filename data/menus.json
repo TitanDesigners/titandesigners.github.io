@@ -104,7 +104,7 @@
         "items": [
           { "id": "pp-plans",   "label": "Plans",   "type": "link", "href": "#homes" },
           { "id": "pp-gallery", "label": "Gallery", "type": "link", "href": "#gallery" },
-          { "id": "pp-enquire", "label": "Enquire", "type": "link", "href": "#talk" }
+          { "id": "pp-enquire", "label": "Enquire", "type": "link", "href": "/#contact" }
         ]
       },
       {
@@ -121,5 +121,44 @@
       }
     ]
   },
-  "not-found":    { "status": "TO DECIDE", "reveal": "together", "rings": [] }
+  "project-photos": {
+    "status": "DECIDED",
+    "_decided": "The project-page menu without Plans, for projects shown in photos only (28.12.2026).",
+    "reveal": "together",
+    "rings": [
+      {
+        "ring": 1,
+        "items": [
+          { "id": "pf-gallery", "label": "Gallery", "type": "link", "href": "#gallery" },
+          { "id": "pf-enquire", "label": "Enquire", "type": "link", "href": "/#contact" }
+        ]
+      },
+      {
+        "ring": 2,
+        "items": [
+          { "id": "pf-projects", "label": "Projects", "type": "link", "href": "/projects/" }
+        ]
+      },
+      {
+        "ring": 3,
+        "items": [
+          { "id": "pf-home", "label": "Home", "type": "link", "href": "/" }
+        ]
+      }
+    ]
+  },
+  "not-found": {
+    "status": "DECIDED",
+    "_decided": "Follows Teja's rule of 16.12.2026: Home and Projects each in their own ring; About, Process and Contact together.",
+    "reveal": "together",
+    "rings": [
+      { "ring": 1, "items": [
+        { "id": "nf-about",   "label": "About",   "type": "link", "href": "/#about" },
+        { "id": "nf-process", "label": "Process", "type": "link", "href": "/#process" },
+        { "id": "nf-contact", "label": "Contact", "type": "link", "href": "/#contact" }
+      ] },
+      { "ring": 2, "items": [ { "id": "nf-projects", "label": "Projects", "type": "link", "href": "/projects/" } ] },
+      { "ring": 3, "items": [ { "id": "nf-home", "label": "Home", "type": "link", "href": "/" } ] }
+    ]
+  }
 }

@@ -9,7 +9,7 @@ you just double-click an HTML file. So the site needs a tiny local server.
 
 1. Open PowerShell in this folder (`titan-designers-site`).
 2. Run: `powershell -ExecutionPolicy Bypass -File serve.ps1`
-3. Open http://localhost:8137/ (Home) or http://localhost:8137/test/ (the canvas test page).
+3. Open http://localhost:8137/ (Home).
    On this computer the `[TO CONFIRM]` placeholders show with dashed borders, so the layout can be checked.
    Add `?live` (http://localhost:8137/?live) to see the page as visitors will: placeholders hidden.
    On the real website they are always hidden until filled in.
@@ -35,7 +35,7 @@ The server only answers your own computer. Nothing goes on the internet.
    networks, and only to devices on your own Wi-Fi.
 
 **Each time you test:** in this folder, run `powershell -ExecutionPolicy Bypass -File serve.ps1 -Lan`.
-It prints an address like `http://192.168.1.104:8137/test/`. Type that into your phone's browser
+It prints an address like `http://192.168.1.104:8137/`. Type that into your phone's browser
 (phone on the same Wi-Fi). Google Analytics stays off for these test visits.
 
 **To undo the setup later** (administrator PowerShell):

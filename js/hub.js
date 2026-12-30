@@ -67,8 +67,10 @@
     document.body.insertBefore(menu, hub);
 
     setupHint();
-    pos = TD.session.get(STORE_KEY) || defaultPosition();
+    /* only a place the visitor chose is kept as it was; otherwise the spot is worked out again for this screen size */
+    pos = (TD.session.get(MOVED_KEY) && TD.session.get(STORE_KEY)) || spotPosition(TD.session.get(SPOT_KEY) || 0);
     applyPosition();
+    if (location.hash) TD.hub.stepAside();   // arriving straight at a section, e.g. Contact from a project page
 
     bindDrag();
     menu.querySelector('.hub-menu__scrim').addEventListener('click', function () { close(true); });
@@ -85,6 +87,7 @@
       /* until the visitor drags the hub, it keeps its home spot (bottom centre) on any screen size */
       if (!TD.session.get(MOVED_KEY)) pos = spotPosition(TD.session.get(SPOT_KEY) || 0);
       applyPosition();
+      TD.hub.stepAside();
       if (isOpen) layout();
     });
 
@@ -128,15 +131,14 @@
   }
 
   /* Starts bottom centre (guide 4.4, phone rule; used on all screens for now) */
-  function defaultPosition() { return spotPosition(0); }
 
   /* ---------- the hub travels after each choice (Teja, 16.12.2026) ----------
      So visitors see that the button is not fixed, after each menu choice it
      glides to the next of a few calm spots around the edge of the screen,
-     clear of the HUD, the List view link and the minimap. Once the visitor
+     clear of the List view link. Once the visitor
      has dragged it themselves, it stays where they put it. */
   var SPOT_KEY = 'td.hub.spot';
-  var SPOTS = 5;
+  var SPOTS = 6;
 
   function spotPosition(i) {
     var half = hub.offsetWidth / 2;
@@ -149,6 +151,7 @@
       case 2: return { x: side, y: bottom };      // bottom left
       case 3: return { x: side, y: h / 2 };       // left side
       case 4: return { x: w / 2, y: top };        // top centre
+      case 5: return { x: w - side, y: bottom };  // bottom right (free since the small map went)
       default: return { x: w / 2, y: bottom };    // bottom centre (where it starts)
     }
   }
@@ -161,11 +164,17 @@
     var half = hub.offsetWidth / 2 + TD.tokenNum('--s-2'), label = hint ? hint.offsetWidth + TD.tokenNum('--s-2') : 0;
     var L = p.x - half, R = p.x + half, T = p.y - half, B = p.y + half, score = 0;
     if (R + label > window.innerWidth) L -= label; else R += label;
-    document.querySelectorAll('main a[href], main button, main input:not([type="range"]), main select, main textarea, main iframe, main summary, main p, main li, main h1, main h2, main h3, main dd').forEach(function (e) {
+    document.querySelectorAll('main a[href], main button, main input:not([type="range"]), main select, main textarea, main iframe, main summary, main p, main li, main h1, main h2, main h3, main dd, main .person__photo').forEach(function (e) {
       var r = e.getBoundingClientRect();
       if (!r.width || e.matches('.opening__photo') || r.right < L || r.left > R || r.bottom < T || r.top > B || e.closest('.visually-hidden')) return;
       if (e.closest('.detail, .ptile.is-open')) { score += 100; return; } // never on what the visitor just opened
-      score += /^(P|LI|H2|H3|DD)$/.test(e.tagName) ? 1 : 10;
+      /* words and portraits count by how much of them is covered: headings most, portraits least */
+      var part = (Math.min(R, r.right) - Math.max(L, r.left)) * (Math.min(B, r.bottom) - Math.max(T, r.top)) / ((R - L) * (B - T));
+      score += /^H[1-3]$/.test(e.tagName) ? part * 5 : e.tagName === 'DIV' ? part * 0.5 : /^(P|LI|DD)$/.test(e.tagName) ? part : 10;
+    });
+    document.querySelectorAll('.rooms, .more-right, .cookies').forEach(function (e) { // never on the room buttons, the cookie notice or the place where Swipe appears after a moment
+      var r = e.getBoundingClientRect();
+      if (r.width && r.left < R && r.right > L && r.top < B && r.bottom > T) score += 100;
     });
     var a = TD.opening && TD.opening.area();
     if (a && a.left < R && a.right > L && a.top < B && a.bottom > T) score += 10; // the buildings on the Home opening

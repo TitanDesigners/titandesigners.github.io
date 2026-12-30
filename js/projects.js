@@ -72,8 +72,8 @@
 
   /* Unknown facts are never shown */
   function known(v) { return v && String(v).indexOf('[TO CONFIRM]') < 0 ? String(v) : ''; }
-  function facts(p) {
-    return [known(p.type), known(p.location), p.status === 'in progress' ? 'In progress' : known(p.year)].filter(Boolean).join(' · ');
+  function facts(p) {   // two short lines: what it is, then where and when
+    return [known(p.type), [known(p.location), p.status === 'in progress' ? 'In progress' : known(p.year)].filter(Boolean).join(', ')].filter(Boolean);
   }
 
   /* ---------- where every picture sits inside one block ---------- */
@@ -195,7 +195,10 @@
     } else pic.append(el('span', 'ptile__tag', known(p.tag)));
 
     var cap = el('span', 'pic-cap');
-    cap.append(el('b', '', p.name), el('span', 'ptile__facts', facts(p)));
+    var name = el('b', '', p.name);
+    if (p.render && file) name.append(el('span', 'ptile__render', 'Render'));   // never let a render pass for a photo
+    cap.append(name);
+    facts(p).forEach(function (f) { cap.append(el('span', 'ptile__facts', f)); });
     a.append(pic, cap);
 
     if (real) {
@@ -232,7 +235,7 @@
     var dl = el('dl', 'detail__facts');
     [['Type', known(p.type)], ['Location', known(p.location)],
      ['Year', p.status === 'in progress' ? 'In progress' : known(p.year)],
-     ['Site', known(p.site)], ['Built area', known(p.scale)]].forEach(function (f) {
+     ['Site', known(p.site)], ['Built area', known(p.scale)], ['Picture', p.render ? 'Render' : '']].forEach(function (f) {
       if (f[1]) dl.append(el('dt', '', f[0]), el('dd', '', f[1]));
     });
     node.append(dl);
@@ -384,10 +387,11 @@
 
   function list() {
     var ol = document.querySelector('#list-view ol');
+    ol.textContent = '';   // the plain links in the page are replaced by the full list
     tiles.filter(function (t) { return t.first; }).forEach(function (t) {
       var li = el('li'), a = el('a');
       a.href = '#' + t.p.slug;
-      a.append(el('span', 'list-view__name', t.p.name), el('span', 'list-view__facts t-small', facts(t.p)));
+      a.append(el('span', 'list-view__name', t.p.name), el('span', 'list-view__facts t-small', facts(t.p).join(', ')));
       a.addEventListener('click', function (e) {
         e.preventDefault(); e.stopImmediatePropagation();
         TD.listView.close(false);

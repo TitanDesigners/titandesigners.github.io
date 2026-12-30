@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (Google Analytics). Must be the first script on every page. -->
+  <script src="/js/analytics.js"></script>
+  <script>
+    /* two easy mistakes are put right by themselves: capital letters, and the older /projects/<name>/ links */
+    (function () {
+      var p = location.pathname, q = p.toLowerCase().replace(/^\/projects\/([^\/]+)\/?$/, '/$1/');
+      if (q !== p) location.replace(q + location.search + location.hash);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Page not found | Titan Designers, Bengaluru</title>
+  <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
+  <script src="/js/theme.js"></script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/project.css">
+</head>
+<body class="dots" data-page="not-found" data-page-name="Page not found">
+<a class="skip-link t-label" href="#main">Skip to content</a>
+<header class="top"><a href="/" aria-label="Titan Designers, home"><img src="/assets/logo/logo-full-maroon.svg" alt="Titan Designers"></a></header>
+<main class="lost" id="main" tabindex="-1">
+  <h1 class="t-display">This page is not here</h1>
+  <p class="t-body-l">The address may have a typing mistake, or the page has moved.</p>
+  <div class="button-row"><a class="btn btn--primary" href="/projects/">See the projects</a><a class="btn btn--outline" href="/">Go to Home</a></div>
+</main>
+<script src="/js/core.js"></script>
+<script src="/js/hub.js"></script>
+<script src="/js/cursor.js"></script>
+<script>TD.hub.init();</script>
+</body>
+</html>

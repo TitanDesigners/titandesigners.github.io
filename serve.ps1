@@ -4,7 +4,7 @@
 # is published to the internet. Stop it with Ctrl+C or by closing the window.
 #
 # Run from this folder:   powershell -ExecutionPolicy Bypass -File serve.ps1
-# Then open:              http://localhost:8137/test/
+# Then open:              http://localhost:8137/
 #
 # Phone testing on the same Wi-Fi:  add -Lan
 #   powershell -ExecutionPolicy Bypass -File serve.ps1 -Lan
@@ -32,12 +32,12 @@ if ($Lan) {
   }
   $ips = Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -match '^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)' } | Select-Object -ExpandProperty IPAddress
   Write-Host "Titan Designers test server running (Ctrl+C to stop)"
-  Write-Host "  On this computer:  http://localhost:$Port/test/"
-  foreach ($ip in $ips) { Write-Host "  On your phone:     http://${ip}:$Port/test/   (same Wi-Fi only)" }
+  Write-Host "  On this computer:  http://localhost:$Port/"
+  foreach ($ip in $ips) { Write-Host "  On your phone:     http://${ip}:$Port/   (same Wi-Fi only)" }
 } else {
   $listener.Prefixes.Add("http://localhost:$Port/")
   $listener.Start()
-  Write-Host "Titan Designers test server running at http://localhost:$Port/test/  (Ctrl+C to stop)"
+  Write-Host "Titan Designers test server running at http://localhost:$Port/  (Ctrl+C to stop)"
 }
 
 try {
@@ -59,8 +59,8 @@ try {
         $bytes = [System.IO.File]::ReadAllBytes($path)
       } else {
         $res.StatusCode = 404
-        $res.ContentType = 'text/plain; charset=utf-8'
-        $bytes = [System.Text.Encoding]::UTF8.GetBytes('Not found')
+        $res.ContentType = 'text/html; charset=utf-8'   # the same page-not-found page as online
+        $bytes = [System.IO.File]::ReadAllBytes((Join-Path $root '404.html'))
       }
       $res.ContentLength64 = $bytes.Length
       $res.OutputStream.Write($bytes, 0, $bytes.Length)

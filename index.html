@@ -13,8 +13,8 @@
   <meta property="og:title" content="Titan Designers — Architecture and Interior Design, Bengaluru">
   <meta property="og:description" content="Titan Designers is an architecture and interior design studio in Bengaluru, creating human-centred residential, interior and commercial spaces since 2022.">
   <meta property="og:url" content="https://www.titandesigners.com/">
-  <!-- TO DO before launch: og:image (1200 x 630 share picture, guide 9.5) -->
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://www.titandesigners.com/assets/og/titan-designers.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
@@ -78,7 +78,6 @@
   <main id="main" class="canvas" data-canvas tabindex="-1">
     <div class="ground" aria-hidden="true"><div class="ground__dots"></div></div>
     <div class="world">
-      <div class="ambient" aria-hidden="true"></div>
 
       <!-- 00 · Start, on the origin (0, 0): the logo's lines become a building, then the next one (js/opening.js,
            buildings in js/houses.js). What is written here shows only if that script cannot run. -->
@@ -102,10 +101,7 @@
         <!-- About (left: studio and people) and Reviews (right) together (Teja, R21) -->
         <div class="about-pair">
         <div class="about-main">
-        <article class="card about__studio">
-          <div class="card__head">
-            <span class="code-tag">01 // About</span>
-          </div>
+        <article class="card card--open about__studio">
           <h2 class="about__lead" id="about-title">Legacies that grow more meaningful with time</h2>
           <div class="card__body about__text">
             <p>At Titan Designers, architecture is not just about structures. Founded in 2022 in Bengaluru, our studio crafts design solutions that feel contemporary today yet remain relevant for decades.</p>
@@ -175,7 +171,7 @@
           </article>
         </div>
         </div>
-        <article class="card about__reviews" id="reviews" aria-labelledby="reviews-title">
+        <article class="card card--open about__reviews" id="reviews" aria-labelledby="reviews-title">
           <h2 class="card__title" id="reviews-title">What our clients say</h2>
 
           <div class="reviews__list">
@@ -186,7 +182,7 @@
                 <p>They were available at every step of the process and responded incredibly quickly to all our queries and concerns. They also accompanied me to make every selection for the room.</p>
                 <p>The entire experience was seamless and stress-free. They have a fantastic team that is efficient ,They took complete ownership of the project, handled everything from start to finish, and ensured that we barely had to be involved in the execution. We couldn’t be happier with the outcome and would wholeheartedly recommend them!</p>
               </blockquote>
-              <figcaption class="review__by t-small">Niharika Satish · Google review, 2026</figcaption>
+              <figcaption class="review__by t-small">Niharika Satish, Google review, 2026</figcaption>
             </figure>
 
             <figure class="review">
@@ -194,7 +190,7 @@
               <blockquote class="review__text">
                 <p>Architect Tejas n Nandita were amazing from start to finish! They took our vague ideas and turned them into a gorgeous, practical layout. They handled all the tricky build details perfectly. Highly recommend this talented, trustworthy team!</p>
               </blockquote>
-              <figcaption class="review__by t-small">Shivaraj S Gowda · Google review, 2026</figcaption>
+              <figcaption class="review__by t-small">Shivaraj S Gowda, Google review, 2026</figcaption>
             </figure>
 
             <figure class="review">
@@ -202,23 +198,7 @@
               <blockquote class="review__text">
                 <p>Tejas has innovative approach in his work. Creative thinking and gets into minute details. Excellent use of space with good ventilation and natural lighting in his designs. Has very good aesthetic sense.</p>
               </blockquote>
-              <figcaption class="review__by t-small">Bhagya Ramprasad · Google review, 2022</figcaption>
-            </figure>
-
-            <figure class="review">
-              <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg></span>
-              <blockquote class="review__text">
-                <p>Tejas is a very young and enthusiastic architect .<br>Can relay on him for everything. Does his best always.<br>Have seen house which he has designed.<br>House well designed, got maximum space in rooms , hall, kitchen with all needful arrangements.<br>Tiles selection very good, not slippery but attractive.<br>All switches new type, comfortable, compact and stylish.</p>
-              </blockquote>
-              <figcaption class="review__by t-small">abhishek srivastava · Google review, 2022</figcaption>
-            </figure>
-
-            <figure class="review">
-              <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.9l-4.2 2.3.8-4.7L1.2 6.2l4.7-.7z"/></svg></span>
-              <blockquote class="review__text">
-                <p>Visited house designed by Tejas.<br>Great spacing and design.</p>
-              </blockquote>
-              <figcaption class="review__by t-small">Abhishek s · Google review, 2022</figcaption>
+              <figcaption class="review__by t-small">Bhagya Ramprasad, Google review, 2022</figcaption>
             </figure>
           </div>
 
@@ -233,9 +213,8 @@
            Every phrase comes from Teja's text; the full paragraphs sit under "Read more" on each card. -->
       <section class="cluster" id="process" data-cluster data-x="3400" data-y="-200" data-w="1300" data-mx="1080" data-mt="-750" data-mw="400" data-tw="640"
                data-code="02 // PROCESS" data-name="Process" aria-labelledby="process-title">
-        <article class="card process-stages">
-          <div class="card__head"><span class="code-tag">02 // Process</span></div>
-          <h2 class="card__title" id="process-title">Each project moves in clear stages</h2>
+        <article class="card card--open process-stages">
+          <h2 class="card__title process__title" id="process-title">Each project moves in clear stages</h2>
           <ol class="stages">
             <li><span class="stage__mark"><svg class="icon"><use href="#i-search"/></svg></span><h3>Brief and site study</h3><p>We begin with the brief and site study.</p></li>
             <li><span class="stage__mark"><svg class="icon"><use href="#i-idea"/></svg></span><h3>Concept</h3><p>We develop the concept and share it with you.</p></li>
@@ -249,10 +228,10 @@
           </details>
         </article>
 
-        <div class="card process-cards">
+        <div class="card card--open process-cards">
           <!-- Working with clients -->
           <article>
-            <h3 class="card__title">Every project starts with listening</h3>
+            <h3 class="card__title">We start by listening</h3>
             <ul class="points">
               <li>An open conversation</li>
               <li>A short intake form</li>
@@ -306,19 +285,16 @@
         <!-- Start a project (left) and Contact (right) together (Teja, R20) -->
         <div class="contact-pair">
         <article class="card" id="start-project" aria-labelledby="start-project-title">
-          <div class="card__head">
-            <span class="code-tag">03 // Contact</span>
-          </div>
           <h2 class="card__title" id="start-project-title">Start a project</h2>
           <div class="card__body">
             <!-- DRAFT wording by Claude, for Teja to edit -->
-            <p>Every project begins with a conversation. Tell us about your site, the people who will live or work there, and what you hope the space will become. We listen first, and then come back to you with how we can help.</p>
+            <p>Tell us about your site, the people who will live or work there, and what you hope the space will become. We will come back to you with how we can help.</p>
             <!-- Phones and tablets only: the form opens from this button, so the Contact card below is in view (Teja, 22.12.2026) -->
-            <button type="button" class="btn btn--primary enquiry-open" aria-expanded="false" aria-controls="enquiry"><span class="when-closed">Fill the enquiry form</span><span class="when-open">Close the form</span></button>
+            <button type="button" class="btn btn--primary enquiry-open" aria-expanded="false" aria-controls="enquiry"><span class="when-closed">Open the enquiry form</span><span class="when-open">Close the form</span></button>
 
             <!-- Enquiry form: whatever is filled in is emailed to architect@titandesigners.com.
                  The sending service is set by data-endpoint / data-key (see README, "Enquiry form"). -->
-            <form class="enquiry" id="enquiry" novalidate method="post" data-endpoint="" data-key="">
+            <form class="enquiry" id="enquiry" novalidate method="post" data-endpoint="https://api.web3forms.com/submit" data-key="fb56ca05-8ee1-49c6-be7a-c8aac8be7491">
               <div class="field">
                 <label for="eq-name" class="t-label">Your name</label>
                 <input id="eq-name" name="name" type="text" autocomplete="name" required aria-describedby="eq-name-err">
@@ -401,6 +377,10 @@
                   <a class="btn btn--outline" href="https://wa.me/918861516419?text=Hello%20Titan%20Designers%2C%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp us</a>
                 </dd>
               </div>
+              <div>
+                <dt class="t-label">Privacy</dt>
+                <dd><button type="button" class="link-btn" data-cookie-choice>Cookie choices</button></dd>
+              </div>
             </dl>
             <!-- The studio map is always shown (Teja, R15). loading="lazy": it loads as the visitor nears Contact. -->
             <div class="contact__map">
@@ -424,10 +404,11 @@
       <a class="btn btn--outline" href="#" data-close>Close</a>
     </div>
     <ol>
-      <li><a href="#start"><span class="list-view__code t-label">00 // Start</span><span class="list-view__name">Titan Designers</span></a></li>
-      <li><a href="#about"><span class="list-view__code t-label">01 // About</span><span class="list-view__name">About and client reviews</span></a></li>
-      <li><a href="#process"><span class="list-view__code t-label">02 // Process</span><span class="list-view__name">Process</span></a></li>
-      <li><a href="#contact"><span class="list-view__code t-label">03 // Contact</span><span class="list-view__name">Start a project and contact</span></a></li>
+      <li><a href="#start"><span class="list-view__name">Titan Designers</span></a></li>
+      <li><a href="#about"><span class="list-view__name">About and client reviews</span></a></li>
+      <li><a href="#process"><span class="list-view__name">Process</span></a></li>
+      <li><a href="/projects/"><span class="list-view__name">Projects</span></a></li>
+      <li><a href="#contact"><span class="list-view__name">Start a project and contact</span></a></li>
     </ol>
   </section>
 

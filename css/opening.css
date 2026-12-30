@@ -57,18 +57,18 @@
 /* tablets and phones: the words stand above the building */
 .opening:not(.is-side) .opening__words { left: 4%; width: 92%; top: 8.5%; transform: none; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .opening:not(.is-side) .opening__mark { width: calc(var(--s-8) * 1.5 * var(--k)); margin-bottom: calc(var(--s-3) * var(--k)); }
-.opening:not(.is-side) .opening__say, .opening:not(.is-side) .opening__what { display: none; }
+.opening:not(.is-side) .opening__say { display: none; }
+.opening:not(.is-side) .opening__what { font-size: calc(var(--fs-small) * var(--k)); }
 .opening:not(.is-side) .opening__row { margin-top: calc(var(--s-1) * var(--k)); }
 .opening:not(.is-side) .opening__pick button { height: calc(var(--s-5) * var(--k)); }
 
 /* a phone on its side: only the essentials, smaller */
-.is-low.is-side .opening__words { top: calc((var(--s-8) + var(--s-2)) * var(--k)); transform: none; } /* below the Overview button */
+.is-low.is-side .opening__words { top: calc(var(--s-6) * var(--k)); transform: none; }
 .is-low.is-side .opening__pick button { height: calc(var(--s-5) * var(--k)); }
 .is-low.is-side .opening__mark { width: calc(var(--s-8) * 1.3 * var(--k)); margin-bottom: calc(var(--s-3) * var(--k)); }
-.is-low.is-side .opening__words .opening__what, .is-low.is-side .opening__words .opening__say, .is-low.is-side .opening__words .opening__hint { display: none; }
+.is-low.is-side .opening__words .opening__say, .is-low.is-side .opening__words .opening__hint { display: none; }
 .is-low.is-side .opening__words .opening__row { margin-top: calc(var(--s-1) * var(--k)); }
 .is-low.is-side .opening__words .t-tagline { white-space: nowrap; }
 
 @media (max-width: 599px) { .opening:not(.is-side) .opening__words { top: 4%; } }
 @media (prefers-reduced-motion: reduce) { .opening *, .opening { transition: none !important; } }
-.at-opening .minimap { opacity: 0; pointer-events: none; }

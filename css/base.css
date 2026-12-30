@@ -45,14 +45,13 @@ strong { font-weight: var(--w-semibold); }
 
 .t-tagline { font-style: italic; font-size: var(--fs-tagline); line-height: var(--lh-tagline); }
 
-/* Label / sheet code: small capitals, never sentences */
+/* Label: JetBrains Mono in ordinary letters, no capitals (Teja, 28.12.2026) */
 .t-label {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   line-height: var(--lh-label);
   font-weight: var(--w-medium);
   letter-spacing: var(--tr-label);
-  text-transform: uppercase;
 }
 .t-muted { color: var(--muted); }
 
