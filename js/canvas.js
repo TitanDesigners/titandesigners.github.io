@@ -89,6 +89,7 @@
     if (location.hash && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
 
     requestFrame();
+    requestAnimationFrame(function () { document.documentElement.classList.add('is-placed'); });   // after the first drawing: now it may be seen (css/canvas.css)
     return true;
   };
 

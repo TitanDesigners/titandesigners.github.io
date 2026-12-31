@@ -52,6 +52,10 @@
   height: 0;
   transform-origin: 0 0;
 }
+/* On a slow connection the text arrives before the code that puts it in place. Until js/canvas.js has
+   placed everything, only the dotted ground shows. If that code cannot load, the page
+   takes the "js" class away and becomes a plain, readable page. */
+.js:not(.is-placed) .world, .js:not(.is-placed) .field-hint { visibility: hidden; }
 .js .world.is-moving { will-change: transform; } /* only while moving, so text is sharp at rest (canvas.js) */
 
 .js .canvas .cluster {
