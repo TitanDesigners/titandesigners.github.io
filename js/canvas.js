@@ -480,6 +480,7 @@
     viewport.addEventListener('pointermove', function (e) {
       var p = pointers.get(e.pointerId);
       if (!p) return;
+      if (e.pointerType === 'mouse' && !e.buttons) { end(e); return; }   // the button was let go where the page could not see it: never stick to the mouse
       p.x = e.clientX; p.y = e.clientY;
 
       if (pinch && pointers.size >= 2) {

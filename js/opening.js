@@ -225,7 +225,7 @@
         if (h.sky) clearSky(x, c, h, z);
         done(c);
       };
-      img.onerror = fail;
+      img.onerror = function (e) { delete ready[h.file]; fail(e); };   // a weak connection: try again next time
       img.src = '/assets/projects/' + h.file;
     });
     return ready[h.file];
@@ -307,9 +307,13 @@
     since = Date.now(); busy = false;
     var i = wanted; wanted = -1;
     if (i >= 0 && i !== now) change(i);
+    else if (HOUSES[now].dark && theme() !== begun) { run++; picture(true); }   // the theme was switched while the building was being drawn
   }
 
+  var begun;
+  function theme() { return document.documentElement.dataset.theme; }
   async function play() {
+    begun = theme();
     var mine = run;                                                    // a resize meanwhile starts afresh
     load(house()); drawMain(logoLines());
     await wait(80); if (mine !== run) return; stage.classList.add('go-lines');
@@ -322,6 +326,7 @@
     setTimeout(function () { load(HOUSES[1]); if (HOUSES[1].dark && document.documentElement.dataset.theme === 'dark') load(HOUSES[1].dark); load(HOUSES[2]); }, 1500);
   }
   function show() {
+    begun = theme();
     var mine = run;
     drawMain(houseLines(house())); drawFine(house());
     stage.classList.add('go-lines', 'go-words', 'is-free', 'go-fine');
@@ -329,7 +334,7 @@
   }
   async function change(i) {
     if (busy) return;
-    busy = true; var mine = ++run;
+    busy = true; var mine = ++run; begun = theme();
     var next = HOUSES[i]; await load(next).catch(function () {}); if (mine !== run) return;
     var old = stage.querySelectorAll('.opening__photo');
     stage.classList.add('is-turning'); stage.classList.remove('has-photo');

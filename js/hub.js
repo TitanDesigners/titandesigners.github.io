@@ -70,7 +70,7 @@
     /* only a place the visitor chose is kept as it was; otherwise the spot is worked out again for this screen size */
     pos = (TD.session.get(MOVED_KEY) && TD.session.get(STORE_KEY)) || spotPosition(TD.session.get(SPOT_KEY) || 0);
     applyPosition();
-    if (location.hash) TD.hub.stepAside();   // arriving straight at a section, e.g. Contact from a project page
+    if (location.hash || TD.session.get(SPOT_KEY)) TD.hub.stepAside();   // arriving at a section, or from a page where the button had moved: keep off what is here
 
     bindDrag();
     menu.querySelector('.hub-menu__scrim').addEventListener('click', function () { close(true); });

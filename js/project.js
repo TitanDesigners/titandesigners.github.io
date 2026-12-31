@@ -15,8 +15,15 @@
   TD.hub.init();
   TD.hub.stepAside();   // arriving from another page, the menu button moves off the cards
 
-  /* ---------- pictures ---------- */
-  var PICS = $$('.pic').map(function (b, i) { b.addEventListener('click', function () { show(PICS, i); }); return [$('img', b).getAttribute('src'), $('.pic-cap', b).textContent]; });
+  /* ---------- pictures: every photo of the page, in order, opens full screen (the opening photo and the day and night pair too) ---------- */
+  var SHOTS = $$('.sun img, .hero img, .pic img'), PICS = SHOTS.map(function (im) { var c = im.closest('.pic'); return [im.getAttribute('src'), c ? $('.pic-cap', c).textContent : im.alt]; });
+  function enlarge(im) { show(PICS, SHOTS.indexOf(im)); }
+  $$('.pic').forEach(function (b) { b.addEventListener('click', function () { enlarge($('img', b)); }); });
+  $$('.hero').forEach(function (h) {
+    h.tabIndex = 0; h.setAttribute('role', 'button'); h.setAttribute('aria-label', 'Open this picture full screen: ' + $('img', h).alt);
+    h.addEventListener('click', function () { enlarge($('img', h)); });
+    h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); enlarge($('img', h)); } });
+  });
   $$('img').forEach(function (i) { i.draggable = false; i.decoding = 'async'; });
 
 
@@ -33,6 +40,16 @@
   var sunMine = false, dawn = 100;
   function setSun(v) { sun.style.setProperty('--p', v + '%'); sunIn.value = v; }
   if (sun) sunIn.addEventListener('input', function () { sunMine = true; sun.style.setProperty('--p', this.value + '%'); });
+  /* on a phone the handle itself is pulled left and right; a tap on the picture opens the side that was tapped */
+  if (sun && !fixed) {
+    var grip = $('.sun__grip', sun), hold = null;
+    var pull = function (e) { var r = sun.getBoundingClientRect(); sunMine = true; setSun(Math.round(TD.clamp((e.clientX - hold - r.left) / r.width * 100, 0, 100) * 10) / 10); };
+    grip.addEventListener('pointerdown', function (e) { var l = $('.sun__line', sun).getBoundingClientRect(); hold = e.clientX - (l.left + l.width / 2); grip.setPointerCapture(e.pointerId); on = false; aim = null; e.stopPropagation(); });
+    grip.addEventListener('pointermove', function (e) { if (hold !== null) pull(e); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { grip.addEventListener(n, function () { hold = null; }); });
+    ['touchstart', 'touchend', 'click'].forEach(function (n) { grip.addEventListener(n, function (e) { e.stopPropagation(); }, { passive: true }); });
+    sun.addEventListener('click', function (e) { var r = sun.getBoundingClientRect(); enlarge($(e.clientX - r.left > r.width * sunIn.value / 100 ? '.dusk' : 'img', sun)); });
+  }
   /* it starts turning as the slider comes into view, wherever it stands on the page */
   var sunFrom = sun && side ? Math.max(0, left(sun) - road.clientWidth) : 0;
   function sunByTravel(pos) { if (!sun || sunMine) return; var end = side ? left(sun) - (fixed ? story.offsetWidth : 0) + sun.offsetWidth * 0.6 : sun.offsetHeight; setSun(dawn * (1 - TD.clamp((pos - sunFrom) / (end - sunFrom), 0, 1))); }
@@ -94,7 +111,8 @@
     var d = null, dragged = false;
     road.addEventListener('pointerdown', function (e) { dragged = false; if (e.pointerType !== 'mouse' || e.button || e.target === sunIn) return; on = false; aim = null; d = { x: e.clientX, s: road.scrollLeft, v: 0, lx: e.clientX, lt: e.timeStamp }; });
     window.addEventListener('pointermove', function (e) {
-      if (!d) return; if (!dragged && Math.abs(e.clientX - d.x) < 6) return;
+      if (!d) return; if (!e.buttons) { d = null; road.classList.remove('is-drag'); return; }   // let go outside the page: never stick to the mouse
+      if (!dragged && Math.abs(e.clientX - d.x) < 6) return;
       dragged = true; road.classList.add('is-drag'); road.scrollLeft = d.s - (e.clientX - d.x);
       var dt = e.timeStamp - d.lt; if (dt > 0) { d.v = d.v * 0.6 + 0.4 * (d.lx - e.clientX) / dt; d.lx = e.clientX; d.lt = e.timeStamp; }
     });
@@ -159,11 +177,28 @@
     $('.plan__pic', p).onclick = function () { show(PLANS, PLANS.findIndex(function (x) { return x[0] === p.dataset.plan + '-' + v + '.jpg'; })); };
     press();
   });
-  /* large view */
-  var dlg = $('dialog'), seen;
-  function show(list, i) { seen = { list: list, i: (i + list.length) % list.length }; var p = list[seen.i]; var im = $('img', dlg); im.src = p[0]; im.alt = p[1]; $('#lbc').textContent = p[1]; $('#lbn').textContent = (seen.i + 1) + ' / ' + list.length; if (!dlg.open) dlg.showModal(); }
+  /* large view: three pictures side by side, the open one in the middle. Swipe (or drag with the mouse) to go left and right; the arrow keys and the scroll wheel work too */
+  var dlg = $('dialog'), mid = $('.lb__mid', dlg), slides = $$('img', mid), seen;
+  function fill(im, i) { var p = seen.list[(i + seen.list.length) % seen.list.length]; if (im.getAttribute('src') !== p[0]) im.src = p[0]; im.alt = p[1]; }
+  function lay(dx, glide) { slides.forEach(function (im, k) { im.style.transition = glide && !calm ? 'transform var(--t-base) var(--ease)' : 'none'; im.style.transform = 'translateX(calc(' + (k - 1) + ' * (100% + var(--s-6)) + ' + dx + 'px))'; im.setAttribute('aria-hidden', k !== 1); }); }
+  function label() { var n = seen.list.length; $('#lbc').textContent = seen.list[seen.i][1]; $('#lbn').textContent = (seen.i + 1) + ' / ' + n; }
+  function show(list, i) { seen = { list: list, i: i }; slides.forEach(function (im, k) { fill(im, i + k - 1); }); lay(0); label(); if (!dlg.open) dlg.showModal(); }
+  function step(way) {
+    seen.i = (seen.i + way + seen.list.length) % seen.list.length;
+    if (way > 0) slides.push(slides.shift()); else slides.unshift(slides.pop());
+    lay(0, true);
+    var far = slides[way > 0 ? 2 : 0]; far.style.transition = 'none'; fill(far, seen.i + way);   // the picture that waits outside moves unseen
+    label();
+  }
+  var sw = null;
+  function zoomed() { return window.visualViewport && visualViewport.scale > 1.02; }
+  if (window.visualViewport) visualViewport.addEventListener('resize', function () { mid.classList.toggle('is-zoomed', zoomed()); });   // zoomed in with two fingers: one finger moves around the picture
+  mid.addEventListener('pointerdown', function (e) { if (sw) { sw = null; lay(0, true); return; } if (e.button || zoomed() || !e.isPrimary) return; sw = { id: e.pointerId, x: e.clientX, dx: 0, t: e.timeStamp }; mid.setPointerCapture(e.pointerId); });
+  mid.addEventListener('pointermove', function (e) { if (!sw || e.pointerId !== sw.id) return; sw.dx = e.clientX - sw.x; lay(sw.dx); });
+  mid.addEventListener('pointerup', function (e) { if (!sw || e.pointerId !== sw.id) return; var dx = sw.dx, fast = Math.abs(dx) / Math.max(1, e.timeStamp - sw.t) > 0.4; sw = null; if (Math.abs(dx) > mid.clientWidth * 0.2 || (fast && Math.abs(dx) > 24)) step(dx < 0 ? 1 : -1); else lay(0, true); });
+  mid.addEventListener('pointercancel', function () { if (sw) { sw = null; lay(0, true); } });
+  var rolled = 0;
+  mid.addEventListener('wheel', function (e) { if (e.ctrlKey) return; e.preventDefault(); var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, now = performance.now(); if (Math.abs(d) < 8 || now - rolled < 450) return; rolled = now; step(d > 0 ? 1 : -1); }, { passive: false });
   $('[data-x]').onclick = function () { dlg.close(); };
-  $$('[data-go]').forEach(function (b) { b.onclick = function () { show(seen.list, seen.i + +b.dataset.go); }; });
-  dlg.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') show(seen.list, seen.i + 1); if (e.key === 'ArrowLeft') show(seen.list, seen.i - 1); });
-  dlg.addEventListener('click', function (e) { if (e.target.classList.contains('lb__mid')) dlg.close(); });
+  dlg.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 })();
