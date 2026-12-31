@@ -47,6 +47,10 @@ img { -webkit-user-drag: none; user-select: none; }
 .intro { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-5); }
 .intro h1 { margin: 0 0 var(--s-3); font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); }
 .intro .t-tagline { color: var(--accent); }
+/* the project's icon, very small, at the top right of the text (Teja, 31.12.2026) */
+.intro__icon { float: right; box-sizing: border-box; width: auto; height: var(--s-8); max-width: calc(var(--s-8) * 1.5); margin-left: var(--s-4); object-fit: contain; object-position: right top; mix-blend-mode: multiply; }
+[data-theme="dark"] .intro__icon { mix-blend-mode: normal; height: auto; max-height: var(--s-8); border-radius: var(--r-chip); }
+.phone .intro__icon { height: auto; max-height: var(--s-7); max-width: var(--s-8); margin-left: var(--s-3); }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3) var(--s-4); border-top: var(--hair) solid var(--dot); padding-top: var(--s-4); }
 .facts dt { color: var(--muted); }
 .facts dd { color: var(--ink); font-weight: var(--w-semibold); }
@@ -74,6 +78,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .plan { padding: var(--s-4); background: var(--white); display: flex; flex-direction: column; }
 .side .plan { height: var(--H); width: calc(var(--H) * 1.18); }
 .plan__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); }
+.plan__name { display: flex; align-items: center; margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .chip { min-height: var(--touch); padding: 0 var(--s-4); border-radius: var(--r-chip); border: var(--hair) solid var(--line); background: var(--white); color: var(--ink); font-family: var(--font-mono); font-size: var(--fs-chip); letter-spacing: var(--tr-label); }
 .chip[aria-pressed="true"] { background: var(--maroon-tint); border-color: var(--accent); color: var(--accent); }
@@ -95,7 +100,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .side .pic.tall { grid-row: span 2; width: calc(var(--H) * 0.62); }
 .side .pic.mid { grid-row: span 2; width: calc(var(--H) * 0.78); }
 .side .pic.square { grid-row: span 2; width: var(--H); }
-.pic.icon .pic-img img, .pic.mid .pic-img img, .pic.square .pic-img img, .pic.tall .pic-img img { width: 100%; margin-left: 0; transform: none; } /* upright photos keep their full width */
+.pic.mid .pic-img img, .pic.square .pic-img img, .pic.tall .pic-img img { width: 100%; margin-left: 0; transform: none; } /* upright photos keep their full width */
 
 /* ---- the end ---- */
 .next { display: flex; flex-direction: column; aspect-ratio: 4 / 3; text-decoration: none; }
@@ -153,6 +158,21 @@ dialog::backdrop { background: var(--overlay); }
 .lb .btn { background: transparent; border-color: var(--cream); color: var(--cream); }
 .lb .btn:hover { background: var(--maroon); }
 dialog :focus-visible { outline-color: var(--cream); }
+
+/* ---- the text on a phone: the card shows its beginning, "Read more" opens all of it (Teja, 31.12.2026) ---- */
+.phone .words { overflow: hidden; font-size: var(--fs-body); line-height: var(--lh-body); }
+.phone .words-more { align-self: flex-start; flex: none; }
+.phone .intro { gap: var(--s-4); }
+@media (orientation: portrait) { .phone .more-right { top: auto; right: auto; left: var(--s-4); bottom: var(--s-6); translate: none; } } /* in the free row below the card, never over the text */
+@media (max-height: 959px) { .phone .story .facts { display: none; } } /* no room for both: the facts are in "Read more" */
+.reader { inset: auto 0 0; width: 100%; height: auto; max-height: 92dvh; margin: 0; border-radius: var(--r-card) var(--r-card) 0 0; background: var(--paper); color: var(--text); }
+.reader[open] { display: flex; flex-direction: column; }
+.reader__top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-4) var(--s-5); border-bottom: var(--hair) solid var(--line); }
+.reader__top h2 { margin: 0; font-size: var(--fs-h2); line-height: var(--lh-h2); }
+.reader__text { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--s-5) var(--s-5) var(--s-7); display: grid; gap: var(--s-4); font-size: var(--fs-body-l); line-height: var(--lh-body); }
+.reader__text .t-tagline { color: var(--accent); }
+.reader__text .facts { margin-top: var(--s-2); }
+.reader :focus-visible { outline-color: var(--accent); }
 
 /* ---- without JavaScript the same content simply runs down the page ---- */
 html:not(.js) .top { position: static; }

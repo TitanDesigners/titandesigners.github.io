@@ -84,7 +84,7 @@
       go((on ? target : road.scrollLeft) + d * (e.deltaMode ? 32 : 1) * 1.3);
     }, { passive: false });
     document.addEventListener('keydown', function (e) {
-      if ($('dialog').open || document.body.classList.contains('hub-open') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+      if ($('dialog[open]') || document.body.classList.contains('hub-open') || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
       var w = innerWidth, from = on ? target : road.scrollLeft, a = { ArrowRight: 200, ArrowDown: 200, ArrowLeft: -200, ArrowUp: -200, PageDown: w * 0.8, PageUp: -w * 0.8 }[e.key];
       if (e.key === ' ' && !e.target.closest('button, a')) a = w * 0.8 * (e.shiftKey ? -1 : 1);
       if (a) { e.preventDefault(); go(from + a); }
@@ -113,7 +113,7 @@
   function nudge(left) {
     if (moved || !left) return;
     more.classList.remove('is-gone');
-    if (!calm && !document.hidden && !$('dialog').open) $$('.panel').forEach(function (p) { p.animate([{ transform: 'none' }, { transform: 'translateX(-' + TD.token('--s-8') + ')', offset: 0.45 }, { transform: 'none' }], { duration: 1500, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' }); });
+    if (!calm && !document.hidden && !$('dialog[open]')) $$('.panel').forEach(function (p) { p.animate([{ transform: 'none' }, { transform: 'translateX(-' + TD.token('--s-8') + ')', offset: 0.45 }, { transform: 'none' }], { duration: 1500, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' }); });
     setTimeout(function () { nudge(left - 1); }, 5500);
   }
   setTimeout(function () { nudge(3); }, 2600);
@@ -122,7 +122,7 @@
 
   /* on a phone, swiping up or down also moves along the page (unless a card has its own hidden text to scroll) */
   var ts = null;
-  road.addEventListener('touchstart', function (e) { var c = e.target.closest('.words, .sheet'); ts = e.touches.length === 1 && !(c && c.scrollHeight > c.clientHeight + 2) ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  road.addEventListener('touchstart', function (e) { var c = e.target.closest('.words, .sheet'); ts = e.touches.length === 1 && !(c && !(c === words && !fixed) && c.scrollHeight > c.clientHeight + 2) ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
   road.addEventListener('touchend', function (e) { if (!ts) return; var dx = e.changedTouches[0].clientX - ts.x, dy = e.changedTouches[0].clientY - ts.y; ts = null; if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx) * 1.5) go(road.scrollLeft + (dy < 0 ? 1 : -1) * room() * 0.86); }, { passive: true });
 
   /* if the description is taller than its space, it scrolls by itself and fades out at the bottom */
@@ -130,21 +130,35 @@
   function fade() { if (words) words.classList.toggle('has-more', words.scrollTop + words.clientHeight < words.scrollHeight - 2); }
   if (words) { words.addEventListener('scroll', fade, { passive: true }); new ResizeObserver(fade).observe(words); document.fonts.ready.then(fade); }
 
-  /* plans: only on pages that list them */
-  if ($('#plans')) {
-  var PLANS = JSON.parse($('#plans').textContent);   // listed in the page itself
-  var st = { i: 0, v: 'plan' };
-  function drawPlan() {
-    var p = PLANS[st.i];
-    $('#which').innerHTML = '';
-    PLANS.forEach(function (x, i) { var b = document.createElement('button'); b.className = 'chip'; b.textContent = x[1]; b.setAttribute('aria-pressed', i === st.i); b.onclick = function () { st.i = i; drawPlan(); }; $('#which').append(b); });
-    $$('#view .chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === st.v); });
-    var im = $('.plan__pic img'); im.src = p[0] + '-' + st.v + '.jpg'; if (!calm) im.animate([{ opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1 }], { duration: 500, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }); im.alt = p[1] + (st.v === '3d' ? ', 3D view' : ', furnished floor plan');
+  /* on a phone the card shows how the text begins; "Read more" opens all of it, with the facts, at a comfortable size */
+  if (words && !fixed) {
+    var reader = document.createElement('dialog'), open = document.createElement('button'), title = $('h1', story).textContent;
+    reader.className = 'reader'; reader.setAttribute('aria-label', 'About ' + title);
+    reader.innerHTML = '<div class="reader__top"><h2></h2><button class="btn btn--outline" type="button">Close</button></div><div class="reader__text" tabindex="0"></div>';
+    $('h2', reader).textContent = title;
+    [$('.t-tagline', story)].concat($$('p', words), $('.facts', story)).forEach(function (e) { if (e) $('.reader__text', reader).append(e.cloneNode(true)); });
+    document.body.append(reader);
+    open.type = 'button'; open.className = 'btn btn--outline words-more'; open.textContent = 'Read more';
+    open.onclick = function () { reader.showModal(); $('.reader__text', reader).scrollTop = 0; };
+    $('.btn', reader).onclick = function () { reader.close(); };
+    reader.addEventListener('click', function (e) { if (e.target === reader) reader.close(); });   // a tap beside the panel closes it
+    words.removeAttribute('tabindex'); words.after(open);
   }
-  $$('#view .chip').forEach(function (b) { b.onclick = function () { st.v = b.dataset.v; drawPlan(); }; });
-  drawPlan();
-  $('.plan__pic').onclick = function () { var l = PLANS.reduce(function (a, p) { return a.concat([[p[0] + '-plan.jpg', p[1]], [p[0] + '-3d.jpg', p[1] + ', 3D']]); }, []); var k = PLANS[st.i][0] + '-' + st.v + '.jpg'; show(l, l.findIndex(function (x) { return x[0] === k; })); };
-  }
+
+  /* plans: each .plan names its pictures (data-plan, with -plan.jpg and -3d.jpg) and its home (data-name) */
+  var PLANS = $$('.plan').reduce(function (a, p) { return a.concat([[p.dataset.plan + '-plan.jpg', p.dataset.name], [p.dataset.plan + '-3d.jpg', p.dataset.name + ', 3D']]); }, []);
+  $$('.plan').forEach(function (p) {
+    var im = $('.plan__pic img', p), chips = $$('.chip', p), v = 'plan';
+    function press() { chips.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === v); }); }
+    chips.forEach(function (b) { b.onclick = function () {
+      if (v === b.dataset.v) return;
+      v = b.dataset.v; press();
+      im.src = p.dataset.plan + '-' + v + '.jpg'; im.alt = p.dataset.name + (v === '3d' ? ', 3D view' : ', furnished floor plan');
+      if (!calm) im.animate([{ opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1 }], { duration: 500, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    }; });
+    $('.plan__pic', p).onclick = function () { show(PLANS, PLANS.findIndex(function (x) { return x[0] === p.dataset.plan + '-' + v + '.jpg'; })); };
+    press();
+  });
   /* large view */
   var dlg = $('dialog'), seen;
   function show(list, i) { seen = { list: list, i: (i + list.length) % list.length }; var p = list[seen.i]; var im = $('img', dlg); im.src = p[0]; im.alt = p[1]; $('#lbc').textContent = p[1]; $('#lbn').textContent = (seen.i + 1) + ' / ' + list.length; if (!dlg.open) dlg.showModal(); }

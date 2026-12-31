@@ -17,7 +17,7 @@
       [ { "slug": "svasti-commercial", "size": 0.72, "shape": [20, 19] },
         { "slug": "muse-suite", "file": "muse-suite/icon", "icon": true, "alt": "The icon of The Muse Suite: a mirror outlined by a dashed line and round black bulbs", "size": 0.42, "shape": [3, 4] },
         { "slug": "brick-and-stone", "size": 0.52, "shape": [3, 4] },
-        { "slug": "soukhya", "file": "soukhya/01", "alt": "The living room, with a blue sofa between two pink chairs", "size": 0.66, "shape": [5, 4] } ],
+        { "slug": "soukhya", "file": "soukhya/01", "alt": "The living room, with a blue sofa and the staircase beyond", "size": 0.66, "shape": [5, 4] } ],
       [ { "slug": "kemmangundi-homestay", "size": 0.9, "shape": [16, 9] },
         { "slug": "soukhya", "size": 0.56, "shape": [4, 5] },
         { "slug": "gudi", "file": "gudi/icon", "icon": true, "alt": "The icon of Gudi: a green field with white crosses, maroon triangles and people seen from above", "size": 0.46, "shape": [3, 4] },
@@ -33,7 +33,7 @@
       [ { "slug": "muse-suite", "size": 0.64, "shape": [4, 3] },
         { "slug": "svasti-commercial", "file": "svasti-commercial/01", "alt": "The same building at night, lit from inside", "size": 0.62, "shape": [4, 3] },
         { "slug": "soukhya", "file": "soukhya/icon", "icon": true, "alt": "The icon of Soukhya: a maroon ribbon winding upwards, with green leaves along it", "size": 0.46, "shape": [3, 4] },
-        { "slug": "amrish-farmhouse", "size": 0.8, "shape": [16, 9] } ]
+        { "slug": "the-farmhouse", "size": 0.8, "shape": [16, 9] } ]
     ]
   },
   "projects": [
@@ -54,7 +54,7 @@
       "status": "built",
       "summary": "Hongirana brings a family of several generations together under one roof. On a 30 by 40 foot site, a double-height puja and dining space ties the floors together, so the house reads as one home rather than stacked levels. Skylights, large windows, balconies and terraces carry daylight and cross-ventilation through the day. An organic terrace garden brings in greenery and opens a view of Hulimavu Lake.",
       "story": "",
-      "cover": { "file": "hongirana/cover", "alt": "Hongirana: the front of the house, framed by a tree trunk and leaves", "width": 800, "height": 601 },
+      "cover": { "file": "hongirana/cover", "alt": "Hongirana: the front of the house, framed by a tree trunk and leaves", "width": 800, "height": 600 },
       "images": [],
       "canvas": null,
       "launch": true
@@ -98,7 +98,7 @@
       "status": "built",
       "summary": "A contemporary building of seven homes: a 3 BHK and a 2 BHK on each of three floors, a penthouse on the top floor, and a terrace above for common amenities. With roads to the south and west, the large windows are shielded by custom-fabricated sun screens and a three-foot slab projection, and the walls are clad in natural laterite stone to reduce heat. Open plans, open kitchens and balconies facing green canopies are finished simply, with warm wooden doors, windows and flooring.",
       "story": "",
-      "cover": { "file": "svasti-koramangala/cover", "alt": "Svasti Koramangala: the front of the finished building", "width": 800, "height": 1000 },
+      "cover": { "file": "svasti-koramangala/cover", "alt": "Svasti Koramangala: the corner of the finished building, behind red flowers", "width": 800, "height": 1000 },
       "images": [],
       "canvas": null,
       "launch": true
@@ -120,7 +120,7 @@
       "status": "built",
       "summary": "Ananta answers a brief that was traditional and modern at once. Brick is used in a contemporary way in the balcony railings, wall cladding and entrance archway, and a floor that mixes traditional marble with modern wood gives the house a warm tone. The puja keeps its carved wooden frames but opens up under a glass roof. The master bedroom opens to a private double-height pergola that doubles as a study, and the double-height living room is a conversation pit with no TV.",
       "story": "",
-      "cover": { "file": "ananta/cover", "alt": "Ananta: the house from the street, with a pergola over the first-floor terrace, as a scooter passes", "width": 800, "height": 533 },
+      "cover": { "file": "ananta/cover", "alt": "Ananta: the house from the street, with a pergola over the first-floor terrace, as two people walk past", "width": 800, "height": 533 },
       "images": [],
       "canvas": null,
       "launch": true
@@ -142,7 +142,7 @@
       "status": "built",
       "summary": "Brick and Stone came to Titan Designers midway, after the first slab was cast. The plan was reimagined to be more open, with double-height spaces and skylights over the bathrooms, bedrooms and living room. The double-height puja sits directly under a skylight, with pillars sourced from Pondicherry and refurbished. A fixed seat on the second-floor balcony overlooks it, and a room opens onto the internal court.",
       "story": "",
-      "cover": { "file": "brick-and-stone/cover", "alt": "Brick and Stone: the front of the house from below, with terracotta walls and three balconies", "width": 800, "height": 1067 },
+      "cover": { "file": "brick-and-stone/cover", "alt": "Brick and Stone: the front corner of the house against the sky, with terracotta screens", "width": 800, "height": 1067 },
       "images": [],
       "canvas": null,
       "launch": true
@@ -186,7 +186,7 @@
       "status": "built",
       "summary": "The client owned two neighbouring apartments with a bedroom on either side of a shared wall: one a bedroom, wardrobe and study, the other a guest room. Part of the wall was opened and the rooms joined into one larger suite, with the study and wardrobe in one zone, and the bedroom and makeup studio in another.",
       "story": "",
-      "cover": { "file": "muse-suite/cover", "alt": "The Muse Suite: the bed against a maroon panelled wall, with brass wall lights", "width": 800, "height": 600 },
+      "cover": { "file": "muse-suite/cover", "alt": "The Muse Suite: the bed and its maroon panelled wall, with brass wall lights", "width": 800, "height": 600 },
       "images": [],
       "canvas": null,
       "launch": true
@@ -216,11 +216,11 @@
       "images": [], "canvas": null, "launch": false
     },
     {
-      "slug": "amrish-farmhouse", "render": true, "code": "TD-11", "name": "Amrish Farmhouse", "aka": null,
+      "slug": "the-farmhouse", "render": true, "code": "TD-11", "name": "The Farmhouse", "aka": null,
       "tag": "Concrete, stone and a long sloping roof.", "type": "Residential villa (farmhouse)", "category": "residential",
       "location": "Jain Farms, Belathur", "year": null, "site": "½ acre", "scale": "4,000 sq ft", "scope": [], "status": "[TO CONFIRM]",
       "summary": "[TO CONFIRM]",
-      "story": "", "cover": { "file": "amrish-farmhouse/cover", "alt": "Amrish Farmhouse: a render of the house across its lawn", "width": 800, "height": 450 },
+      "story": "", "cover": { "file": "the-farmhouse/cover", "alt": "The Farmhouse: a render of the house across its lawn", "width": 800, "height": 450 },
       "images": [], "canvas": null, "launch": false
     },
     {

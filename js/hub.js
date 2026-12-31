@@ -166,6 +166,7 @@
     if (R + label > window.innerWidth) L -= label; else R += label;
     document.querySelectorAll('main a[href], main button, main input:not([type="range"]), main select, main textarea, main iframe, main summary, main p, main li, main h1, main h2, main h3, main dd, main .person__photo').forEach(function (e) {
       var r = e.getBoundingClientRect();
+      var cut = e.closest('.words'); if (cut) { cut = cut.getBoundingClientRect(); r = { left: r.left, right: r.right, width: r.width, top: Math.max(r.top, cut.top), bottom: Math.min(r.bottom, cut.bottom) }; if (r.bottom <= r.top) return; } // only the lines that show
       if (!r.width || e.matches('.opening__photo') || r.right < L || r.left > R || r.bottom < T || r.top > B || e.closest('.visually-hidden')) return;
       if (e.closest('.detail, .ptile.is-open')) { score += 100; return; } // never on what the visitor just opened
       /* words and portraits count by how much of them is covered: headings most, portraits least */
